@@ -1,0 +1,626 @@
+model,domaine,n_pairs,n_markers,pairwise_accuracy
+camembert,administration,5,1,1.0
+camembert,administration publique > prestation de services;éducation > éducation préscolaire;appellation de personne > appellation d'emploi,10,2,0.6
+camembert,administration publique > sécurité sociale,20,4,0.75
+camembert,administration publique;appellation de personne > appellation d'emploi,10,2,1.0
+camembert,administration publique;politique;appellation de personne > appellation d'emploi,5,1,0.6
+camembert,agriculture;appellation de personne > appellation d'emploi,5,1,1.0
+camembert,alimentation > boisson,5,1,0.6
+camembert,alimentation > boisson alcoolique,5,1,1.0
+camembert,alimentation > cuisine;alimentation > restauration,10,2,1.0
+camembert,alimentation > fruit traité,20,4,0.7
+camembert,alimentation > glace alimentaire,10,2,0.8
+camembert,alimentation > glace alimentaire;alimentation > équipement de traitement des aliments,10,2,1.0
+camembert,alimentation > gâteau;ethnologie > coutumes et traditions,5,1,1.0
+camembert,alimentation > mets,15,3,0.8666666666666667
+camembert,alimentation > mets;alimentation > céréale traitée,5,1,1.0
+camembert,alimentation > restauration,5,1,0.4
+camembert,aménagement extérieur,5,1,1.0
+camembert,assurance > production d'assurance;finance > investissement et placement;appellation de personne,5,1,0.8
+camembert,bijouterie,15,3,0.8666666666666667
+camembert,botanique,5,1,0.8
+camembert,botanique > anatomie et morphologie végétales;alimentation > fruit,30,6,0.4
+camembert,botanique > angiosperme,15,3,0.06666666666666667
+camembert,botanique > formation végétale;foresterie > aménagement forestier,5,1,0.8
+camembert,bureau > article de bureau,20,4,0.25
+camembert,chemin de fer > installation fixe ferroviaire,5,1,1.0
+camembert,circulation,5,1,0.0
+camembert,commerce,5,1,1.0
+camembert,commerce > comportement de consommation;loisir,5,1,0.0
+camembert,commerce > immobilier,10,2,0.5
+camembert,commerce;appellation de personne > appellation d'emploi,5,1,0.8
+camembert,comptabilité > audit comptable,15,3,0.9333333333333333
+camembert,comptabilité > audit comptable;appellation de personne > appellation d'emploi,5,1,1.0
+camembert,comptabilité > audit comptable;droit;appellation de personne > appellation d'emploi,5,1,1.0
+camembert,comptabilité > comptabilité financière,5,1,0.6
+camembert,comptabilité > comptabilité générale,10,2,0.8
+camembert,cosmétologie > produit d'hygiène,5,1,0.6
+camembert,droit > droit commercial;pharmacologie > pharmacie,10,2,0.0
+camembert,droit > droit pénal et criminel;criminologie,5,1,0.8
+camembert,droit > droits fondamentaux;administration publique,5,1,1.0
+camembert,eau > traitement des eaux usées,15,3,0.7333333333333333
+camembert,emballage et conditionnement > conditionnement pharmaceutique;science de l'information > document,5,1,1.0
+camembert,emballage et conditionnement > type d'emballage et de conditionnement,10,2,1.0
+camembert,entreprise > entreprise commerciale;article de fumeur,15,3,0.4
+camembert,entreprise > entreprise commerciale;article de fumeur;appellation de personne > appellation d'emploi,15,3,1.0
+camembert,entreprise > entreprise commerciale;commerce,5,1,0.8
+camembert,finance,5,1,1.0
+camembert,finance > bourse;finance > valeurs mobilières;entreprise,5,1,1.0
+camembert,finance > obligation,15,3,0.7333333333333333
+camembert,gestion > organisation administrative et technique;appellation de personne > appellation d'emploi,10,2,1.0
+camembert,gestion > relations publiques;politique,5,1,0.6
+camembert,génie climatique > ventilation;industrie de la construction > toiture,5,1,0.8
+camembert,habillement,10,2,1.0
+camembert,habitation,10,2,0.6
+camembert,immobilier,5,1,1.0
+camembert,incendie > sécurité incendie;appellation de personne,5,1,0.0
+camembert,industrie automobile > entretien du véhicule automobile;appellation de personne > appellation d'emploi,5,1,1.0
+camembert,industrie automobile > remorque et semi-remorque;industrie automobile > véhicule automobile;loisir,10,2,1.0
+camembert,industrie automobile > véhicule automobile,5,1,1.0
+camembert,industrie de la construction > matériau de construction,5,1,0.0
+camembert,industrie de la construction > matériel et outillage de construction,5,1,0.6
+camembert,industrie de la construction > porte et fenêtre,10,2,0.9
+camembert,industrie de la construction > type de bâtiment;administration publique > sécurité sociale,5,1,0.6
+camembert,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;alimentation > restauration,30,6,0.9666666666666667
+camembert,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;hébergement touristique et tourisme > mode d'hébergement touristique,5,1,0.0
+camembert,industrie de la construction > élément du bâtiment,10,2,1.0
+camembert,jeu de quilles,5,1,1.0
+camembert,linge de maison,5,1,1.0
+camembert,loisir,30,6,0.9666666666666667
+camembert,loisir > jeu et jouet,30,6,0.7666666666666667
+camembert,loisir > loisir de plein air,5,1,0.4
+camembert,loisir > loisir de plein air;appellation de personne,5,1,1.0
+camembert,loisir > équipement et matériel de loisirs de plein air,10,2,1.0
+camembert,loisir;sport > sportif,10,2,0.0
+camembert,médecine > chirurgie;médecine > gestion des soins de santé,5,1,0.6
+camembert,médecine > diététique et nutrition;appellation de personne > appellation d'emploi,5,1,1.0
+camembert,médecine > gestion des soins de santé,5,1,0.8
+camembert,médecine > matériel de puériculture;industrie automobile > sécurité du véhicule automobile,10,2,0.8
+camembert,médecine > médecine dentaire;médecine > chirurgie;appellation de personne > appellation d'emploi,10,2,0.6
+camembert,médecine > orthodontie,5,1,0.6
+camembert,médecine > pneumopathie professionnelle,5,1,0.6
+camembert,médecine > rééducation et réadaptation fonctionnelles;appellation de personne > appellation d'emploi,5,1,0.4
+camembert,médecine > rééducation et réadaptation fonctionnelles;sociologie;appellation de personne > appellation d'emploi,10,2,0.9
+camembert,médecine > thérapeutique et soins de santé;appellation de personne > appellation d'emploi,15,3,0.9333333333333333
+camembert,outillage,5,1,0.4
+camembert,outillage > outil à mesurer et à tracer,10,2,0.9
+camembert,physique > couleur,5,1,1.0
+camembert,plein air,5,1,1.0
+camembert,police;appellation de personne > appellation d'emploi,10,2,0.5
+camembert,protection de l'environnement > gestion et réduction des déchets;administration publique,5,1,0.6
+camembert,restauration,5,1,0.4
+camembert,route > circulation routière,5,1,1.0
+camembert,route > entretien de la route,10,2,0.0
+camembert,route > sécurité routière,20,4,0.55
+camembert,route > sécurité routière;industrie automobile > sécurité du véhicule automobile,5,1,0.6
+camembert,services municipaux,5,1,1.0
+camembert,sociologie,5,1,1.0
+camembert,sport,20,4,0.95
+camembert,sport > canoë-kayak;loisir > loisir de plein air,5,1,1.0
+camembert,sport > haltérophilie,5,1,0.4
+camembert,sport > hockey sur glace,15,3,1.0
+camembert,sport > hockey sur glace;sport > installation sportive,5,1,0.6
+camembert,sport > hockey sur glace;sport > matériel sportif,25,5,0.64
+camembert,sport > matériel sportif;sport > baseball,10,2,0.9
+camembert,sport > planche à neige;sport > équipement sportif,5,1,0.6
+camembert,sport > ski de fond;sport > matériel sportif,5,1,0.8
+camembert,sport > soccer,5,1,1.0
+camembert,sport > soccer;sport > installation sportive,10,2,1.0
+camembert,sport > soccer;sport > sportif,10,2,1.0
+camembert,temps libre,5,1,1.0
+camembert,tourisme,5,1,0.0
+camembert,transport,5,1,0.8
+camembert,transport > transport routier;route > entretien de la route,5,1,0.0
+camembert,travail,5,1,0.6
+camembert,télécommunication,5,1,1.0
+camembert,télécommunication > téléphonie,60,12,0.7166666666666667
+camembert,zoologie > ichtyologie;alimentation > poisson comestible,25,5,0.64
+camembert,zoologie > ornithologie,55,11,0.4909090909090909
+camembert,économie > impôt;comptabilité > comptabilité de l'impôt,15,3,0.9333333333333333
+camembert,éducation,10,2,0.6
+camembert,éducation > enseignement primaire;éducation > enseignement secondaire,10,2,1.0
+camembert,éducation > enseignement universitaire;appellation de personne > appellation d'emploi,10,2,0.7
+camembert,éducation > interprétation du patrimoine;loisir > loisir de plein air,5,1,0.8
+camembert,éducation;loisir,5,1,0.2
+camembert,élection,10,2,1.0
+camembert,équipement ménager,5,1,0.8
+camembertv2,administration,5,1,1.0
+camembertv2,administration publique > prestation de services;éducation > éducation préscolaire;appellation de personne > appellation d'emploi,10,2,0.7
+camembertv2,administration publique > sécurité sociale,20,4,0.7
+camembertv2,administration publique;appellation de personne > appellation d'emploi,10,2,1.0
+camembertv2,administration publique;politique;appellation de personne > appellation d'emploi,5,1,0.2
+camembertv2,agriculture;appellation de personne > appellation d'emploi,5,1,0.8
+camembertv2,alimentation > boisson,5,1,0.4
+camembertv2,alimentation > boisson alcoolique,5,1,1.0
+camembertv2,alimentation > cuisine;alimentation > restauration,10,2,0.8
+camembertv2,alimentation > fruit traité,20,4,0.6
+camembertv2,alimentation > glace alimentaire,10,2,1.0
+camembertv2,alimentation > glace alimentaire;alimentation > équipement de traitement des aliments,10,2,1.0
+camembertv2,alimentation > gâteau;ethnologie > coutumes et traditions,5,1,0.2
+camembertv2,alimentation > mets,15,3,0.8666666666666667
+camembertv2,alimentation > mets;alimentation > céréale traitée,5,1,1.0
+camembertv2,alimentation > restauration,5,1,0.2
+camembertv2,aménagement extérieur,5,1,1.0
+camembertv2,assurance > production d'assurance;finance > investissement et placement;appellation de personne,5,1,1.0
+camembertv2,bijouterie,15,3,0.13333333333333333
+camembertv2,botanique,5,1,1.0
+camembertv2,botanique > anatomie et morphologie végétales;alimentation > fruit,30,6,0.23333333333333334
+camembertv2,botanique > angiosperme,15,3,0.8
+camembertv2,botanique > formation végétale;foresterie > aménagement forestier,5,1,1.0
+camembertv2,bureau > article de bureau,20,4,0.4
+camembertv2,chemin de fer > installation fixe ferroviaire,5,1,1.0
+camembertv2,circulation,5,1,0.6
+camembertv2,commerce,5,1,1.0
+camembertv2,commerce > comportement de consommation;loisir,5,1,0.2
+camembertv2,commerce > immobilier,10,2,0.5
+camembertv2,commerce;appellation de personne > appellation d'emploi,5,1,0.8
+camembertv2,comptabilité > audit comptable,15,3,1.0
+camembertv2,comptabilité > audit comptable;appellation de personne > appellation d'emploi,5,1,1.0
+camembertv2,comptabilité > audit comptable;droit;appellation de personne > appellation d'emploi,5,1,1.0
+camembertv2,comptabilité > comptabilité financière,5,1,0.2
+camembertv2,comptabilité > comptabilité générale,10,2,1.0
+camembertv2,cosmétologie > produit d'hygiène,5,1,0.4
+camembertv2,droit > droit commercial;pharmacologie > pharmacie,10,2,0.8
+camembertv2,droit > droit pénal et criminel;criminologie,5,1,1.0
+camembertv2,droit > droits fondamentaux;administration publique,5,1,1.0
+camembertv2,eau > traitement des eaux usées,15,3,0.9333333333333333
+camembertv2,emballage et conditionnement > conditionnement pharmaceutique;science de l'information > document,5,1,0.8
+camembertv2,emballage et conditionnement > type d'emballage et de conditionnement,10,2,1.0
+camembertv2,entreprise > entreprise commerciale;article de fumeur,15,3,0.8
+camembertv2,entreprise > entreprise commerciale;article de fumeur;appellation de personne > appellation d'emploi,15,3,0.8666666666666667
+camembertv2,entreprise > entreprise commerciale;commerce,5,1,0.0
+camembertv2,finance,5,1,0.6
+camembertv2,finance > bourse;finance > valeurs mobilières;entreprise,5,1,1.0
+camembertv2,finance > obligation,15,3,0.2
+camembertv2,gestion > organisation administrative et technique;appellation de personne > appellation d'emploi,10,2,1.0
+camembertv2,gestion > relations publiques;politique,5,1,0.8
+camembertv2,génie climatique > ventilation;industrie de la construction > toiture,5,1,0.8
+camembertv2,habillement,10,2,0.7
+camembertv2,habitation,10,2,0.5
+camembertv2,immobilier,5,1,0.8
+camembertv2,incendie > sécurité incendie;appellation de personne,5,1,0.0
+camembertv2,industrie automobile > entretien du véhicule automobile;appellation de personne > appellation d'emploi,5,1,0.6
+camembertv2,industrie automobile > remorque et semi-remorque;industrie automobile > véhicule automobile;loisir,10,2,1.0
+camembertv2,industrie automobile > véhicule automobile,5,1,0.2
+camembertv2,industrie de la construction > matériau de construction,5,1,0.8
+camembertv2,industrie de la construction > matériel et outillage de construction,5,1,0.4
+camembertv2,industrie de la construction > porte et fenêtre,10,2,0.3
+camembertv2,industrie de la construction > type de bâtiment;administration publique > sécurité sociale,5,1,1.0
+camembertv2,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;alimentation > restauration,30,6,1.0
+camembertv2,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;hébergement touristique et tourisme > mode d'hébergement touristique,5,1,0.8
+camembertv2,industrie de la construction > élément du bâtiment,10,2,1.0
+camembertv2,jeu de quilles,5,1,0.8
+camembertv2,linge de maison,5,1,0.4
+camembertv2,loisir,30,6,0.8333333333333334
+camembertv2,loisir > jeu et jouet,30,6,0.7
+camembertv2,loisir > loisir de plein air,5,1,0.6
+camembertv2,loisir > loisir de plein air;appellation de personne,5,1,1.0
+camembertv2,loisir > équipement et matériel de loisirs de plein air,10,2,0.6
+camembertv2,loisir;sport > sportif,10,2,0.1
+camembertv2,médecine > chirurgie;médecine > gestion des soins de santé,5,1,0.2
+camembertv2,médecine > diététique et nutrition;appellation de personne > appellation d'emploi,5,1,0.8
+camembertv2,médecine > gestion des soins de santé,5,1,0.4
+camembertv2,médecine > matériel de puériculture;industrie automobile > sécurité du véhicule automobile,10,2,0.7
+camembertv2,médecine > médecine dentaire;médecine > chirurgie;appellation de personne > appellation d'emploi,10,2,0.1
+camembertv2,médecine > orthodontie,5,1,0.0
+camembertv2,médecine > pneumopathie professionnelle,5,1,0.4
+camembertv2,médecine > rééducation et réadaptation fonctionnelles;appellation de personne > appellation d'emploi,5,1,1.0
+camembertv2,médecine > rééducation et réadaptation fonctionnelles;sociologie;appellation de personne > appellation d'emploi,10,2,1.0
+camembertv2,médecine > thérapeutique et soins de santé;appellation de personne > appellation d'emploi,15,3,0.4666666666666667
+camembertv2,outillage,5,1,0.0
+camembertv2,outillage > outil à mesurer et à tracer,10,2,0.8
+camembertv2,physique > couleur,5,1,1.0
+camembertv2,plein air,5,1,1.0
+camembertv2,police;appellation de personne > appellation d'emploi,10,2,0.1
+camembertv2,protection de l'environnement > gestion et réduction des déchets;administration publique,5,1,0.2
+camembertv2,restauration,5,1,0.2
+camembertv2,route > circulation routière,5,1,0.2
+camembertv2,route > entretien de la route,10,2,0.4
+camembertv2,route > sécurité routière,20,4,1.0
+camembertv2,route > sécurité routière;industrie automobile > sécurité du véhicule automobile,5,1,0.8
+camembertv2,services municipaux,5,1,1.0
+camembertv2,sociologie,5,1,1.0
+camembertv2,sport,20,4,0.9
+camembertv2,sport > canoë-kayak;loisir > loisir de plein air,5,1,1.0
+camembertv2,sport > haltérophilie,5,1,0.6
+camembertv2,sport > hockey sur glace,15,3,1.0
+camembertv2,sport > hockey sur glace;sport > installation sportive,5,1,1.0
+camembertv2,sport > hockey sur glace;sport > matériel sportif,25,5,0.6
+camembertv2,sport > matériel sportif;sport > baseball,10,2,0.5
+camembertv2,sport > planche à neige;sport > équipement sportif,5,1,1.0
+camembertv2,sport > ski de fond;sport > matériel sportif,5,1,1.0
+camembertv2,sport > soccer,5,1,1.0
+camembertv2,sport > soccer;sport > installation sportive,10,2,1.0
+camembertv2,sport > soccer;sport > sportif,10,2,1.0
+camembertv2,temps libre,5,1,1.0
+camembertv2,tourisme,5,1,0.8
+camembertv2,transport,5,1,0.8
+camembertv2,transport > transport routier;route > entretien de la route,5,1,0.0
+camembertv2,travail,5,1,0.6
+camembertv2,télécommunication,5,1,1.0
+camembertv2,télécommunication > téléphonie,60,12,0.9
+camembertv2,zoologie > ichtyologie;alimentation > poisson comestible,25,5,1.0
+camembertv2,zoologie > ornithologie,55,11,0.38181818181818183
+camembertv2,économie > impôt;comptabilité > comptabilité de l'impôt,15,3,0.6
+camembertv2,éducation,10,2,0.6
+camembertv2,éducation > enseignement primaire;éducation > enseignement secondaire,10,2,1.0
+camembertv2,éducation > enseignement universitaire;appellation de personne > appellation d'emploi,10,2,1.0
+camembertv2,éducation > interprétation du patrimoine;loisir > loisir de plein air,5,1,1.0
+camembertv2,éducation;loisir,5,1,1.0
+camembertv2,élection,10,2,0.5
+camembertv2,équipement ménager,5,1,0.8
+moderncamembert,administration,5,1,1.0
+moderncamembert,administration publique > prestation de services;éducation > éducation préscolaire;appellation de personne > appellation d'emploi,10,2,0.7
+moderncamembert,administration publique > sécurité sociale,20,4,0.85
+moderncamembert,administration publique;appellation de personne > appellation d'emploi,10,2,1.0
+moderncamembert,administration publique;politique;appellation de personne > appellation d'emploi,5,1,0.0
+moderncamembert,agriculture;appellation de personne > appellation d'emploi,5,1,1.0
+moderncamembert,alimentation > boisson,5,1,0.6
+moderncamembert,alimentation > boisson alcoolique,5,1,1.0
+moderncamembert,alimentation > cuisine;alimentation > restauration,10,2,1.0
+moderncamembert,alimentation > fruit traité,20,4,0.6
+moderncamembert,alimentation > glace alimentaire,10,2,0.4
+moderncamembert,alimentation > glace alimentaire;alimentation > équipement de traitement des aliments,10,2,0.5
+moderncamembert,alimentation > gâteau;ethnologie > coutumes et traditions,5,1,0.2
+moderncamembert,alimentation > mets,15,3,0.7333333333333333
+moderncamembert,alimentation > mets;alimentation > céréale traitée,5,1,1.0
+moderncamembert,alimentation > restauration,5,1,0.2
+moderncamembert,aménagement extérieur,5,1,0.8
+moderncamembert,assurance > production d'assurance;finance > investissement et placement;appellation de personne,5,1,1.0
+moderncamembert,bijouterie,15,3,0.7333333333333333
+moderncamembert,botanique,5,1,1.0
+moderncamembert,botanique > anatomie et morphologie végétales;alimentation > fruit,30,6,0.06666666666666667
+moderncamembert,botanique > angiosperme,15,3,0.7333333333333333
+moderncamembert,botanique > formation végétale;foresterie > aménagement forestier,5,1,0.8
+moderncamembert,bureau > article de bureau,20,4,0.4
+moderncamembert,chemin de fer > installation fixe ferroviaire,5,1,1.0
+moderncamembert,circulation,5,1,0.4
+moderncamembert,commerce,5,1,1.0
+moderncamembert,commerce > comportement de consommation;loisir,5,1,0.6
+moderncamembert,commerce > immobilier,10,2,0.7
+moderncamembert,commerce;appellation de personne > appellation d'emploi,5,1,0.4
+moderncamembert,comptabilité > audit comptable,15,3,0.9333333333333333
+moderncamembert,comptabilité > audit comptable;appellation de personne > appellation d'emploi,5,1,1.0
+moderncamembert,comptabilité > audit comptable;droit;appellation de personne > appellation d'emploi,5,1,1.0
+moderncamembert,comptabilité > comptabilité financière,5,1,0.4
+moderncamembert,comptabilité > comptabilité générale,10,2,0.9
+moderncamembert,cosmétologie > produit d'hygiène,5,1,0.4
+moderncamembert,droit > droit commercial;pharmacologie > pharmacie,10,2,0.6
+moderncamembert,droit > droit pénal et criminel;criminologie,5,1,1.0
+moderncamembert,droit > droits fondamentaux;administration publique,5,1,1.0
+moderncamembert,eau > traitement des eaux usées,15,3,0.7333333333333333
+moderncamembert,emballage et conditionnement > conditionnement pharmaceutique;science de l'information > document,5,1,1.0
+moderncamembert,emballage et conditionnement > type d'emballage et de conditionnement,10,2,1.0
+moderncamembert,entreprise > entreprise commerciale;article de fumeur,15,3,1.0
+moderncamembert,entreprise > entreprise commerciale;article de fumeur;appellation de personne > appellation d'emploi,15,3,0.4
+moderncamembert,entreprise > entreprise commerciale;commerce,5,1,0.4
+moderncamembert,finance,5,1,0.6
+moderncamembert,finance > bourse;finance > valeurs mobilières;entreprise,5,1,1.0
+moderncamembert,finance > obligation,15,3,0.7333333333333333
+moderncamembert,gestion > organisation administrative et technique;appellation de personne > appellation d'emploi,10,2,1.0
+moderncamembert,gestion > relations publiques;politique,5,1,0.8
+moderncamembert,génie climatique > ventilation;industrie de la construction > toiture,5,1,0.6
+moderncamembert,habillement,10,2,0.8
+moderncamembert,habitation,10,2,0.4
+moderncamembert,immobilier,5,1,1.0
+moderncamembert,incendie > sécurité incendie;appellation de personne,5,1,0.2
+moderncamembert,industrie automobile > entretien du véhicule automobile;appellation de personne > appellation d'emploi,5,1,0.6
+moderncamembert,industrie automobile > remorque et semi-remorque;industrie automobile > véhicule automobile;loisir,10,2,1.0
+moderncamembert,industrie automobile > véhicule automobile,5,1,1.0
+moderncamembert,industrie de la construction > matériau de construction,5,1,0.4
+moderncamembert,industrie de la construction > matériel et outillage de construction,5,1,0.4
+moderncamembert,industrie de la construction > porte et fenêtre,10,2,0.7
+moderncamembert,industrie de la construction > type de bâtiment;administration publique > sécurité sociale,5,1,1.0
+moderncamembert,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;alimentation > restauration,30,6,0.9333333333333333
+moderncamembert,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;hébergement touristique et tourisme > mode d'hébergement touristique,5,1,0.6
+moderncamembert,industrie de la construction > élément du bâtiment,10,2,0.7
+moderncamembert,jeu de quilles,5,1,0.0
+moderncamembert,linge de maison,5,1,0.6
+moderncamembert,loisir,30,6,0.4666666666666667
+moderncamembert,loisir > jeu et jouet,30,6,0.6333333333333333
+moderncamembert,loisir > loisir de plein air,5,1,0.4
+moderncamembert,loisir > loisir de plein air;appellation de personne,5,1,1.0
+moderncamembert,loisir > équipement et matériel de loisirs de plein air,10,2,0.8
+moderncamembert,loisir;sport > sportif,10,2,0.1
+moderncamembert,médecine > chirurgie;médecine > gestion des soins de santé,5,1,0.4
+moderncamembert,médecine > diététique et nutrition;appellation de personne > appellation d'emploi,5,1,1.0
+moderncamembert,médecine > gestion des soins de santé,5,1,0.2
+moderncamembert,médecine > matériel de puériculture;industrie automobile > sécurité du véhicule automobile,10,2,0.8
+moderncamembert,médecine > médecine dentaire;médecine > chirurgie;appellation de personne > appellation d'emploi,10,2,0.0
+moderncamembert,médecine > orthodontie,5,1,0.0
+moderncamembert,médecine > pneumopathie professionnelle,5,1,0.4
+moderncamembert,médecine > rééducation et réadaptation fonctionnelles;appellation de personne > appellation d'emploi,5,1,0.6
+moderncamembert,médecine > rééducation et réadaptation fonctionnelles;sociologie;appellation de personne > appellation d'emploi,10,2,0.8
+moderncamembert,médecine > thérapeutique et soins de santé;appellation de personne > appellation d'emploi,15,3,0.6
+moderncamembert,outillage,5,1,0.0
+moderncamembert,outillage > outil à mesurer et à tracer,10,2,0.9
+moderncamembert,physique > couleur,5,1,0.8
+moderncamembert,plein air,5,1,1.0
+moderncamembert,police;appellation de personne > appellation d'emploi,10,2,0.9
+moderncamembert,protection de l'environnement > gestion et réduction des déchets;administration publique,5,1,0.8
+moderncamembert,restauration,5,1,0.0
+moderncamembert,route > circulation routière,5,1,0.6
+moderncamembert,route > entretien de la route,10,2,0.5
+moderncamembert,route > sécurité routière,20,4,0.65
+moderncamembert,route > sécurité routière;industrie automobile > sécurité du véhicule automobile,5,1,0.6
+moderncamembert,services municipaux,5,1,1.0
+moderncamembert,sociologie,5,1,1.0
+moderncamembert,sport,20,4,0.9
+moderncamembert,sport > canoë-kayak;loisir > loisir de plein air,5,1,1.0
+moderncamembert,sport > haltérophilie,5,1,0.4
+moderncamembert,sport > hockey sur glace,15,3,1.0
+moderncamembert,sport > hockey sur glace;sport > installation sportive,5,1,0.4
+moderncamembert,sport > hockey sur glace;sport > matériel sportif,25,5,0.64
+moderncamembert,sport > matériel sportif;sport > baseball,10,2,0.9
+moderncamembert,sport > planche à neige;sport > équipement sportif,5,1,0.8
+moderncamembert,sport > ski de fond;sport > matériel sportif,5,1,1.0
+moderncamembert,sport > soccer,5,1,1.0
+moderncamembert,sport > soccer;sport > installation sportive,10,2,1.0
+moderncamembert,sport > soccer;sport > sportif,10,2,1.0
+moderncamembert,temps libre,5,1,1.0
+moderncamembert,tourisme,5,1,1.0
+moderncamembert,transport,5,1,0.6
+moderncamembert,transport > transport routier;route > entretien de la route,5,1,0.2
+moderncamembert,travail,5,1,0.0
+moderncamembert,télécommunication,5,1,1.0
+moderncamembert,télécommunication > téléphonie,60,12,0.8333333333333334
+moderncamembert,zoologie > ichtyologie;alimentation > poisson comestible,25,5,0.76
+moderncamembert,zoologie > ornithologie,55,11,0.4
+moderncamembert,économie > impôt;comptabilité > comptabilité de l'impôt,15,3,0.9333333333333333
+moderncamembert,éducation,10,2,0.9
+moderncamembert,éducation > enseignement primaire;éducation > enseignement secondaire,10,2,1.0
+moderncamembert,éducation > enseignement universitaire;appellation de personne > appellation d'emploi,10,2,1.0
+moderncamembert,éducation > interprétation du patrimoine;loisir > loisir de plein air,5,1,0.8
+moderncamembert,éducation;loisir,5,1,1.0
+moderncamembert,élection,10,2,1.0
+moderncamembert,équipement ménager,5,1,1.0
+bert_base_cased,administration,5,1,1.0
+bert_base_cased,administration publique > prestation de services;éducation > éducation préscolaire;appellation de personne > appellation d'emploi,10,2,0.6
+bert_base_cased,administration publique > sécurité sociale,20,4,0.2
+bert_base_cased,administration publique;appellation de personne > appellation d'emploi,10,2,1.0
+bert_base_cased,administration publique;politique;appellation de personne > appellation d'emploi,5,1,0.0
+bert_base_cased,agriculture;appellation de personne > appellation d'emploi,5,1,1.0
+bert_base_cased,alimentation > boisson,5,1,0.0
+bert_base_cased,alimentation > boisson alcoolique,5,1,0.6
+bert_base_cased,alimentation > cuisine;alimentation > restauration,10,2,0.6
+bert_base_cased,alimentation > fruit traité,20,4,0.45
+bert_base_cased,alimentation > glace alimentaire,10,2,0.4
+bert_base_cased,alimentation > glace alimentaire;alimentation > équipement de traitement des aliments,10,2,0.5
+bert_base_cased,alimentation > gâteau;ethnologie > coutumes et traditions,5,1,0.2
+bert_base_cased,alimentation > mets,15,3,0.7333333333333333
+bert_base_cased,alimentation > mets;alimentation > céréale traitée,5,1,0.0
+bert_base_cased,alimentation > restauration,5,1,0.8
+bert_base_cased,aménagement extérieur,5,1,0.4
+bert_base_cased,assurance > production d'assurance;finance > investissement et placement;appellation de personne,5,1,0.4
+bert_base_cased,bijouterie,15,3,0.7333333333333333
+bert_base_cased,botanique,5,1,0.8
+bert_base_cased,botanique > anatomie et morphologie végétales;alimentation > fruit,30,6,0.5333333333333333
+bert_base_cased,botanique > angiosperme,15,3,0.8
+bert_base_cased,botanique > formation végétale;foresterie > aménagement forestier,5,1,0.8
+bert_base_cased,bureau > article de bureau,20,4,0.55
+bert_base_cased,chemin de fer > installation fixe ferroviaire,5,1,0.8
+bert_base_cased,circulation,5,1,1.0
+bert_base_cased,commerce,5,1,1.0
+bert_base_cased,commerce > comportement de consommation;loisir,5,1,0.2
+bert_base_cased,commerce > immobilier,10,2,0.7
+bert_base_cased,commerce;appellation de personne > appellation d'emploi,5,1,0.0
+bert_base_cased,comptabilité > audit comptable,15,3,1.0
+bert_base_cased,comptabilité > audit comptable;appellation de personne > appellation d'emploi,5,1,1.0
+bert_base_cased,comptabilité > audit comptable;droit;appellation de personne > appellation d'emploi,5,1,1.0
+bert_base_cased,comptabilité > comptabilité financière,5,1,0.6
+bert_base_cased,comptabilité > comptabilité générale,10,2,1.0
+bert_base_cased,cosmétologie > produit d'hygiène,5,1,0.0
+bert_base_cased,droit > droit commercial;pharmacologie > pharmacie,10,2,0.0
+bert_base_cased,droit > droit pénal et criminel;criminologie,5,1,1.0
+bert_base_cased,droit > droits fondamentaux;administration publique,5,1,1.0
+bert_base_cased,eau > traitement des eaux usées,15,3,1.0
+bert_base_cased,emballage et conditionnement > conditionnement pharmaceutique;science de l'information > document,5,1,0.6
+bert_base_cased,emballage et conditionnement > type d'emballage et de conditionnement,10,2,0.6
+bert_base_cased,entreprise > entreprise commerciale;article de fumeur,15,3,0.7333333333333333
+bert_base_cased,entreprise > entreprise commerciale;article de fumeur;appellation de personne > appellation d'emploi,15,3,0.06666666666666667
+bert_base_cased,entreprise > entreprise commerciale;commerce,5,1,1.0
+bert_base_cased,finance,5,1,0.4
+bert_base_cased,finance > bourse;finance > valeurs mobilières;entreprise,5,1,0.4
+bert_base_cased,finance > obligation,15,3,0.2
+bert_base_cased,gestion > organisation administrative et technique;appellation de personne > appellation d'emploi,10,2,1.0
+bert_base_cased,gestion > relations publiques;politique,5,1,0.8
+bert_base_cased,génie climatique > ventilation;industrie de la construction > toiture,5,1,0.2
+bert_base_cased,habillement,10,2,1.0
+bert_base_cased,habitation,10,2,0.0
+bert_base_cased,immobilier,5,1,1.0
+bert_base_cased,incendie > sécurité incendie;appellation de personne,5,1,0.8
+bert_base_cased,industrie automobile > entretien du véhicule automobile;appellation de personne > appellation d'emploi,5,1,0.0
+bert_base_cased,industrie automobile > remorque et semi-remorque;industrie automobile > véhicule automobile;loisir,10,2,0.5
+bert_base_cased,industrie automobile > véhicule automobile,5,1,1.0
+bert_base_cased,industrie de la construction > matériau de construction,5,1,0.6
+bert_base_cased,industrie de la construction > matériel et outillage de construction,5,1,0.2
+bert_base_cased,industrie de la construction > porte et fenêtre,10,2,0.4
+bert_base_cased,industrie de la construction > type de bâtiment;administration publique > sécurité sociale,5,1,1.0
+bert_base_cased,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;alimentation > restauration,30,6,0.4
+bert_base_cased,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;hébergement touristique et tourisme > mode d'hébergement touristique,5,1,0.0
+bert_base_cased,industrie de la construction > élément du bâtiment,10,2,1.0
+bert_base_cased,jeu de quilles,5,1,0.0
+bert_base_cased,linge de maison,5,1,0.6
+bert_base_cased,loisir,30,6,0.6333333333333333
+bert_base_cased,loisir > jeu et jouet,30,6,0.36666666666666664
+bert_base_cased,loisir > loisir de plein air,5,1,1.0
+bert_base_cased,loisir > loisir de plein air;appellation de personne,5,1,0.2
+bert_base_cased,loisir > équipement et matériel de loisirs de plein air,10,2,0.2
+bert_base_cased,loisir;sport > sportif,10,2,0.4
+bert_base_cased,médecine > chirurgie;médecine > gestion des soins de santé,5,1,0.0
+bert_base_cased,médecine > diététique et nutrition;appellation de personne > appellation d'emploi,5,1,0.6
+bert_base_cased,médecine > gestion des soins de santé,5,1,1.0
+bert_base_cased,médecine > matériel de puériculture;industrie automobile > sécurité du véhicule automobile,10,2,0.1
+bert_base_cased,médecine > médecine dentaire;médecine > chirurgie;appellation de personne > appellation d'emploi,10,2,0.2
+bert_base_cased,médecine > orthodontie,5,1,0.4
+bert_base_cased,médecine > pneumopathie professionnelle,5,1,1.0
+bert_base_cased,médecine > rééducation et réadaptation fonctionnelles;appellation de personne > appellation d'emploi,5,1,0.0
+bert_base_cased,médecine > rééducation et réadaptation fonctionnelles;sociologie;appellation de personne > appellation d'emploi,10,2,0.4
+bert_base_cased,médecine > thérapeutique et soins de santé;appellation de personne > appellation d'emploi,15,3,0.0
+bert_base_cased,outillage,5,1,0.8
+bert_base_cased,outillage > outil à mesurer et à tracer,10,2,0.0
+bert_base_cased,physique > couleur,5,1,0.8
+bert_base_cased,plein air,5,1,1.0
+bert_base_cased,police;appellation de personne > appellation d'emploi,10,2,0.5
+bert_base_cased,protection de l'environnement > gestion et réduction des déchets;administration publique,5,1,0.4
+bert_base_cased,restauration,5,1,0.4
+bert_base_cased,route > circulation routière,5,1,1.0
+bert_base_cased,route > entretien de la route,10,2,0.1
+bert_base_cased,route > sécurité routière,20,4,0.3
+bert_base_cased,route > sécurité routière;industrie automobile > sécurité du véhicule automobile,5,1,0.4
+bert_base_cased,services municipaux,5,1,0.4
+bert_base_cased,sociologie,5,1,1.0
+bert_base_cased,sport,20,4,0.95
+bert_base_cased,sport > canoë-kayak;loisir > loisir de plein air,5,1,1.0
+bert_base_cased,sport > haltérophilie,5,1,1.0
+bert_base_cased,sport > hockey sur glace,15,3,1.0
+bert_base_cased,sport > hockey sur glace;sport > installation sportive,5,1,0.2
+bert_base_cased,sport > hockey sur glace;sport > matériel sportif,25,5,0.52
+bert_base_cased,sport > matériel sportif;sport > baseball,10,2,0.9
+bert_base_cased,sport > planche à neige;sport > équipement sportif,5,1,1.0
+bert_base_cased,sport > ski de fond;sport > matériel sportif,5,1,1.0
+bert_base_cased,sport > soccer,5,1,1.0
+bert_base_cased,sport > soccer;sport > installation sportive,10,2,1.0
+bert_base_cased,sport > soccer;sport > sportif,10,2,1.0
+bert_base_cased,temps libre,5,1,1.0
+bert_base_cased,tourisme,5,1,0.6
+bert_base_cased,transport,5,1,0.0
+bert_base_cased,transport > transport routier;route > entretien de la route,5,1,0.6
+bert_base_cased,travail,5,1,0.2
+bert_base_cased,télécommunication,5,1,1.0
+bert_base_cased,télécommunication > téléphonie,60,12,0.8666666666666667
+bert_base_cased,zoologie > ichtyologie;alimentation > poisson comestible,25,5,0.96
+bert_base_cased,zoologie > ornithologie,55,11,0.5272727272727272
+bert_base_cased,économie > impôt;comptabilité > comptabilité de l'impôt,15,3,0.4
+bert_base_cased,éducation,10,2,0.4
+bert_base_cased,éducation > enseignement primaire;éducation > enseignement secondaire,10,2,0.9
+bert_base_cased,éducation > enseignement universitaire;appellation de personne > appellation d'emploi,10,2,1.0
+bert_base_cased,éducation > interprétation du patrimoine;loisir > loisir de plein air,5,1,0.6
+bert_base_cased,éducation;loisir,5,1,0.0
+bert_base_cased,élection,10,2,0.1
+bert_base_cased,équipement ménager,5,1,0.0
+roberta_base,administration,5,1,1.0
+roberta_base,administration publique > prestation de services;éducation > éducation préscolaire;appellation de personne > appellation d'emploi,10,2,0.7
+roberta_base,administration publique > sécurité sociale,20,4,0.7
+roberta_base,administration publique;appellation de personne > appellation d'emploi,10,2,1.0
+roberta_base,administration publique;politique;appellation de personne > appellation d'emploi,5,1,0.4
+roberta_base,agriculture;appellation de personne > appellation d'emploi,5,1,0.8
+roberta_base,alimentation > boisson,5,1,0.0
+roberta_base,alimentation > boisson alcoolique,5,1,1.0
+roberta_base,alimentation > cuisine;alimentation > restauration,10,2,0.3
+roberta_base,alimentation > fruit traité,20,4,0.3
+roberta_base,alimentation > glace alimentaire,10,2,0.1
+roberta_base,alimentation > glace alimentaire;alimentation > équipement de traitement des aliments,10,2,0.2
+roberta_base,alimentation > gâteau;ethnologie > coutumes et traditions,5,1,1.0
+roberta_base,alimentation > mets,15,3,0.6
+roberta_base,alimentation > mets;alimentation > céréale traitée,5,1,0.4
+roberta_base,alimentation > restauration,5,1,0.4
+roberta_base,aménagement extérieur,5,1,0.8
+roberta_base,assurance > production d'assurance;finance > investissement et placement;appellation de personne,5,1,0.6
+roberta_base,bijouterie,15,3,0.6666666666666666
+roberta_base,botanique,5,1,1.0
+roberta_base,botanique > anatomie et morphologie végétales;alimentation > fruit,30,6,0.6
+roberta_base,botanique > angiosperme,15,3,0.5333333333333333
+roberta_base,botanique > formation végétale;foresterie > aménagement forestier,5,1,0.6
+roberta_base,bureau > article de bureau,20,4,0.45
+roberta_base,chemin de fer > installation fixe ferroviaire,5,1,0.2
+roberta_base,circulation,5,1,0.8
+roberta_base,commerce,5,1,0.2
+roberta_base,commerce > comportement de consommation;loisir,5,1,0.0
+roberta_base,commerce > immobilier,10,2,0.4
+roberta_base,commerce;appellation de personne > appellation d'emploi,5,1,0.0
+roberta_base,comptabilité > audit comptable,15,3,0.8666666666666667
+roberta_base,comptabilité > audit comptable;appellation de personne > appellation d'emploi,5,1,1.0
+roberta_base,comptabilité > audit comptable;droit;appellation de personne > appellation d'emploi,5,1,1.0
+roberta_base,comptabilité > comptabilité financière,5,1,0.6
+roberta_base,comptabilité > comptabilité générale,10,2,1.0
+roberta_base,cosmétologie > produit d'hygiène,5,1,0.8
+roberta_base,droit > droit commercial;pharmacologie > pharmacie,10,2,0.4
+roberta_base,droit > droit pénal et criminel;criminologie,5,1,0.2
+roberta_base,droit > droits fondamentaux;administration publique,5,1,1.0
+roberta_base,eau > traitement des eaux usées,15,3,0.9333333333333333
+roberta_base,emballage et conditionnement > conditionnement pharmaceutique;science de l'information > document,5,1,0.2
+roberta_base,emballage et conditionnement > type d'emballage et de conditionnement,10,2,0.4
+roberta_base,entreprise > entreprise commerciale;article de fumeur,15,3,0.5333333333333333
+roberta_base,entreprise > entreprise commerciale;article de fumeur;appellation de personne > appellation d'emploi,15,3,0.26666666666666666
+roberta_base,entreprise > entreprise commerciale;commerce,5,1,0.8
+roberta_base,finance,5,1,0.6
+roberta_base,finance > bourse;finance > valeurs mobilières;entreprise,5,1,0.6
+roberta_base,finance > obligation,15,3,0.2
+roberta_base,gestion > organisation administrative et technique;appellation de personne > appellation d'emploi,10,2,0.4
+roberta_base,gestion > relations publiques;politique,5,1,1.0
+roberta_base,génie climatique > ventilation;industrie de la construction > toiture,5,1,0.0
+roberta_base,habillement,10,2,0.8
+roberta_base,habitation,10,2,0.3
+roberta_base,immobilier,5,1,1.0
+roberta_base,incendie > sécurité incendie;appellation de personne,5,1,0.0
+roberta_base,industrie automobile > entretien du véhicule automobile;appellation de personne > appellation d'emploi,5,1,0.0
+roberta_base,industrie automobile > remorque et semi-remorque;industrie automobile > véhicule automobile;loisir,10,2,0.6
+roberta_base,industrie automobile > véhicule automobile,5,1,1.0
+roberta_base,industrie de la construction > matériau de construction,5,1,0.2
+roberta_base,industrie de la construction > matériel et outillage de construction,5,1,0.4
+roberta_base,industrie de la construction > porte et fenêtre,10,2,0.6
+roberta_base,industrie de la construction > type de bâtiment;administration publique > sécurité sociale,5,1,0.2
+roberta_base,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;alimentation > restauration,30,6,0.2
+roberta_base,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;hébergement touristique et tourisme > mode d'hébergement touristique,5,1,0.2
+roberta_base,industrie de la construction > élément du bâtiment,10,2,0.7
+roberta_base,jeu de quilles,5,1,0.8
+roberta_base,linge de maison,5,1,1.0
+roberta_base,loisir,30,6,0.6
+roberta_base,loisir > jeu et jouet,30,6,0.8666666666666667
+roberta_base,loisir > loisir de plein air,5,1,1.0
+roberta_base,loisir > loisir de plein air;appellation de personne,5,1,1.0
+roberta_base,loisir > équipement et matériel de loisirs de plein air,10,2,0.4
+roberta_base,loisir;sport > sportif,10,2,0.1
+roberta_base,médecine > chirurgie;médecine > gestion des soins de santé,5,1,0.0
+roberta_base,médecine > diététique et nutrition;appellation de personne > appellation d'emploi,5,1,1.0
+roberta_base,médecine > gestion des soins de santé,5,1,1.0
+roberta_base,médecine > matériel de puériculture;industrie automobile > sécurité du véhicule automobile,10,2,0.6
+roberta_base,médecine > médecine dentaire;médecine > chirurgie;appellation de personne > appellation d'emploi,10,2,1.0
+roberta_base,médecine > orthodontie,5,1,0.4
+roberta_base,médecine > pneumopathie professionnelle,5,1,0.4
+roberta_base,médecine > rééducation et réadaptation fonctionnelles;appellation de personne > appellation d'emploi,5,1,0.0
+roberta_base,médecine > rééducation et réadaptation fonctionnelles;sociologie;appellation de personne > appellation d'emploi,10,2,0.6
+roberta_base,médecine > thérapeutique et soins de santé;appellation de personne > appellation d'emploi,15,3,0.26666666666666666
+roberta_base,outillage,5,1,0.2
+roberta_base,outillage > outil à mesurer et à tracer,10,2,0.0
+roberta_base,physique > couleur,5,1,1.0
+roberta_base,plein air,5,1,0.8
+roberta_base,police;appellation de personne > appellation d'emploi,10,2,0.6
+roberta_base,protection de l'environnement > gestion et réduction des déchets;administration publique,5,1,1.0
+roberta_base,restauration,5,1,0.0
+roberta_base,route > circulation routière,5,1,0.6
+roberta_base,route > entretien de la route,10,2,0.0
+roberta_base,route > sécurité routière,20,4,0.45
+roberta_base,route > sécurité routière;industrie automobile > sécurité du véhicule automobile,5,1,1.0
+roberta_base,services municipaux,5,1,0.6
+roberta_base,sociologie,5,1,0.6
+roberta_base,sport,20,4,0.95
+roberta_base,sport > canoë-kayak;loisir > loisir de plein air,5,1,1.0
+roberta_base,sport > haltérophilie,5,1,0.8
+roberta_base,sport > hockey sur glace,15,3,1.0
+roberta_base,sport > hockey sur glace;sport > installation sportive,5,1,0.0
+roberta_base,sport > hockey sur glace;sport > matériel sportif,25,5,0.64
+roberta_base,sport > matériel sportif;sport > baseball,10,2,0.8
+roberta_base,sport > planche à neige;sport > équipement sportif,5,1,0.8
+roberta_base,sport > ski de fond;sport > matériel sportif,5,1,0.8
+roberta_base,sport > soccer,5,1,1.0
+roberta_base,sport > soccer;sport > installation sportive,10,2,1.0
+roberta_base,sport > soccer;sport > sportif,10,2,1.0
+roberta_base,temps libre,5,1,1.0
+roberta_base,tourisme,5,1,0.2
+roberta_base,transport,5,1,0.8
+roberta_base,transport > transport routier;route > entretien de la route,5,1,0.4
+roberta_base,travail,5,1,0.0
+roberta_base,télécommunication,5,1,1.0
+roberta_base,télécommunication > téléphonie,60,12,0.9166666666666666
+roberta_base,zoologie > ichtyologie;alimentation > poisson comestible,25,5,1.0
+roberta_base,zoologie > ornithologie,55,11,0.5454545454545454
+roberta_base,économie > impôt;comptabilité > comptabilité de l'impôt,15,3,0.26666666666666666
+roberta_base,éducation,10,2,0.4
+roberta_base,éducation > enseignement primaire;éducation > enseignement secondaire,10,2,0.9
+roberta_base,éducation > enseignement universitaire;appellation de personne > appellation d'emploi,10,2,1.0
+roberta_base,éducation > interprétation du patrimoine;loisir > loisir de plein air,5,1,0.2
+roberta_base,éducation;loisir,5,1,0.2
+roberta_base,élection,10,2,0.5
+roberta_base,équipement ménager,5,1,1.0

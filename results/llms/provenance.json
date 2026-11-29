@@ -1,0 +1,25 @@
+{
+  "public_benchmark_sha256": "7cff81d508ba129854f6f7c1a4312ec5834b93e7867bf609e005be48bb9efe6e",
+  "historical_to_public_id_mapping": "id_mapping.csv",
+  "models": [
+    "gemini",
+    "claude",
+    "gpt54",
+    "gemma4_12b_it",
+    "mistral_nemo_12b",
+    "qwen3_8b",
+    "aya_expanse_8b",
+    "llama31_8b"
+  ],
+  "pairs_per_model_per_order": 1205,
+  "n_total_predictions": 19280,
+  "contents": "16 paired prediction CSVs, model-level summary, ID map, provenance and regenerated full statistical analyses",
+  "no_model_inference": true,
+  "id_fields_changed": [
+    "pair_id",
+    "feature_id"
+  ],
+  "non_id_content_unchanged": true,
+  "claude_valid_field_added": true,
+  "note": "Historical judgment_id values deliberately retained."
+}

@@ -1,9 +1,8 @@
-from pathlib import Path
 import argparse
 import csv
 import random
 import re
-
+from pathlib import Path
 
 # ------------------------------------------------------------------
 # Corpus sélectionnés
@@ -20,14 +19,15 @@ KEEP_ORAL = {
 }
 
 EXCLUDE = {
-    "ofrom",       # Suisse romande
-    "valibel",     # Belgique
+    "ofrom",  # Suisse romande
+    "valibel",  # Belgique
 }
 
 
 # ------------------------------------------------------------------
 # Normalisation
 # ------------------------------------------------------------------
+
 
 def normalize(text: str) -> str:
     if not text:
@@ -52,6 +52,7 @@ def corpus_path_string(path: Path) -> str:
 # Sélection des fichiers
 # ------------------------------------------------------------------
 
+
 def wanted_file(path: Path) -> bool:
     """
     Ne conserve que les fichiers .orfeo appartenant aux corpus
@@ -65,10 +66,7 @@ def wanted_file(path: Path) -> bool:
     if any(x in name for x in EXCLUDE):
         return False
 
-    return (
-        any(x in name for x in KEEP_WRITTEN)
-        or any(x in name for x in KEEP_ORAL)
-    )
+    return any(x in name for x in KEEP_WRITTEN) or any(x in name for x in KEEP_ORAL)
 
 
 def identify_corpus(path: Path) -> str:
@@ -96,6 +94,7 @@ def identify_corpus(path: Path) -> str:
 # Reconstruction du texte
 # ------------------------------------------------------------------
 
+
 def detokenize(tokens):
     """
     Reconstruit une phrase lisible à partir des FORM ORFEO.
@@ -106,55 +105,26 @@ def detokenize(tokens):
     text = " ".join(tokens)
 
     # Ponctuation simple
-    text = re.sub(
-        r"\s+([.,!?…])",
-        r"\1",
-        text
-    )
+    text = re.sub(r"\s+([.,!?…])", r"\1", text)
 
     # Ponctuation française
-    text = re.sub(
-        r"\s+([;:])",
-        r"\1",
-        text
-    )
+    text = re.sub(r"\s+([;:])", r"\1", text)
 
     # Parenthèses
-    text = re.sub(
-        r"\(\s+",
-        "(",
-        text
-    )
+    text = re.sub(r"\(\s+", "(", text)
 
-    text = re.sub(
-        r"\s+\)",
-        ")",
-        text
-    )
+    text = re.sub(r"\s+\)", ")", text)
 
     # Guillemets
-    text = re.sub(
-        r"«\s+",
-        "« ",
-        text
-    )
+    text = re.sub(r"«\s+", "« ", text)
 
-    text = re.sub(
-        r"\s+»",
-        " »",
-        text
-    )
+    text = re.sub(r"\s+»", " »", text)
 
     # Apostrophes françaises :
     # l' homme -> l'homme
     # j' ai -> j'ai
     # qu' il -> qu'il
-    text = re.sub(
-        r"\b([cdjlmnstqu])['’]\s+",
-        r"\1'",
-        text,
-        flags=re.IGNORECASE
-    )
+    text = re.sub(r"\b([cdjlmnstqu])['’]\s+", r"\1'", text, flags=re.IGNORECASE)
 
     return normalize(text)
 
@@ -162,6 +132,7 @@ def detokenize(tokens):
 # ------------------------------------------------------------------
 # Lecture ORFEO
 # ------------------------------------------------------------------
+
 
 def read_orfeo(path: Path):
     """
@@ -176,16 +147,10 @@ def read_orfeo(path: Path):
     """
 
     try:
-        with path.open(
-            "r",
-            encoding="utf-8",
-            errors="ignore"
-        ) as f:
-
+        with path.open("r", encoding="utf-8", errors="ignore") as f:
             tokens = []
 
             for raw_line in f:
-
                 line = raw_line.rstrip("\n\r")
 
                 # --------------------------------------------------
@@ -193,7 +158,6 @@ def read_orfeo(path: Path):
                 # --------------------------------------------------
 
                 if not line.strip():
-
                     if tokens:
                         sentence = detokenize(tokens)
 
@@ -237,22 +201,19 @@ def read_orfeo(path: Path):
 
             # Dernière phrase si absence de ligne vide finale
             if tokens:
-
                 sentence = detokenize(tokens)
 
                 if sentence:
                     yield sentence
 
     except Exception as e:
-
-        print(
-            f"[WARN] Impossible de lire {path}: {e}"
-        )
+        print(f"[WARN] Impossible de lire {path}: {e}")
 
 
 # ------------------------------------------------------------------
 # Validation des phrases
 # ------------------------------------------------------------------
+
 
 def valid_sentence(text: str) -> bool:
 
@@ -272,26 +233,14 @@ def valid_sentence(text: str) -> bool:
         return False
 
     # Doit contenir du texte alphabétique
-    if not re.search(
-        r"[A-Za-zÀ-ÿ]",
-        text
-    ):
+    if not re.search(r"[A-Za-zÀ-ÿ]", text):
         return False
 
     # Évite les lignes principalement constituées
     # de symboles ou d'annotations
-    alpha_chars = len(
-        re.findall(
-            r"[A-Za-zÀ-ÿ]",
-            text
-        )
-    )
+    alpha_chars = len(re.findall(r"[A-Za-zÀ-ÿ]", text))
 
-    if (
-        alpha_chars
-        / max(len(text), 1)
-        < 0.45
-    ):
+    if alpha_chars / max(len(text), 1) < 0.45:
         return False
 
     return True
@@ -300,6 +249,7 @@ def valid_sentence(text: str) -> bool:
 # ------------------------------------------------------------------
 # Extraction
 # ------------------------------------------------------------------
+
 
 def extract(root: Path):
 
@@ -316,23 +266,14 @@ def extract(root: Path):
     }
 
     # Recherche récursive
-    files = sorted(
-        p
-        for p in root.rglob("*.orfeo")
-        if p.is_file()
-        and wanted_file(p)
-    )
+    files = sorted(p for p in root.rglob("*.orfeo") if p.is_file() and wanted_file(p))
 
     print()
-    print(
-        f"{len(files):,} fichiers .orfeo sélectionnés."
-    )
+    print(f"{len(files):,} fichiers .orfeo sélectionnés.")
 
     if not files:
         print()
-        print(
-            "[ATTENTION] Aucun fichier .orfeo trouvé."
-        )
+        print("[ATTENTION] Aucun fichier .orfeo trouvé.")
         print(
             "Vérifie que --input pointe vers le dossier "
             "racine contenant CoMeRe / CFPP / CRFP / CLAPI."
@@ -343,7 +284,6 @@ def extract(root: Path):
     seen = set()
 
     for i, path in enumerate(files, 1):
-
         corpus = identify_corpus(path)
 
         if corpus == "CoMeRe":
@@ -354,7 +294,6 @@ def extract(root: Path):
         file_added = 0
 
         for sentence in read_orfeo(path):
-
             sentence = normalize(sentence)
 
             if not valid_sentence(sentence):
@@ -378,12 +317,7 @@ def extract(root: Path):
             counts_by_corpus[corpus] += 1
             file_added += 1
 
-        print(
-            f"[{i:>4}/{len(files)}] "
-            f"{corpus:<6} | "
-            f"{path.name} | "
-            f"+{file_added:,}"
-        )
+        print(f"[{i:>4}/{len(files)}] {corpus:<6} | {path.name} | +{file_added:,}")
 
     return data, counts_by_corpus
 
@@ -392,12 +326,8 @@ def extract(root: Path):
 # Échantillonnage
 # ------------------------------------------------------------------
 
-def sample_data(
-    data,
-    written_n,
-    oral_n,
-    seed
-):
+
+def sample_data(data, written_n, oral_n, seed):
 
     rng = random.Random(seed)
 
@@ -407,41 +337,33 @@ def sample_data(
     rng.shuffle(written)
     rng.shuffle(oral)
 
-    written = written[
-        :min(
-            written_n,
-            len(written)
-        )
-    ]
+    written = written[: min(written_n, len(written))]
 
-    oral = oral[
-        :min(
-            oral_n,
-            len(oral)
-        )
-    ]
+    oral = oral[: min(oral_n, len(oral))]
 
     rows = []
 
     for item in written:
-
-        rows.append({
-            "text": item["text"],
-            "source": "ORFEO_CoMeRe",
-            "register": "written_conversational",
-            "label": 0,
-            "corpus": item["corpus"],
-        })
+        rows.append(
+            {
+                "text": item["text"],
+                "source": "ORFEO_CoMeRe",
+                "register": "written_conversational",
+                "label": 0,
+                "corpus": item["corpus"],
+            }
+        )
 
     for item in oral:
-
-        rows.append({
-            "text": item["text"],
-            "source": "ORFEO_oral_FR",
-            "register": "oral",
-            "label": 0,
-            "corpus": item["corpus"],
-        })
+        rows.append(
+            {
+                "text": item["text"],
+                "source": "ORFEO_oral_FR",
+                "register": "oral",
+                "label": 0,
+                "corpus": item["corpus"],
+            }
+        )
 
     rng.shuffle(rows)
 
@@ -452,51 +374,38 @@ def sample_data(
 # Main
 # ------------------------------------------------------------------
 
+
 def main():
 
     parser = argparse.ArgumentParser(
-        description=(
-            "Extraction FI depuis CEFC-ORFEO : "
-            "CoMeRe + CFPP + CRFP + CLAPI."
-        )
+        description=("Extraction FI depuis CEFC-ORFEO : CoMeRe + CFPP + CRFP + CLAPI.")
     )
 
     parser.add_argument(
         "--input",
         type=Path,
         required=True,
-        help=(
-            "Dossier racine contenant les "
-            "sous-corpus CEFC-ORFEO."
-        ),
+        help=("Dossier racine contenant les sous-corpus CEFC-ORFEO."),
     )
 
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path(
-            "../data/orfeo_fi.csv"
-        ),
+        default=Path("../data/orfeo_fi.csv"),
     )
 
     parser.add_argument(
         "--written_n",
         type=int,
         default=15000,
-        help=(
-            "Nombre maximal de phrases "
-            "CoMeRe à conserver."
-        ),
+        help=("Nombre maximal de phrases CoMeRe à conserver."),
     )
 
     parser.add_argument(
         "--oral_n",
         type=int,
         default=20000,
-        help=(
-            "Nombre maximal de phrases "
-            "orales à conserver."
-        ),
+        help=("Nombre maximal de phrases orales à conserver."),
     )
 
     parser.add_argument(
@@ -512,61 +421,35 @@ def main():
     # --------------------------------------------------------------
 
     if not args.input.exists():
-
-        raise SystemExit(
-            f"Dossier introuvable : "
-            f"{args.input}"
-        )
+        raise SystemExit(f"Dossier introuvable : {args.input}")
 
     if not args.input.is_dir():
-
-        raise SystemExit(
-            f"--input doit être un dossier : "
-            f"{args.input}"
-        )
+        raise SystemExit(f"--input doit être un dossier : {args.input}")
 
     # --------------------------------------------------------------
     # Extraction
     # --------------------------------------------------------------
 
-    data, counts = extract(
-        args.input
-    )
+    data, counts = extract(args.input)
 
     print()
     print("=" * 60)
-    print(
-        "PHRASES DISPONIBLES AVANT ÉCHANTILLONNAGE"
-    )
+    print("PHRASES DISPONIBLES AVANT ÉCHANTILLONNAGE")
     print("=" * 60)
 
-    print(
-        f"CoMeRe : {counts['CoMeRe']:,}"
-    )
+    print(f"CoMeRe : {counts['CoMeRe']:,}")
 
-    print(
-        f"CFPP   : {counts['CFPP']:,}"
-    )
+    print(f"CFPP   : {counts['CFPP']:,}")
 
-    print(
-        f"CRFP   : {counts['CRFP']:,}"
-    )
+    print(f"CRFP   : {counts['CRFP']:,}")
 
-    print(
-        f"CLAPI  : {counts['CLAPI']:,}"
-    )
+    print(f"CLAPI  : {counts['CLAPI']:,}")
 
     print()
 
-    print(
-        f"Écrit total : "
-        f"{len(data['written']):,}"
-    )
+    print(f"Écrit total : {len(data['written']):,}")
 
-    print(
-        f"Oral total  : "
-        f"{len(data['oral']):,}"
-    )
+    print(f"Oral total  : {len(data['oral']):,}")
 
     # --------------------------------------------------------------
     # Sampling
@@ -601,7 +484,6 @@ def main():
         encoding="utf-8",
         newline="",
     ) as f:
-
         writer = csv.DictWriter(
             f,
             fieldnames=fields,
@@ -614,39 +496,23 @@ def main():
     # Résumé
     # --------------------------------------------------------------
 
-    written_final = sum(
-        row["register"]
-        == "written_conversational"
-        for row in rows
-    )
+    written_final = sum(row["register"] == "written_conversational" for row in rows)
 
-    oral_final = sum(
-        row["register"]
-        == "oral"
-        for row in rows
-    )
+    oral_final = sum(row["register"] == "oral" for row in rows)
 
     print()
     print("=" * 60)
     print("RÉSULTAT FINAL")
     print("=" * 60)
 
-    print(
-        f"Written : {written_final:,}"
-    )
+    print(f"Written : {written_final:,}")
 
-    print(
-        f"Oral    : {oral_final:,}"
-    )
+    print(f"Oral    : {oral_final:,}")
 
-    print(
-        f"Total   : {len(rows):,}"
-    )
+    print(f"Total   : {len(rows):,}")
 
     print()
-    print(
-        f"Sortie : {args.output.resolve()}"
-    )
+    print(f"Sortie : {args.output.resolve()}")
 
 
 if __name__ == "__main__":

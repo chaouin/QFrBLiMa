@@ -50,3 +50,6 @@ logs/
 # Local archives
 *.zip
 *.tar.gz
+
+# Ruff cache
+.ruff_cache/

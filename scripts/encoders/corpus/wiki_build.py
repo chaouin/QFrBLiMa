@@ -1,17 +1,27 @@
 import csv
 import hashlib
+import os
 import random
 import re
 import unicodedata
 from pathlib import Path
-import os
-
 
 # ============================================================
 # Configuration
 # ============================================================
 
-USB_ROOT = Path(os.environ.get("QFR_CORPUS_ROOT", str(Path(__file__).resolve().parents[3] / "data" / "training_corpus" / "raw"))).expanduser().resolve()
+USB_ROOT = (
+    Path(
+        os.environ.get(
+            "QFR_CORPUS_ROOT",
+            str(
+                Path(__file__).resolve().parents[3] / "data" / "training_corpus" / "raw"
+            ),
+        )
+    )
+    .expanduser()
+    .resolve()
+)
 WIKI_DIR = USB_ROOT / "data" / "wiki"
 
 FR_FILES = [
@@ -19,35 +29,17 @@ FR_FILES = [
     WIKI_DIR / "wiki_fr_part_ab.txt",
 ]
 
-QC_FILE = (
-    WIKI_DIR /
-    "wikipedia_quebec_clean_v2.txt"
-)
+QC_FILE = WIKI_DIR / "wikipedia_quebec_clean_v2.txt"
 
-OUTPUT_DIR = (
-    WIKI_DIR /
-    "balanced"
-)
+OUTPUT_DIR = WIKI_DIR / "balanced"
 
-OUTPUT_DIR.mkdir(
-    parents=True,
-    exist_ok=True
-)
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-OUT_FR = (
-    OUTPUT_DIR /
-    "wikipedia_fr_balanced.csv"
-)
+OUT_FR = OUTPUT_DIR / "wikipedia_fr_balanced.csv"
 
-OUT_QC = (
-    OUTPUT_DIR /
-    "wikipedia_qc_balanced.csv"
-)
+OUT_QC = OUTPUT_DIR / "wikipedia_qc_balanced.csv"
 
-OVERLAP_OUT = (
-    OUTPUT_DIR /
-    "wikipedia_fr_qc_overlap.txt"
-)
+OVERLAP_OUT = OUTPUT_DIR / "wikipedia_fr_qc_overlap.txt"
 
 SEED = 42
 
@@ -57,21 +49,17 @@ SEED = 42
 # ============================================================
 
 if not USB_ROOT.exists():
-    raise RuntimeError(
-        f"Racine du corpus introuvable : {USB_ROOT}"
-    )
+    raise RuntimeError(f"Racine du corpus introuvable : {USB_ROOT}")
 
 for path in FR_FILES + [QC_FILE]:
-
     if not path.exists():
-        raise FileNotFoundError(
-            f"Fichier introuvable : {path}"
-        )
+        raise FileNotFoundError(f"Fichier introuvable : {path}")
 
 
 # ============================================================
 # Normalisation
 # ============================================================
+
 
 def normalize_text(text):
     """
@@ -85,29 +73,15 @@ def normalize_text(text):
     if not text:
         return ""
 
-    text = unicodedata.normalize(
-        "NFKC",
-        text
-    )
+    text = unicodedata.normalize("NFKC", text)
 
     text = text.lower()
 
-    text = text.replace(
-        "\xa0",
-        " "
-    )
+    text = text.replace("\xa0", " ")
 
-    text = re.sub(
-        r"\s+",
-        " ",
-        text
-    )
+    text = re.sub(r"\s+", " ", text)
 
-    text = re.sub(
-        r"\s+([.,;:!?])",
-        r"\1",
-        text
-    )
+    text = re.sub(r"\s+([.,;:!?])", r"\1", text)
 
     return text.strip()
 
@@ -116,6 +90,7 @@ def normalize_text(text):
 # Hash compact
 # ============================================================
 
+
 def text_hash(text):
     """
     Hash 64 bits utilisé pour conserver les index en mémoire
@@ -123,17 +98,14 @@ def text_hash(text):
     """
 
     return int.from_bytes(
-        hashlib.blake2b(
-            text.encode("utf-8"),
-            digest_size=8
-        ).digest(),
-        byteorder="big"
+        hashlib.blake2b(text.encode("utf-8"), digest_size=8).digest(), byteorder="big"
     )
 
 
 # ============================================================
 # Charger Wikipedia QC
 # ============================================================
+
 
 def load_qc():
     """
@@ -153,31 +125,21 @@ def load_qc():
     print("LECTURE WIKIPEDIA QC")
     print("=" * 70)
 
-    with QC_FILE.open(
-        "r",
-        encoding="utf-8",
-        errors="ignore"
-    ) as f:
-
+    with QC_FILE.open("r", encoding="utf-8", errors="ignore") as f:
         for line in f:
-
             original = line.strip()
 
             if not original:
                 empty += 1
                 continue
 
-            normalized = normalize_text(
-                original
-            )
+            normalized = normalize_text(original)
 
             if not normalized:
                 empty += 1
                 continue
 
-            h = text_hash(
-                normalized
-            )
+            h = text_hash(normalized)
 
             if h in qc_hashes:
                 duplicates += 1
@@ -186,20 +148,11 @@ def load_qc():
             qc_hashes.add(h)
             qc_texts.append(original)
 
-    print(
-        f"Textes QC uniques : "
-        f"{len(qc_texts):,}"
-    )
+    print(f"Textes QC uniques : {len(qc_texts):,}")
 
-    print(
-        f"Doublons QC retirés : "
-        f"{duplicates:,}"
-    )
+    print(f"Doublons QC retirés : {duplicates:,}")
 
-    print(
-        f"Lignes vides ignorées : "
-        f"{empty:,}"
-    )
+    print(f"Lignes vides ignorées : {empty:,}")
 
     return qc_texts, qc_hashes
 
@@ -208,10 +161,8 @@ def load_qc():
 # Parcourir Wikipedia FR
 # ============================================================
 
-def process_fr(
-    qc_hashes,
-    target_size
-):
+
+def process_fr(qc_hashes, target_size):
     """
     Lit les deux morceaux Wikipedia FR comme un seul corpus.
 
@@ -221,9 +172,7 @@ def process_fr(
       exactement target_size exemples FR
     """
 
-    rng = random.Random(
-        SEED
-    )
+    rng = random.Random(SEED)
 
     # Hashes déjà rencontrés dans FR
     seen_fr = set()
@@ -242,26 +191,13 @@ def process_fr(
     print("LECTURE WIKIPEDIA FR")
     print("=" * 70)
 
-    with OVERLAP_OUT.open(
-        "w",
-        encoding="utf-8"
-    ) as overlap_file:
-
+    with OVERLAP_OUT.open("w", encoding="utf-8") as overlap_file:
         for fr_file in FR_FILES:
-
             print()
-            print(
-                f"Lecture : {fr_file.name}"
-            )
+            print(f"Lecture : {fr_file.name}")
 
-            with fr_file.open(
-                "r",
-                encoding="utf-8",
-                errors="ignore"
-            ) as f:
-
+            with fr_file.open("r", encoding="utf-8", errors="ignore") as f:
                 for line in f:
-
                     total_lines += 1
 
                     original = line.strip()
@@ -270,19 +206,13 @@ def process_fr(
                         empty += 1
                         continue
 
-                    normalized = (
-                        normalize_text(
-                            original
-                        )
-                    )
+                    normalized = normalize_text(original)
 
                     if not normalized:
                         empty += 1
                         continue
 
-                    h = text_hash(
-                        normalized
-                    )
+                    h = text_hash(normalized)
 
                     # ----------------------------
                     # Doublon interne FR
@@ -301,9 +231,7 @@ def process_fr(
                     if h in qc_hashes:
                         overlaps += 1
 
-                        overlap_file.write(
-                            original + "\n"
-                        )
+                        overlap_file.write(original + "\n")
 
                         continue
 
@@ -315,28 +243,16 @@ def process_fr(
 
                     # Reservoir sampling
                     if len(reservoir) < target_size:
-
-                        reservoir.append(
-                            original
-                        )
+                        reservoir.append(original)
 
                     else:
-
-                        j = rng.randint(
-                            0,
-                            valid_fr - 1
-                        )
+                        j = rng.randint(0, valid_fr - 1)
 
                         if j < target_size:
                             reservoir[j] = original
 
                     # Progression
-                    if (
-                        total_lines %
-                        1_000_000
-                        == 0
-                    ):
-
+                    if total_lines % 1_000_000 == 0:
                         print(
                             f"  {total_lines:,} lignes | "
                             f"{valid_fr:,} FI valides | "
@@ -348,33 +264,17 @@ def process_fr(
     print("STATISTIQUES FR")
     print("=" * 70)
 
-    print(
-        f"Lignes FR lues : "
-        f"{total_lines:,}"
-    )
+    print(f"Lignes FR lues : {total_lines:,}")
 
-    print(
-        f"FR uniques hors QC : "
-        f"{valid_fr:,}"
-    )
+    print(f"FR uniques hors QC : {valid_fr:,}")
 
-    print(
-        f"Doublons internes FR : "
-        f"{internal_duplicates:,}"
-    )
+    print(f"Doublons internes FR : {internal_duplicates:,}")
 
-    print(
-        f"Chevauchements FR/QC : "
-        f"{overlaps:,}"
-    )
+    print(f"Chevauchements FR/QC : {overlaps:,}")
 
-    print(
-        f"Lignes vides : "
-        f"{empty:,}"
-    )
+    print(f"Lignes vides : {empty:,}")
 
     if valid_fr < target_size:
-
         raise RuntimeError(
             f"Pas assez de données FI : "
             f"{valid_fr:,} disponibles contre "
@@ -386,10 +286,9 @@ def process_fr(
         {
             "total_lines": total_lines,
             "valid_fr": valid_fr,
-            "internal_duplicates":
-                internal_duplicates,
+            "internal_duplicates": internal_duplicates,
             "overlaps": overlaps,
-        }
+        },
     )
 
 
@@ -397,20 +296,10 @@ def process_fr(
 # Sauvegarder les corpus équilibrés
 # ============================================================
 
-def save_csv(
-    texts,
-    path,
-    variety,
-    label,
-    source
-):
 
-    with path.open(
-        "w",
-        encoding="utf-8",
-        newline=""
-    ) as f:
+def save_csv(texts, path, variety, label, source):
 
+    with path.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(
             f,
             fieldnames=[
@@ -419,25 +308,27 @@ def save_csv(
                 "label",
                 "genre",
                 "source",
-            ]
+            ],
         )
 
         writer.writeheader()
 
         for text in texts:
-
-            writer.writerow({
-                "text": text,
-                "variety": variety,
-                "label": label,
-                "genre": "encyclopedic",
-                "source": source,
-            })
+            writer.writerow(
+                {
+                    "text": text,
+                    "variety": variety,
+                    "label": label,
+                    "genre": "encyclopedic",
+                    "source": source,
+                }
+            )
 
 
 # ============================================================
 # Main
 # ============================================================
+
 
 def main():
 
@@ -445,42 +336,26 @@ def main():
     # 1. Québec
     # --------------------------------------------------------
 
-    qc_texts, qc_hashes = (
-        load_qc()
-    )
+    qc_texts, qc_hashes = load_qc()
 
-    target_size = len(
-        qc_texts
-    )
+    target_size = len(qc_texts)
 
     print()
-    print(
-        f"Objectif : {target_size:,} textes "
-        f"par variété."
-    )
+    print(f"Objectif : {target_size:,} textes par variété.")
 
     # --------------------------------------------------------
     # 2. France
     # --------------------------------------------------------
 
-    fr_texts, stats = (
-        process_fr(
-            qc_hashes=qc_hashes,
-            target_size=target_size
-        )
-    )
+    fr_texts, stats = process_fr(qc_hashes=qc_hashes, target_size=target_size)
 
     # --------------------------------------------------------
     # 3. Mélanger QC avec seed fixe
     # --------------------------------------------------------
 
-    rng = random.Random(
-        SEED
-    )
+    rng = random.Random(SEED)
 
-    rng.shuffle(
-        qc_texts
-    )
+    rng.shuffle(qc_texts)
 
     # --------------------------------------------------------
     # 4. Sauvegarde
@@ -491,105 +366,52 @@ def main():
     print("SAUVEGARDE")
     print("=" * 70)
 
-    save_csv(
-        texts=fr_texts,
-        path=OUT_FR,
-        variety="FI",
-        label=0,
-        source="Wikipedia_FR"
-    )
+    save_csv(texts=fr_texts, path=OUT_FR, variety="FI", label=0, source="Wikipedia_FR")
 
-    save_csv(
-        texts=qc_texts,
-        path=OUT_QC,
-        variety="FQ",
-        label=1,
-        source="Wikipedia_QC"
-    )
+    save_csv(texts=qc_texts, path=OUT_QC, variety="FQ", label=1, source="Wikipedia_QC")
 
     # --------------------------------------------------------
     # 5. Résumé
     # --------------------------------------------------------
 
-    n_overlap = (
-        stats["overlaps"]
-    )
+    n_overlap = stats["overlaps"]
 
-    qc_n = len(
-        qc_texts
-    )
+    qc_n = len(qc_texts)
 
-    fr_original = (
-        stats["total_lines"]
-    )
+    fr_original = stats["total_lines"]
 
-    overlap_qc_pct = (
-        n_overlap /
-        qc_n *
-        100
-        if qc_n
-        else 0
-    )
+    overlap_qc_pct = n_overlap / qc_n * 100 if qc_n else 0
 
-    overlap_fr_pct = (
-        n_overlap /
-        fr_original *
-        100
-        if fr_original
-        else 0
-    )
+    overlap_fr_pct = n_overlap / fr_original * 100 if fr_original else 0
 
     print()
     print("=" * 70)
     print("CHEVAUCHEMENT FR / QC")
     print("=" * 70)
 
-    print(
-        f"Textes QC également trouvés "
-        f"dans FR : {n_overlap:,}"
-    )
+    print(f"Textes QC également trouvés dans FR : {n_overlap:,}")
 
-    print(
-        f"≈ {overlap_qc_pct:.2f}% "
-        f"de la taille du corpus QC"
-    )
+    print(f"≈ {overlap_qc_pct:.2f}% de la taille du corpus QC")
 
-    print(
-        f"≈ {overlap_fr_pct:.4f}% "
-        f"du corpus FR brut"
-    )
+    print(f"≈ {overlap_fr_pct:.4f}% du corpus FR brut")
 
     print()
     print("=" * 70)
     print("RÉSULTAT FINAL")
     print("=" * 70)
 
-    print(
-        f"FI : {len(fr_texts):,}"
-    )
+    print(f"FI : {len(fr_texts):,}")
 
-    print(
-        f"FQ : {len(qc_texts):,}"
-    )
+    print(f"FQ : {len(qc_texts):,}")
 
-    print(
-        f"Total : "
-        f"{len(fr_texts) + len(qc_texts):,}"
-    )
+    print(f"Total : {len(fr_texts) + len(qc_texts):,}")
 
     print()
-    print(
-        f"FR équilibré : {OUT_FR}"
-    )
+    print(f"FR équilibré : {OUT_FR}")
 
-    print(
-        f"QC équilibré : {OUT_QC}"
-    )
+    print(f"QC équilibré : {OUT_QC}")
 
-    print(
-        f"Chevauchements : "
-        f"{OVERLAP_OUT}"
-    )
+    print(f"Chevauchements : {OVERLAP_OUT}")
 
 
 if __name__ == "__main__":

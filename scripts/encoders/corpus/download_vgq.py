@@ -1,13 +1,13 @@
 # download_vgq.py
 
+import os
 import re
 import time
 from pathlib import Path
-import os
 from urllib.parse import urljoin
 
-import pymupdf
 import pandas as pd
+import pymupdf
 import requests
 import spacy
 from bs4 import BeautifulSoup
@@ -17,26 +17,31 @@ BASE = "https://www.vgq.qc.ca"
 CATEGORY_URLS = [
     # Audit financier / audit de performance
     "https://www.vgq.qc.ca/fr/publications?annee=&typeRapport=RA",
-
     # Rapports annuels de gestion
     "https://www.vgq.qc.ca/fr/publications?annee=&typeRapport=RG",
-
     # Commissaire au développement durable
     "https://www.vgq.qc.ca/fr/publications?annee=&lang=fr&typeRapport=CDD",
 ]
 
-OUT_DIR = Path(os.environ.get("QFR_CORPUS_ROOT", str(Path(__file__).resolve().parents[3] / "data" / "training_corpus" / "raw"))).expanduser().resolve() / "data"
+OUT_DIR = (
+    Path(
+        os.environ.get(
+            "QFR_CORPUS_ROOT",
+            str(
+                Path(__file__).resolve().parents[3] / "data" / "training_corpus" / "raw"
+            ),
+        )
+    )
+    .expanduser()
+    .resolve()
+    / "data"
+)
 PDF_DIR = OUT_DIR / "vgq"
 PDF_DIR.mkdir(parents=True, exist_ok=True)
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 research-corpus-builder/1.0"
-}
+HEADERS = {"User-Agent": "Mozilla/5.0 research-corpus-builder/1.0"}
 
-nlp = spacy.load(
-    "fr_core_news_sm",
-    disable=["ner", "tagger", "lemmatizer"]
-)
+nlp = spacy.load("fr_core_news_sm", disable=["ner", "tagger", "lemmatizer"])
 
 nlp.max_length = 3_000_000
 
@@ -181,15 +186,17 @@ def main():
             sentences = sentence_split(text)
 
             for sentence in sentences:
-                rows.append({
-                    "text": sentence,
-                    "variety": "FQ",
-                    "genre": "government_report",
-                    "source": "VGQ",
-                    "document_id": publication_id,
-                    "document_url": publication_url,
-                    "pdf_url": pdf_url,
-                })
+                rows.append(
+                    {
+                        "text": sentence,
+                        "variety": "FQ",
+                        "genre": "government_report",
+                        "source": "VGQ",
+                        "document_id": publication_id,
+                        "document_url": publication_url,
+                        "pdf_url": pdf_url,
+                    }
+                )
 
             print(f"  {len(sentences)} phrases")
 

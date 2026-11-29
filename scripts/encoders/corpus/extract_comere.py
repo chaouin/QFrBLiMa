@@ -1,30 +1,35 @@
 import csv
+import os
 import re
 from pathlib import Path
-import os
 
 import spacy
 from lxml import etree
-
 
 # ============================================================
 # Configuration
 # ============================================================
 
-USB_ROOT = Path(os.environ.get("QFR_CORPUS_ROOT", str(Path(__file__).resolve().parents[3] / "data" / "training_corpus" / "raw"))).expanduser().resolve()
+USB_ROOT = (
+    Path(
+        os.environ.get(
+            "QFR_CORPUS_ROOT",
+            str(
+                Path(__file__).resolve().parents[3] / "data" / "training_corpus" / "raw"
+            ),
+        )
+    )
+    .expanduser()
+    .resolve()
+)
 
 if not USB_ROOT.exists():
-    raise RuntimeError(
-        f"Racine du corpus introuvable : {USB_ROOT}"
-    )
+    raise RuntimeError(f"Racine du corpus introuvable : {USB_ROOT}")
 
 OUT_DIR = USB_ROOT / "data" / "comere"
 EXTRACT_DIR = OUT_DIR / "extracted"
 
-OUTPUT_CSV = (
-    OUT_DIR /
-    "comere_informal_web_sentences.csv"
-)
+OUTPUT_CSV = OUT_DIR / "comere_informal_web_sentences.csv"
 
 # Nombre maximum total de phrases FI
 MAX_TOTAL_SENTENCES = 200_000
@@ -68,6 +73,7 @@ nlp.max_length = 3_000_000
 # Vérification fichiers
 # ============================================================
 
+
 def should_keep_file(path):
     filename = path.name.lower()
     full_path = str(path).lower()
@@ -102,6 +108,7 @@ def should_keep_file(path):
 # ============================================================
 # Nettoyage
 # ============================================================
+
 
 def clean_text(text):
     if not text:
@@ -142,6 +149,7 @@ def clean_text(text):
 # XML / TEI
 # ============================================================
 
+
 def extract_xml_text(path):
     parser = etree.XMLParser(
         recover=True,
@@ -170,11 +178,8 @@ def extract_xml_text(path):
     }
 
     for element in root.iter():
-
         try:
-            tag = etree.QName(
-                element
-            ).localname.lower()
+            tag = etree.QName(element).localname.lower()
 
         except Exception:
             continue
@@ -183,9 +188,7 @@ def extract_xml_text(path):
             continue
 
         text = " ".join(
-            part.strip()
-            for part in element.itertext()
-            if part and part.strip()
+            part.strip() for part in element.itertext() if part and part.strip()
         )
 
         text = clean_text(text)
@@ -195,9 +198,7 @@ def extract_xml_text(path):
 
     if not blocks:
         text = " ".join(
-            part.strip()
-            for part in root.itertext()
-            if part and part.strip()
+            part.strip() for part in root.itertext() if part and part.strip()
         )
 
         text = clean_text(text)
@@ -212,6 +213,7 @@ def extract_xml_text(path):
 # TXT
 # ============================================================
 
+
 def extract_txt(path):
     encodings = [
         "utf-8",
@@ -221,15 +223,10 @@ def extract_txt(path):
     ]
 
     for encoding in encodings:
-
         try:
-            text = path.read_text(
-                encoding=encoding
-            )
+            text = path.read_text(encoding=encoding)
 
-            return [
-                clean_text(text)
-            ]
+            return [clean_text(text)]
 
         except UnicodeDecodeError:
             continue
@@ -239,14 +236,13 @@ def extract_txt(path):
         errors="ignore",
     )
 
-    return [
-        clean_text(text)
-    ]
+    return [clean_text(text)]
 
 
 # ============================================================
 # Segmentation en phrases
 # ============================================================
+
 
 def sentence_split(text):
     if not text:
@@ -255,7 +251,7 @@ def sentence_split(text):
     chunk_size = 500_000
 
     chunks = [
-        text[i:i + chunk_size]
+        text[i : i + chunk_size]
         for i in range(
             0,
             len(text),
@@ -266,11 +262,9 @@ def sentence_split(text):
     results = []
 
     for chunk in chunks:
-
         doc = nlp(chunk)
 
         for sent in doc.sents:
-
             sentence = sent.text.strip()
 
             if not sentence:
@@ -287,25 +281,14 @@ def sentence_split(text):
             if len(words) > 120:
                 continue
 
-            alpha_count = sum(
-                char.isalpha()
-                for char in sentence
-            )
+            alpha_count = sum(char.isalpha() for char in sentence)
 
-            alpha_ratio = (
-                alpha_count /
-                max(
-                    len(sentence),
-                    1
-                )
-            )
+            alpha_ratio = alpha_count / max(len(sentence), 1)
 
             if alpha_ratio < 0.40:
                 continue
 
-            results.append(
-                sentence
-            )
+            results.append(sentence)
 
     return results
 
@@ -314,14 +297,12 @@ def sentence_split(text):
 # Sous-corpus
 # ============================================================
 
+
 def get_subcorpus_name(path):
     for part in path.parts:
-
         part_lower = part.lower()
 
-        if part_lower.startswith(
-            "cmr-"
-        ):
+        if part_lower.startswith("cmr-"):
             return part_lower
 
     return "unknown"
@@ -331,11 +312,9 @@ def get_subcorpus_name(path):
 # Type Web
 # ============================================================
 
+
 def detect_type(path):
-    joined = "/".join(
-        part.lower()
-        for part in path.parts
-    )
+    joined = "/".join(part.lower() for part in path.parts)
 
     keywords = {
         "forum": "forum",
@@ -352,7 +331,6 @@ def detect_type(path):
     }
 
     for keyword, category in keywords.items():
-
         if keyword in joined:
             return category
 
@@ -363,6 +341,7 @@ def detect_type(path):
 # Fichiers déjà extraits
 # ============================================================
 
+
 def get_existing_files():
     files = []
 
@@ -371,17 +350,9 @@ def get_existing_files():
         "*.tei",
         "*.txt",
     ]:
-        files.extend(
-            EXTRACT_DIR.rglob(
-                suffix
-            )
-        )
+        files.extend(EXTRACT_DIR.rglob(suffix))
 
-    files = [
-        path
-        for path in files
-        if should_keep_file(path)
-    ]
+    files = [path for path in files if should_keep_file(path)]
 
     return sorted(files)
 
@@ -390,19 +361,15 @@ def get_existing_files():
 # Programme principal
 # ============================================================
 
+
 def main():
 
     files = get_existing_files()
 
-    print(
-        f"{len(files):,} fichiers utiles trouvés "
-        f"dans {EXTRACT_DIR}"
-    )
+    print(f"{len(files):,} fichiers utiles trouvés dans {EXTRACT_DIR}")
 
     if not files:
-        raise RuntimeError(
-            "Aucun fichier CoMeRe extrait trouvé."
-        )
+        raise RuntimeError("Aucun fichier CoMeRe extrait trouvé.")
 
     fieldnames = [
         "text",
@@ -421,78 +388,38 @@ def main():
 
     seen_texts = set()
 
-    with OUTPUT_CSV.open(
-        "w",
-        encoding="utf-8",
-        newline=""
-    ) as f_out:
-
-        writer = csv.DictWriter(
-            f_out,
-            fieldnames=fieldnames
-        )
+    with OUTPUT_CSV.open("w", encoding="utf-8", newline="") as f_out:
+        writer = csv.DictWriter(f_out, fieldnames=fieldnames)
 
         writer.writeheader()
 
-        for i, path in enumerate(
-            files,
-            start=1
-        ):
-
+        for i, path in enumerate(files, start=1):
             if total_count >= MAX_TOTAL_SENTENCES:
                 break
 
-            relative_path = (
-                path.relative_to(
-                    EXTRACT_DIR
-                )
-            )
+            relative_path = path.relative_to(EXTRACT_DIR)
 
-            subcorpus = (
-                get_subcorpus_name(
-                    relative_path
-                )
-            )
+            subcorpus = get_subcorpus_name(relative_path)
 
-            current_subcorpus_count = (
-                subcorpus_counts.get(
-                    subcorpus,
-                    0
-                )
-            )
+            current_subcorpus_count = subcorpus_counts.get(subcorpus, 0)
 
             # Si ce sous-corpus a déjà atteint son plafond
-            if (
-                current_subcorpus_count
-                >= MAX_PER_SUBCORPUS
-            ):
+            if current_subcorpus_count >= MAX_PER_SUBCORPUS:
                 continue
 
-            print(
-                f"[{i}/{len(files)}] "
-                f"{relative_path}"
-            )
+            print(f"[{i}/{len(files)}] {relative_path}")
 
             try:
-
-                suffix = (
-                    path
-                    .suffix
-                    .lower()
-                )
+                suffix = path.suffix.lower()
 
                 if suffix in {
                     ".xml",
                     ".tei",
                 }:
-                    blocks = extract_xml_text(
-                        path
-                    )
+                    blocks = extract_xml_text(path)
 
                 elif suffix == ".txt":
-                    blocks = extract_txt(
-                        path
-                    )
+                    blocks = extract_txt(path)
 
                 else:
                     continue
@@ -502,89 +429,54 @@ def main():
                 stop_subcorpus = False
 
                 for block in blocks:
-
-                    sentences = sentence_split(
-                        block
-                    )
+                    sentences = sentence_split(block)
 
                     for sentence in sentences:
-
-                        if (
-                            total_count
-                            >= MAX_TOTAL_SENTENCES
-                        ):
+                        if total_count >= MAX_TOTAL_SENTENCES:
                             break
 
-                        if (
-                            subcorpus_counts.get(
-                                subcorpus,
-                                0
-                            )
-                            >= MAX_PER_SUBCORPUS
-                        ):
+                        if subcorpus_counts.get(subcorpus, 0) >= MAX_PER_SUBCORPUS:
                             stop_subcorpus = True
                             break
 
                         # Déduplication globale
-                        normalized = (
-                            sentence
-                            .strip()
-                            .lower()
-                        )
+                        normalized = sentence.strip().lower()
 
                         if normalized in seen_texts:
                             continue
 
-                        seen_texts.add(
-                            normalized
-                        )
+                        seen_texts.add(normalized)
 
-                        writer.writerow({
-                            "text": sentence,
-                            "variety": "FI",
-                            "label": 0,
-                            "genre": "informal_web",
-                            "source": "CoMeRe",
-                            "subcorpus": subcorpus,
-                            "web_type": detect_type(
-                                relative_path
-                            ),
-                            "document": str(
-                                relative_path
-                            ),
-                        })
+                        writer.writerow(
+                            {
+                                "text": sentence,
+                                "variety": "FI",
+                                "label": 0,
+                                "genre": "informal_web",
+                                "source": "CoMeRe",
+                                "subcorpus": subcorpus,
+                                "web_type": detect_type(relative_path),
+                                "document": str(relative_path),
+                            }
+                        )
 
                         total_count += 1
 
                         file_count += 1
 
-                        subcorpus_counts[
-                            subcorpus
-                        ] = (
-                            subcorpus_counts.get(
-                                subcorpus,
-                                0
-                            )
-                            + 1
+                        subcorpus_counts[subcorpus] = (
+                            subcorpus_counts.get(subcorpus, 0) + 1
                         )
 
-                    if (
-                        total_count
-                        >= MAX_TOTAL_SENTENCES
-                    ):
+                    if total_count >= MAX_TOTAL_SENTENCES:
                         break
 
                     if stop_subcorpus:
                         break
 
-                print(
-                    f"  -> {file_count:,} phrases gardées"
-                )
+                print(f"  -> {file_count:,} phrases gardées")
 
-                print(
-                    f"  Total : {total_count:,} / "
-                    f"{MAX_TOTAL_SENTENCES:,}"
-                )
+                print(f"  Total : {total_count:,} / {MAX_TOTAL_SENTENCES:,}")
 
                 print(
                     f"  {subcorpus} : "
@@ -593,10 +485,7 @@ def main():
                 )
 
             except Exception as e:
-
-                print(
-                    f"  ERREUR : {e}"
-                )
+                print(f"  ERREUR : {e}")
 
     # ========================================================
     # Résumé
@@ -607,31 +496,18 @@ def main():
     print("TERMINÉ")
     print("=" * 70)
 
-    print(
-        f"Total final : "
-        f"{total_count:,} phrases"
-    )
+    print(f"Total final : {total_count:,} phrases")
 
     print()
-    print(
-        "Répartition par sous-corpus :"
-    )
+    print("Répartition par sous-corpus :")
 
     for subcorpus, count in sorted(
-        subcorpus_counts.items(),
-        key=lambda x: x[1],
-        reverse=True
+        subcorpus_counts.items(), key=lambda x: x[1], reverse=True
     ):
-
-        print(
-            f"{subcorpus}: {count:,}"
-        )
+        print(f"{subcorpus}: {count:,}")
 
     print()
-    print(
-        f"Sauvegardé : "
-        f"{OUTPUT_CSV}"
-    )
+    print(f"Sauvegardé : {OUTPUT_CSV}")
 
 
 if __name__ == "__main__":

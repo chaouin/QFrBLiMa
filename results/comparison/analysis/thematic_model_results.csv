@@ -1,0 +1,253 @@
+category,n_markers,model,metric,accuracy_pct
+"Business, Commerce and Finance",34,Gemini 3.8 Flash,mean_single_order_accuracy,96.76470588235294
+"Business, Commerce and Finance",34,Claude Opus 4.8,mean_single_order_accuracy,84.70588235294117
+"Business, Commerce and Finance",34,GPT-5.4,mean_single_order_accuracy,75.0
+"Business, Commerce and Finance",34,Gemma 4 12B IT,mean_single_order_accuracy,45.294117647058826
+"Business, Commerce and Finance",34,Mistral NeMo 12B Instruct,mean_single_order_accuracy,51.76470588235295
+"Business, Commerce and Finance",34,Qwen3 8B,mean_single_order_accuracy,43.8235294117647
+"Business, Commerce and Finance",34,Aya Expanse 8B,mean_single_order_accuracy,42.64705882352941
+"Business, Commerce and Finance",34,Llama 3.1 8B Instruct,mean_single_order_accuracy,26.176470588235297
+Construction and Tools,22,Gemini 3.8 Flash,mean_single_order_accuracy,99.54545454545455
+Construction and Tools,22,Claude Opus 4.8,mean_single_order_accuracy,82.72727272727273
+Construction and Tools,22,GPT-5.4,mean_single_order_accuracy,67.72727272727272
+Construction and Tools,22,Gemma 4 12B IT,mean_single_order_accuracy,70.9090909090909
+Construction and Tools,22,Mistral NeMo 12B Instruct,mean_single_order_accuracy,50.90909090909091
+Construction and Tools,22,Qwen3 8B,mean_single_order_accuracy,50.90909090909091
+Construction and Tools,22,Aya Expanse 8B,mean_single_order_accuracy,44.09090909090909
+Construction and Tools,22,Llama 3.1 8B Instruct,mean_single_order_accuracy,36.81818181818181
+Education and Social Services,9,Gemini 3.8 Flash,mean_single_order_accuracy,100.0
+Education and Social Services,9,Claude Opus 4.8,mean_single_order_accuracy,98.88888888888889
+Education and Social Services,9,GPT-5.4,mean_single_order_accuracy,95.55555555555556
+Education and Social Services,9,Gemma 4 12B IT,mean_single_order_accuracy,80.0
+Education and Social Services,9,Mistral NeMo 12B Instruct,mean_single_order_accuracy,63.33333333333333
+Education and Social Services,9,Qwen3 8B,mean_single_order_accuracy,50.0
+Education and Social Services,9,Aya Expanse 8B,mean_single_order_accuracy,45.55555555555556
+Education and Social Services,9,Llama 3.1 8B Instruct,mean_single_order_accuracy,38.88888888888889
+Everyday Life and Consumer Goods,16,Gemini 3.8 Flash,mean_single_order_accuracy,69.375
+Everyday Life and Consumer Goods,16,Claude Opus 4.8,mean_single_order_accuracy,75.0
+Everyday Life and Consumer Goods,16,GPT-5.4,mean_single_order_accuracy,66.875
+Everyday Life and Consumer Goods,16,Gemma 4 12B IT,mean_single_order_accuracy,61.875
+Everyday Life and Consumer Goods,16,Mistral NeMo 12B Instruct,mean_single_order_accuracy,53.125
+Everyday Life and Consumer Goods,16,Qwen3 8B,mean_single_order_accuracy,52.5
+Everyday Life and Consumer Goods,16,Aya Expanse 8B,mean_single_order_accuracy,48.125
+Everyday Life and Consumer Goods,16,Llama 3.1 8B Instruct,mean_single_order_accuracy,50.0
+Food and Hospitality,20,Gemini 3.8 Flash,mean_single_order_accuracy,98.0
+Food and Hospitality,20,Claude Opus 4.8,mean_single_order_accuracy,84.5
+Food and Hospitality,20,GPT-5.4,mean_single_order_accuracy,85.5
+Food and Hospitality,20,Gemma 4 12B IT,mean_single_order_accuracy,70.5
+Food and Hospitality,20,Mistral NeMo 12B Instruct,mean_single_order_accuracy,63.0
+Food and Hospitality,20,Qwen3 8B,mean_single_order_accuracy,47.0
+Food and Hospitality,20,Aya Expanse 8B,mean_single_order_accuracy,53.0
+Food and Hospitality,20,Llama 3.1 8B Instruct,mean_single_order_accuracy,45.0
+Health and Medicine,16,Gemini 3.8 Flash,mean_single_order_accuracy,93.125
+Health and Medicine,16,Claude Opus 4.8,mean_single_order_accuracy,87.5
+Health and Medicine,16,GPT-5.4,mean_single_order_accuracy,86.875
+Health and Medicine,16,Gemma 4 12B IT,mean_single_order_accuracy,60.0
+Health and Medicine,16,Mistral NeMo 12B Instruct,mean_single_order_accuracy,49.375
+Health and Medicine,16,Qwen3 8B,mean_single_order_accuracy,47.5
+Health and Medicine,16,Aya Expanse 8B,mean_single_order_accuracy,46.25
+Health and Medicine,16,Llama 3.1 8B Instruct,mean_single_order_accuracy,38.125
+Public Administration and Law,20,Gemini 3.8 Flash,mean_single_order_accuracy,96.0
+Public Administration and Law,20,Claude Opus 4.8,mean_single_order_accuracy,83.5
+Public Administration and Law,20,GPT-5.4,mean_single_order_accuracy,76.0
+Public Administration and Law,20,Gemma 4 12B IT,mean_single_order_accuracy,46.5
+Public Administration and Law,20,Mistral NeMo 12B Instruct,mean_single_order_accuracy,49.0
+Public Administration and Law,20,Qwen3 8B,mean_single_order_accuracy,49.5
+Public Administration and Law,20,Aya Expanse 8B,mean_single_order_accuracy,46.5
+Public Administration and Law,20,Llama 3.1 8B Instruct,mean_single_order_accuracy,22.5
+Road Use and Safety,8,Gemini 3.8 Flash,mean_single_order_accuracy,100.0
+Road Use and Safety,8,Claude Opus 4.8,mean_single_order_accuracy,51.24999999999999
+Road Use and Safety,8,GPT-5.4,mean_single_order_accuracy,66.25
+Road Use and Safety,8,Gemma 4 12B IT,mean_single_order_accuracy,43.75
+Road Use and Safety,8,Mistral NeMo 12B Instruct,mean_single_order_accuracy,50.0
+Road Use and Safety,8,Qwen3 8B,mean_single_order_accuracy,48.75
+Road Use and Safety,8,Aya Expanse 8B,mean_single_order_accuracy,43.75
+Road Use and Safety,8,Llama 3.1 8B Instruct,mean_single_order_accuracy,10.0
+Science and Nature,30,Gemini 3.8 Flash,mean_single_order_accuracy,86.33333333333333
+Science and Nature,30,Claude Opus 4.8,mean_single_order_accuracy,76.0
+Science and Nature,30,GPT-5.4,mean_single_order_accuracy,67.66666666666666
+Science and Nature,30,Gemma 4 12B IT,mean_single_order_accuracy,59.66666666666667
+Science and Nature,30,Mistral NeMo 12B Instruct,mean_single_order_accuracy,56.99999999999999
+Science and Nature,30,Qwen3 8B,mean_single_order_accuracy,43.0
+Science and Nature,30,Aya Expanse 8B,mean_single_order_accuracy,53.0
+Science and Nature,30,Llama 3.1 8B Instruct,mean_single_order_accuracy,38.333333333333336
+Sports and Recreation,45,Gemini 3.8 Flash,mean_single_order_accuracy,99.77777777777777
+Sports and Recreation,45,Claude Opus 4.8,mean_single_order_accuracy,94.22222222222221
+Sports and Recreation,45,GPT-5.4,mean_single_order_accuracy,81.11111111111111
+Sports and Recreation,45,Gemma 4 12B IT,mean_single_order_accuracy,71.77777777777777
+Sports and Recreation,45,Mistral NeMo 12B Instruct,mean_single_order_accuracy,51.55555555555556
+Sports and Recreation,45,Qwen3 8B,mean_single_order_accuracy,52.0
+Sports and Recreation,45,Aya Expanse 8B,mean_single_order_accuracy,43.333333333333336
+Sports and Recreation,45,Llama 3.1 8B Instruct,mean_single_order_accuracy,26.666666666666668
+Technology and Communications,13,Gemini 3.8 Flash,mean_single_order_accuracy,100.0
+Technology and Communications,13,Claude Opus 4.8,mean_single_order_accuracy,90.76923076923077
+Technology and Communications,13,GPT-5.4,mean_single_order_accuracy,63.07692307692307
+Technology and Communications,13,Gemma 4 12B IT,mean_single_order_accuracy,40.76923076923077
+Technology and Communications,13,Mistral NeMo 12B Instruct,mean_single_order_accuracy,47.69230769230769
+Technology and Communications,13,Qwen3 8B,mean_single_order_accuracy,34.61538461538461
+Technology and Communications,13,Aya Expanse 8B,mean_single_order_accuracy,45.38461538461539
+Technology and Communications,13,Llama 3.1 8B Instruct,mean_single_order_accuracy,33.84615384615385
+Transportation and Vehicles,8,Gemini 3.8 Flash,mean_single_order_accuracy,97.5
+Transportation and Vehicles,8,Claude Opus 4.8,mean_single_order_accuracy,87.5
+Transportation and Vehicles,8,GPT-5.4,mean_single_order_accuracy,83.75
+Transportation and Vehicles,8,Gemma 4 12B IT,mean_single_order_accuracy,75.0
+Transportation and Vehicles,8,Mistral NeMo 12B Instruct,mean_single_order_accuracy,67.5
+Transportation and Vehicles,8,Qwen3 8B,mean_single_order_accuracy,52.5
+Transportation and Vehicles,8,Aya Expanse 8B,mean_single_order_accuracy,52.5
+Transportation and Vehicles,8,Llama 3.1 8B Instruct,mean_single_order_accuracy,26.25
+"Business, Commerce and Finance",34,Gemini 3.8 Flash,order_robust_accuracy,95.88235294117648
+"Business, Commerce and Finance",34,Claude Opus 4.8,order_robust_accuracy,72.35294117647058
+"Business, Commerce and Finance",34,GPT-5.4,order_robust_accuracy,64.70588235294117
+"Business, Commerce and Finance",34,Gemma 4 12B IT,order_robust_accuracy,32.35294117647059
+"Business, Commerce and Finance",34,Mistral NeMo 12B Instruct,order_robust_accuracy,7.647058823529412
+"Business, Commerce and Finance",34,Qwen3 8B,order_robust_accuracy,4.117647058823529
+"Business, Commerce and Finance",34,Aya Expanse 8B,order_robust_accuracy,7.647058823529412
+"Business, Commerce and Finance",34,Llama 3.1 8B Instruct,order_robust_accuracy,5.88235294117647
+Construction and Tools,22,Gemini 3.8 Flash,order_robust_accuracy,99.0909090909091
+Construction and Tools,22,Claude Opus 4.8,order_robust_accuracy,76.36363636363637
+Construction and Tools,22,GPT-5.4,order_robust_accuracy,56.36363636363636
+Construction and Tools,22,Gemma 4 12B IT,order_robust_accuracy,53.63636363636364
+Construction and Tools,22,Mistral NeMo 12B Instruct,order_robust_accuracy,6.363636363636363
+Construction and Tools,22,Qwen3 8B,order_robust_accuracy,2.727272727272727
+Construction and Tools,22,Aya Expanse 8B,order_robust_accuracy,3.6363636363636362
+Construction and Tools,22,Llama 3.1 8B Instruct,order_robust_accuracy,13.636363636363635
+Education and Social Services,9,Gemini 3.8 Flash,order_robust_accuracy,100.0
+Education and Social Services,9,Claude Opus 4.8,order_robust_accuracy,97.77777777777777
+Education and Social Services,9,GPT-5.4,order_robust_accuracy,91.11111111111111
+Education and Social Services,9,Gemma 4 12B IT,order_robust_accuracy,68.88888888888889
+Education and Social Services,9,Mistral NeMo 12B Instruct,order_robust_accuracy,37.77777777777778
+Education and Social Services,9,Qwen3 8B,order_robust_accuracy,15.555555555555555
+Education and Social Services,9,Aya Expanse 8B,order_robust_accuracy,0.0
+Education and Social Services,9,Llama 3.1 8B Instruct,order_robust_accuracy,4.444444444444445
+Everyday Life and Consumer Goods,16,Gemini 3.8 Flash,order_robust_accuracy,65.0
+Everyday Life and Consumer Goods,16,Claude Opus 4.8,order_robust_accuracy,70.0
+Everyday Life and Consumer Goods,16,GPT-5.4,order_robust_accuracy,57.49999999999999
+Everyday Life and Consumer Goods,16,Gemma 4 12B IT,order_robust_accuracy,50.0
+Everyday Life and Consumer Goods,16,Mistral NeMo 12B Instruct,order_robust_accuracy,15.0
+Everyday Life and Consumer Goods,16,Qwen3 8B,order_robust_accuracy,6.25
+Everyday Life and Consumer Goods,16,Aya Expanse 8B,order_robust_accuracy,3.75
+Everyday Life and Consumer Goods,16,Llama 3.1 8B Instruct,order_robust_accuracy,30.0
+Food and Hospitality,20,Gemini 3.8 Flash,order_robust_accuracy,97.0
+Food and Hospitality,20,Claude Opus 4.8,order_robust_accuracy,77.0
+Food and Hospitality,20,GPT-5.4,order_robust_accuracy,78.0
+Food and Hospitality,20,Gemma 4 12B IT,order_robust_accuracy,61.0
+Food and Hospitality,20,Mistral NeMo 12B Instruct,order_robust_accuracy,27.0
+Food and Hospitality,20,Qwen3 8B,order_robust_accuracy,7.000000000000001
+Food and Hospitality,20,Aya Expanse 8B,order_robust_accuracy,15.0
+Food and Hospitality,20,Llama 3.1 8B Instruct,order_robust_accuracy,25.0
+Health and Medicine,16,Gemini 3.8 Flash,order_robust_accuracy,92.5
+Health and Medicine,16,Claude Opus 4.8,order_robust_accuracy,81.25
+Health and Medicine,16,GPT-5.4,order_robust_accuracy,76.25
+Health and Medicine,16,Gemma 4 12B IT,order_robust_accuracy,45.0
+Health and Medicine,16,Mistral NeMo 12B Instruct,order_robust_accuracy,1.25
+Health and Medicine,16,Qwen3 8B,order_robust_accuracy,6.25
+Health and Medicine,16,Aya Expanse 8B,order_robust_accuracy,7.5
+Health and Medicine,16,Llama 3.1 8B Instruct,order_robust_accuracy,12.5
+Public Administration and Law,20,Gemini 3.8 Flash,order_robust_accuracy,94.0
+Public Administration and Law,20,Claude Opus 4.8,order_robust_accuracy,77.0
+Public Administration and Law,20,GPT-5.4,order_robust_accuracy,68.0
+Public Administration and Law,20,Gemma 4 12B IT,order_robust_accuracy,38.0
+Public Administration and Law,20,Mistral NeMo 12B Instruct,order_robust_accuracy,2.0
+Public Administration and Law,20,Qwen3 8B,order_robust_accuracy,6.0
+Public Administration and Law,20,Aya Expanse 8B,order_robust_accuracy,0.0
+Public Administration and Law,20,Llama 3.1 8B Instruct,order_robust_accuracy,3.0
+Road Use and Safety,8,Gemini 3.8 Flash,order_robust_accuracy,100.0
+Road Use and Safety,8,Claude Opus 4.8,order_robust_accuracy,27.500000000000004
+Road Use and Safety,8,GPT-5.4,order_robust_accuracy,42.5
+Road Use and Safety,8,Gemma 4 12B IT,order_robust_accuracy,10.0
+Road Use and Safety,8,Mistral NeMo 12B Instruct,order_robust_accuracy,0.0
+Road Use and Safety,8,Qwen3 8B,order_robust_accuracy,0.0
+Road Use and Safety,8,Aya Expanse 8B,order_robust_accuracy,5.0
+Road Use and Safety,8,Llama 3.1 8B Instruct,order_robust_accuracy,2.5
+Science and Nature,30,Gemini 3.8 Flash,order_robust_accuracy,84.0
+Science and Nature,30,Claude Opus 4.8,order_robust_accuracy,62.66666666666667
+Science and Nature,30,GPT-5.4,order_robust_accuracy,56.00000000000001
+Science and Nature,30,Gemma 4 12B IT,order_robust_accuracy,48.0
+Science and Nature,30,Mistral NeMo 12B Instruct,order_robust_accuracy,20.666666666666668
+Science and Nature,30,Qwen3 8B,order_robust_accuracy,8.666666666666668
+Science and Nature,30,Aya Expanse 8B,order_robust_accuracy,16.666666666666664
+Science and Nature,30,Llama 3.1 8B Instruct,order_robust_accuracy,7.333333333333333
+Sports and Recreation,45,Gemini 3.8 Flash,order_robust_accuracy,99.55555555555556
+Sports and Recreation,45,Claude Opus 4.8,order_robust_accuracy,88.44444444444444
+Sports and Recreation,45,GPT-5.4,order_robust_accuracy,76.0
+Sports and Recreation,45,Gemma 4 12B IT,order_robust_accuracy,65.77777777777779
+Sports and Recreation,45,Mistral NeMo 12B Instruct,order_robust_accuracy,8.0
+Sports and Recreation,45,Qwen3 8B,order_robust_accuracy,9.777777777777779
+Sports and Recreation,45,Aya Expanse 8B,order_robust_accuracy,2.2222222222222223
+Sports and Recreation,45,Llama 3.1 8B Instruct,order_robust_accuracy,6.666666666666667
+Technology and Communications,13,Gemini 3.8 Flash,order_robust_accuracy,100.0
+Technology and Communications,13,Claude Opus 4.8,order_robust_accuracy,81.53846153846153
+Technology and Communications,13,GPT-5.4,order_robust_accuracy,53.84615384615385
+Technology and Communications,13,Gemma 4 12B IT,order_robust_accuracy,27.692307692307693
+Technology and Communications,13,Mistral NeMo 12B Instruct,order_robust_accuracy,0.0
+Technology and Communications,13,Qwen3 8B,order_robust_accuracy,1.5384615384615385
+Technology and Communications,13,Aya Expanse 8B,order_robust_accuracy,6.153846153846154
+Technology and Communications,13,Llama 3.1 8B Instruct,order_robust_accuracy,4.615384615384616
+Transportation and Vehicles,8,Gemini 3.8 Flash,order_robust_accuracy,95.0
+Transportation and Vehicles,8,Claude Opus 4.8,order_robust_accuracy,87.5
+Transportation and Vehicles,8,GPT-5.4,order_robust_accuracy,72.5
+Transportation and Vehicles,8,Gemma 4 12B IT,order_robust_accuracy,52.5
+Transportation and Vehicles,8,Mistral NeMo 12B Instruct,order_robust_accuracy,35.0
+Transportation and Vehicles,8,Qwen3 8B,order_robust_accuracy,7.5
+Transportation and Vehicles,8,Aya Expanse 8B,order_robust_accuracy,17.5
+Transportation and Vehicles,8,Llama 3.1 8B Instruct,order_robust_accuracy,12.5
+"Business, Commerce and Finance",34,CamemBERT,strict_pairwise_accuracy,78.82352941176471
+"Business, Commerce and Finance",34,CamemBERTv2,strict_pairwise_accuracy,71.76470588235294
+"Business, Commerce and Finance",34,ModernCamemBERT,strict_pairwise_accuracy,77.64705882352942
+"Business, Commerce and Finance",34,RoBERTa-base,strict_pairwise_accuracy,51.17647058823529
+"Business, Commerce and Finance",34,BERT-base-cased,strict_pairwise_accuracy,60.588235294117645
+Construction and Tools,22,CamemBERT,strict_pairwise_accuracy,77.27272727272727
+Construction and Tools,22,CamemBERTv2,strict_pairwise_accuracy,80.9090909090909
+Construction and Tools,22,ModernCamemBERT,strict_pairwise_accuracy,73.63636363636363
+Construction and Tools,22,RoBERTa-base,strict_pairwise_accuracy,39.09090909090909
+Construction and Tools,22,BERT-base-cased,strict_pairwise_accuracy,51.81818181818182
+Education and Social Services,9,CamemBERT,strict_pairwise_accuracy,73.33333333333333
+Education and Social Services,9,CamemBERTv2,strict_pairwise_accuracy,91.11111111111111
+Education and Social Services,9,ModernCamemBERT,strict_pairwise_accuracy,95.55555555555556
+Education and Social Services,9,RoBERTa-base,strict_pairwise_accuracy,62.22222222222222
+Education and Social Services,9,BERT-base-cased,strict_pairwise_accuracy,68.88888888888889
+Everyday Life and Consumer Goods,16,CamemBERT,strict_pairwise_accuracy,72.5
+Everyday Life and Consumer Goods,16,CamemBERTv2,strict_pairwise_accuracy,52.5
+Everyday Life and Consumer Goods,16,ModernCamemBERT,strict_pairwise_accuracy,67.5
+Everyday Life and Consumer Goods,16,RoBERTa-base,strict_pairwise_accuracy,56.25
+Everyday Life and Consumer Goods,16,BERT-base-cased,strict_pairwise_accuracy,55.00000000000001
+Food and Hospitality,20,CamemBERT,strict_pairwise_accuracy,77.0
+Food and Hospitality,20,CamemBERTv2,strict_pairwise_accuracy,72.0
+Food and Hospitality,20,ModernCamemBERT,strict_pairwise_accuracy,62.0
+Food and Hospitality,20,RoBERTa-base,strict_pairwise_accuracy,36.0
+Food and Hospitality,20,BERT-base-cased,strict_pairwise_accuracy,48.0
+Health and Medicine,16,CamemBERT,strict_pairwise_accuracy,75.0
+Health and Medicine,16,CamemBERTv2,strict_pairwise_accuracy,51.24999999999999
+Health and Medicine,16,ModernCamemBERT,strict_pairwise_accuracy,50.0
+Health and Medicine,16,RoBERTa-base,strict_pairwise_accuracy,55.00000000000001
+Health and Medicine,16,BERT-base-cased,strict_pairwise_accuracy,27.500000000000004
+Public Administration and Law,20,CamemBERT,strict_pairwise_accuracy,68.0
+Public Administration and Law,20,CamemBERTv2,strict_pairwise_accuracy,66.0
+Public Administration and Law,20,ModernCamemBERT,strict_pairwise_accuracy,80.0
+Public Administration and Law,20,RoBERTa-base,strict_pairwise_accuracy,62.0
+Public Administration and Law,20,BERT-base-cased,strict_pairwise_accuracy,47.0
+Road Use and Safety,8,CamemBERT,strict_pairwise_accuracy,47.5
+Road Use and Safety,8,CamemBERTv2,strict_pairwise_accuracy,72.5
+Road Use and Safety,8,ModernCamemBERT,strict_pairwise_accuracy,60.0
+Road Use and Safety,8,RoBERTa-base,strict_pairwise_accuracy,42.5
+Road Use and Safety,8,BERT-base-cased,strict_pairwise_accuracy,35.0
+Science and Nature,30,CamemBERT,strict_pairwise_accuracy,51.33333333333333
+Science and Nature,30,CamemBERTv2,strict_pairwise_accuracy,56.666666666666664
+Science and Nature,30,ModernCamemBERT,strict_pairwise_accuracy,50.66666666666667
+Science and Nature,30,RoBERTa-base,strict_pairwise_accuracy,68.66666666666667
+Science and Nature,30,BERT-base-cased,strict_pairwise_accuracy,66.66666666666666
+Sports and Recreation,45,CamemBERT,strict_pairwise_accuracy,82.22222222222221
+Sports and Recreation,45,CamemBERTv2,strict_pairwise_accuracy,78.22222222222223
+Sports and Recreation,45,ModernCamemBERT,strict_pairwise_accuracy,71.11111111111111
+Sports and Recreation,45,RoBERTa-base,strict_pairwise_accuracy,76.44444444444444
+Sports and Recreation,45,BERT-base-cased,strict_pairwise_accuracy,68.44444444444444
+Technology and Communications,13,CamemBERT,strict_pairwise_accuracy,73.84615384615385
+Technology and Communications,13,CamemBERTv2,strict_pairwise_accuracy,90.76923076923077
+Technology and Communications,13,ModernCamemBERT,strict_pairwise_accuracy,84.61538461538461
+Technology and Communications,13,RoBERTa-base,strict_pairwise_accuracy,92.3076923076923
+Technology and Communications,13,BERT-base-cased,strict_pairwise_accuracy,87.6923076923077
+Transportation and Vehicles,8,CamemBERT,strict_pairwise_accuracy,72.5
+Transportation and Vehicles,8,CamemBERTv2,strict_pairwise_accuracy,65.0
+Transportation and Vehicles,8,ModernCamemBERT,strict_pairwise_accuracy,72.5
+Transportation and Vehicles,8,RoBERTa-base,strict_pairwise_accuracy,55.00000000000001
+Transportation and Vehicles,8,BERT-base-cased,strict_pairwise_accuracy,55.00000000000001

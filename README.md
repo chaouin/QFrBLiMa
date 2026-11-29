@@ -108,7 +108,7 @@ The linguistic markers are grouped into 12 mutually exclusive thematic categorie
 
 The benchmark reflects documented regional linguistic associations rather than exclusive geographic usage. The constructed sentences were not independently validated by external annotators for naturalness, semantic equivalence or sense disambiguation.
 
-The source data and extraction code are available in [`data/`](data/) and [`scripts/extract_oqlf_markers.py`](scripts/extract_oqlf_markers.py).
+The source data and extraction code are available in [`data/`](data/) and [`scripts/benchmark/extract_oqlf_markers.py`](scripts/benchmark/extract_oqlf_markers.py).
 
 ## Evaluation Method
 
@@ -130,7 +130,7 @@ The structured response additionally contains the dominant linguistic dimension,
 
 A prediction is correct when the model identifies the documented QFr candidate. `EQUIVALENT` is not counted as correct for these contrastive items.
 
-All eight LLMs receive one sentence pair per request, with one completed judgment retained per pair and candidate order.
+All eight LLMs receive one sentence pair per request, with one completed judgment retained per pair and candidate order. Invalid responses were subject to additional attempts or conservative recovery. For Llama, 172 judgments were recovered from explicitly expressed preference labels in malformed responses; malformed equivalence labels were normalized to `EQUIVALENT`. Recovery did not use the gold regional association to select a preference. Missing evidence spans were left empty, and the released predictions retain recovery indicators.
 
 All sentence pairs are evaluated in both candidate orders:
 
@@ -181,7 +181,7 @@ We evaluated **eight LLMs** (three API-based and five open-weight models) using 
 | Aya Expanse 8B | 46.60% | 6.97% |
 | Llama 3.1 8B Instruct | 32.74% | 10.29% |
 
-Mean single-order accuracy averages accuracy across the two candidate presentations. Predictions and analyses are available in [`results/predictions/`](results/predictions/) and [`results/analysis/`](results/analysis/).
+Mean single-order accuracy averages accuracy across the two candidate presentations. Predictions and analyses are available in [`results/llms/predictions`](results/llms/predictions/) and [`results/llms/analysis`](results/llms/analysis/).
 
 ### Supervised encoders
 
@@ -195,7 +195,7 @@ The five fine-tuned classifiers are available on Hugging Face. Each model card d
 | [BERT-base-cased](https://huggingface.co/chaouin/qfrblima-bert-base-cased) | 95.45% | 53.78% | 52.44% | 58.01% (52.78–63.07%) |
 | [RoBERTa-base](https://huggingface.co/chaouin/qfrblima-roberta-base) | 96.36% | 54.27% | 53.68% | 59.67% (54.94–64.32%) |
 
-Internal training results, external predictions and statistical analyses are available in [`results/encoders/`](results/encoders/).
+Internal training results, external predictions and statistical analyses are available in [`results/encoders/`](results/encoders/). See also the [results documentation](results/README.md) for the organization of released predictions and generated outputs.
 
 ### Preference Strength and Threshold Sensitivity
 
@@ -225,9 +225,9 @@ Sensitivity analysis evaluates 24 valid combinations of no-preference thresholds
 
 The complete results are available in:
 
-- [`preference_strength.csv`](results/analysis/preference_strength.csv): main preference-strength distributions.
-- [`preference_threshold_sensitivity.csv`](results/analysis/preference_threshold_sensitivity.csv): results across all 24 threshold combinations for each encoder.
-- [`encoder_margin_distribution.csv`](results/analysis/encoder_margin_distribution.csv): descriptive statistics of absolute encoder score margins.
+- [`preference_strength.csv`](results/comparison/analysis/preference_strength.csv): main preference-strength distributions.
+- [`preference_threshold_sensitivity.csv`](results/encoders/analysis/preference_threshold_sensitivity.csv): results across all 24 threshold combinations for each encoder.
+- [`encoder_margin_distribution.csv`](results/encoders/analysis/encoder_margin_distribution.csv): descriptive statistics of absolute encoder score margins.
 
 Explicit LLM equivalence and limited encoder score separation are distinct outcomes. These categories describe preference strength rather than calibrated confidence. Threshold selection does not affect the primary recognition accuracy metrics.
 
@@ -243,7 +243,7 @@ Success is defined by order-robust correctness for LLMs and strict pairwise rank
 
 Thematic recognition is evaluated across the 12 thematic categories. Individual model accuracies weight constituent sentence pairs equally, while group-level means average the evaluated models within each strategy.
 
-The complete thematic results are available in [`thematic_model_results.csv`](results/analysis/thematic_model_results.csv) and [`thematic_means.csv`](results/analysis/thematic_means.csv).
+The complete thematic results are available in [`thematic_model_results.csv`](results/comparison/analysis/thematic_model_results.csv) and [`thematic_means.csv`](results/comparison/analysis/thematic_means.csv).
 
 Complementary coverage measures the number of sentence pairs successfully recognized by at least one model within each strategy. This analysis does not represent deployable ensemble performance.
 
@@ -264,12 +264,12 @@ Four metrics are reported:
 
 Grounding, variant identification and span attribution use all 2,410 judgments per model as their denominator. Conditional decision accuracy uses only judgments with successful variant identification.
 
-Matching uses Unicode NFKC normalization, case folding and punctuation-insensitive tokenization. Missing evidence spans, including equivalence responses, count as unsuccessful identification.
+Matching uses Unicode NFKC normalization, case folding and punctuation-insensitive tokenization. Missing evidence spans, including equivalence responses and the 172 recovered Llama judgments, count as unsuccessful identification.
 
 The complete results are available in:
 
-- [`evidence_span_metrics.csv`](results/analysis/evidence_spans/evidence_span_metrics.csv): aggregate metrics and counts for each LLM.
-- [`evidence_span_judgments.csv`](results/analysis/evidence_spans/evidence_span_judgments.csv): individual outcomes for all 19,280 judgments.
+- [`evidence_span_metrics.csv`](results/llms/analysis/evidence_spans/evidence_span_metrics.csv): aggregate metrics and counts for each LLM.
+- [`evidence_span_judgments.csv`](results/llms/analysis/evidence_spans/evidence_span_judgments.csv): individual outcomes for all 19,280 judgments.
 
 Automatic evidence-span matching does not establish the semantic validity or faithfulness of model rationales.
 
@@ -309,7 +309,7 @@ The released predictions and evaluation metrics allow the analyses and manuscrip
 To regenerate the randomized candidate presentations:
 
 ```bash
-python scripts/prepare.py
+python scripts/llms/prepare.py
 ```
 
 The released candidate-order manifests can be used directly when reproducing the historical analyses.
@@ -317,10 +317,10 @@ The released candidate-order manifests can be used directly when reproducing the
 Reproduce the analyses using the released model predictions:
 
 ```bash
-python scripts/analyze.py \
+python scripts/llms/analyze.py \
   --benchmark data/qfrblima.csv \
-  --predictions results/predictions \
-  --out results/analysis \
+  --predictions results/llms/predictions \
+  --out results/llms/analysis \
   --bootstrap 20000 \
   --permutations 20000 \
   --seed 42
@@ -328,7 +328,7 @@ python scripts/analyze.py \
 
 This script validates the original and inverted predictions and computes recognition accuracy, paired outcomes, cluster-bootstrap confidence intervals, statistical comparisons, contextual consistency, thematic results and shared errors.
 
-For new model evaluations, see [`scripts/evaluate.py`](scripts/evaluate.py), [`configs/models.yaml`](configs/models.yaml), and [`slurm/`](slurm/).
+For new model evaluations, see [`scripts/llms/evaluate.py`](scripts/llms/evaluate.py), [`configs/models.yaml`](configs/models.yaml), and [`slurm/`](slurm/). The documented checkpoint revisions were recovered from available metadata; the identity of the historically loaded checkpoint files could not be independently verified. Historical API SDK versions are unavailable.
 
 ### Encoder analysis and cross-family comparison
 
@@ -350,11 +350,11 @@ python scripts/encoders/analyze_classifiers.py \
   --permutations 20000 \
   --seed 42
 
-python scripts/encoders/compare_models.py \
+python scripts/comparison/compare_models.py \
   --benchmark data/qfrblima.csv \
-  --predictions results/predictions \
+  --predictions results/llms/predictions \
   --evaluation results/encoders/evaluation \
-  --out results/encoders/comparison \
+  --out results/comparison/analysis \
   --bootstrap 20000 \
   --seed 42
 ```
@@ -364,20 +364,20 @@ python scripts/encoders/compare_models.py \
 Reproduce the preference-strength distributions, threshold sensitivity analysis and encoder margin statistics:
 
 ```bash
-python scripts/analyze_preference_strength.py
+python -m scripts.comparison.analyze_preference_strength
 ```
 
-The generated CSV files are saved in [`results/analysis/`](results/analysis/).
+The combined preference distribution is saved in [`results/comparison/analysis/`](results/comparison/analysis/); encoder threshold sensitivity and margin statistics are saved in [`results/encoders/analysis/`](results/encoders/analysis/).
 
 ### Evidence-span analysis
 
 Reproduce the evidence-span metrics and individual judgment outcomes:
 
 ```bash
-python scripts/analyze_evidence_spans.py \
+python scripts/llms/analyze_evidence_spans.py \
   --benchmark data/qfrblima.csv \
-  --predictions results/predictions \
-  --out results/analysis/evidence_spans
+  --predictions results/llms/predictions \
+  --out results/llms/analysis/evidence_spans
 ```
 
 The generated CSV files reproduce the evidence-span results reported in the accompanying paper.
@@ -387,7 +387,7 @@ The generated CSV files reproduce the evidence-span results reported in the acco
 After generating the main analyses and preference-strength results, reproduce all five manuscript figures:
 
 ```bash
-python scripts/plot_figures.py
+python -m scripts.comparison.plot_figures
 ```
 
 This script generates PDF and PNG versions of the following figures:
@@ -400,7 +400,7 @@ This script generates PDF and PNG versions of the following figures:
 | Figure 4 — Contextual consistency | `figure4_contextual_consistency` |
 | Figure 5 — Thematic recognition | `figure5_thematic_recognition` |
 
-The figures are saved in [`results/analysis/`](results/analysis/), together with `classification_transfer.csv`, `thematic_means.csv` and `thematic_model_results.csv`.
+The figures are saved in [`results/comparison/figures/`](results/comparison/figures/). The thematic tables are saved in [`results/comparison/analysis/`](results/comparison/analysis/), and `classification_transfer.csv` in [`results/encoders/analysis/`](results/encoders/analysis/). The thematic model table contains 252 individual model/category/metric results; group means are reported separately in `thematic_means.csv`.
 
 The analysis scripts and manuscript plotting script are separated so that statistical analyses can be reproduced independently of figure generation.
 
@@ -409,19 +409,19 @@ The analysis scripts and manuscript plotting script are separated so that statis
 To regenerate the main manuscript analysis directory from the released experimental results, run:
 
 ```bash
-python scripts/analyze.py \
+python scripts/llms/analyze.py \
   --benchmark data/qfrblima.csv \
-  --predictions results/predictions \
-  --out results/analysis \
+  --predictions results/llms/predictions \
+  --out results/llms/analysis \
   --bootstrap 20000 \
   --permutations 20000 \
   --seed 42
 
-python scripts/analyze_preference_strength.py
+python -m scripts.comparison.analyze_preference_strength
 
-python scripts/analyze_evidence_spans.py
+python scripts/llms/analyze_evidence_spans.py
 
-python scripts/plot_figures.py
+python -m scripts.comparison.plot_figures
 ```
 
 These commands do not perform model inference or fine-tuning. Encoder-specific statistical analyses and cross-strategy comparison outputs can be regenerated separately using the commands provided above.
@@ -499,55 +499,49 @@ The Python scripts use the historical hyperparameter defaults. For cluster execu
 ### Tests
 
 ```bash
-python -m unittest discover -s tests -p "test_encoders.py" -v
+python -m pytest tests/ -v
 ```
 
-These regression tests cover encoder results and statistical procedures without model inference.
+These tests cover the LLM protocol, encoder results and statistical procedures without model inference.
 
 ## Repository Structure
 
 ```text
 QFrBLiMa/
-├── configs/                         # Model configurations
+├── configs/
 ├── data/
-│   ├── qfrblima.csv                 # Benchmark dataset
-│   ├── domain_to_broad_category.csv # Thematic category mapping
-│   ├── raw/                         # OQLF source data
-│   ├── intermediate/                # Extracted terminology
-│   ├── manifests/                   # Candidate-order manifests
-│   └── training_corpus/             # Supervised corpus documentation
-├── qfrblima/                        # Evaluation protocol
+│   ├── qfrblima.csv
+│   ├── domain_to_broad_category.csv
+│   ├── id_mapping.csv
+│   ├── raw/
+│   ├── intermediate/
+│   ├── manifests/
+│   └── training_corpus/
+├── qfrblima/
 ├── scripts/
-│   ├── extract_oqlf_markers.py
-│   ├── prepare.py
-│   ├── evaluate.py
-│   ├── analyze.py                   # LLM statistical analyses
-│   ├── analyze_preference_strength.py
-│   ├── analyze_evidence_spans.py
-│   ├── plot_figures.py              # Five manuscript figures
-│   └── encoders/
-│       ├── corpus/                  # Corpus preparation utilities
-│       ├── train_classifier.py
-│       ├── evaluate_classifiers.py
-│       ├── analyze_classifiers.py
-│       └── compare_models.py
+│   ├── benchmark/
+│   ├── llms/
+│   ├── encoders/
+│   │   └── corpus/
+│   └── comparison/
 ├── results/
-│   ├── predictions/                 # LLM predictions
-│   ├── analysis/                    # Manuscript analyses and figures
-│   │   └── evidence_spans/           # Evidence-span analysis
+│   ├── llms/
+│   │   ├── predictions/
+│   │   └── analysis/
+│   │       └── evidence_spans/
+│   ├── encoders/
+│   │   ├── training/
+│   │   ├── evaluation/
+│   │   └── analysis/
+│   └── comparison/
+│       ├── analysis/
+│       └── figures/
+├── slurm/
+│   ├── llms/
 │   └── encoders/
-│       ├── training/                # Historical fine-tuning results
-│       ├── evaluation/              # Encoder predictions and metrics
-│       ├── analysis/                # Encoder statistical analyses
-│       └── comparison/              # Cross-strategy comparison
-├── slurm/                           # Cluster execution
-│   └── encoders/
-├── tests/                           # Regression and protocol tests
-├── requirements.txt
-├── requirements-api.txt
-├── requirements-local.txt
-├── requirements-corpus.txt
-├── requirements-encoders.txt
+├── tests/
+├── pyproject.toml
+├── requirements*.txt
 ├── LICENSE.txt
 └── README.md
 ```

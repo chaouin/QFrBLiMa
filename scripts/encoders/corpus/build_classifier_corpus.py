@@ -1,38 +1,35 @@
 import json
+import os
 import re
 import unicodedata
 from pathlib import Path
-import os
 
 import pandas as pd
-
 
 # ============================================================
 # CONFIGURATION
 # ============================================================
 
-USB_ROOT = Path(os.environ.get("QFR_CORPUS_ROOT", str(Path(__file__).resolve().parents[3] / "data" / "training_corpus" / "raw"))).expanduser().resolve()
-
-OUTPUT_DIR = (
-    USB_ROOT
-    / "data"
-    / "fq_fi_classifier_corpus"
+USB_ROOT = (
+    Path(
+        os.environ.get(
+            "QFR_CORPUS_ROOT",
+            str(
+                Path(__file__).resolve().parents[3] / "data" / "training_corpus" / "raw"
+            ),
+        )
+    )
+    .expanduser()
+    .resolve()
 )
 
-OUTPUT_DIR.mkdir(
-    parents=True,
-    exist_ok=True
-)
+OUTPUT_DIR = USB_ROOT / "data" / "fq_fi_classifier_corpus"
 
-CACHE_DIR = (
-    OUTPUT_DIR
-    / "genre_cache"
-)
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-CACHE_DIR.mkdir(
-    parents=True,
-    exist_ok=True
-)
+CACHE_DIR = OUTPUT_DIR / "genre_cache"
+
+CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 SEED = 42
 
@@ -72,222 +69,126 @@ REBUILD_CACHE = os.environ.get("QFR_REUSE_GENRE_CACHE", "0") != "1"
 # ============================================================
 
 CORPORA = {
-
     # ========================================================
     # 1. Encyclopédique
     # ========================================================
-
     "encyclopedic": {
-
         "fi": [
             {
-                "path":
-                    USB_ROOT
-                    / "data/wiki/balanced/"
-                      "wikipedia_fr_balanced.csv",
-
+                "path": USB_ROOT / "data/wiki/balanced/wikipedia_fr_balanced.csv",
                 "type": "csv",
-
                 "source": "Wikipedia_FR",
             }
         ],
-
         "fq": [
             {
-                "path":
-                    USB_ROOT
-                    / "data/wiki/balanced/"
-                      "wikipedia_qc_balanced.csv",
-
+                "path": USB_ROOT / "data/wiki/balanced/wikipedia_qc_balanced.csv",
                 "type": "csv",
-
                 "source": "Wikipedia_QC",
             }
         ],
     },
-
     # ========================================================
     # 2. Parlementaire / institutionnel
     # ========================================================
-
     "parliamentary": {
-
         "fi": [
             {
-                "path":
-                    USB_ROOT
-                    / "data/assemblee_fr/"
-                      "assemblee_fr_sentences.csv",
-
+                "path": USB_ROOT / "data/assemblee_fr/assemblee_fr_sentences.csv",
                 "type": "csv",
-
                 "source": "Assemblee_FR",
             }
         ],
-
         "fq": [
             {
-                "path":
-                    USB_ROOT
-                    / "data/assemblee_qc/"
-                      "assemblee_qc_sentences.txt",
-
+                "path": USB_ROOT / "data/assemblee_qc/assemblee_qc_sentences.txt",
                 "type": "txt_documents",
-
                 "source": "Assemblee_QC",
             }
         ],
     },
-
     # ========================================================
     # 3. Rapports administratifs
     # ========================================================
-
     "administrative": {
-
         "fi": [
             {
-                "path":
-                    USB_ROOT
-                    / "data/vie_publique/"
-                      "vie_publique_sentences.json",
-
+                "path": USB_ROOT / "data/vie_publique/vie_publique_sentences.json",
                 "type": "vie_publique_json",
-
                 "source": "Vie_publique",
             }
         ],
-
         "fq": [
             {
-                "path":
-                    USB_ROOT
-                    / "data/vgq/"
-                      "vgq_sentences.csv",
-
+                "path": USB_ROOT / "data/vgq/vgq_sentences.csv",
                 "type": "csv",
-
                 "source": "VGQ",
             }
         ],
     },
-
     # ========================================================
     # 4. Oral / conversationnel
     # ========================================================
-
     "oral": {
-
         "fi": [
             {
-                "path":
-                    USB_ROOT
-                    / "data/orfeo/"
-                      "orfeo_oral_sentences.csv",
-
+                "path": USB_ROOT / "data/orfeo/orfeo_oral_sentences.csv",
                 "type": "csv",
-
                 "source": "ORFEO",
             }
         ],
-
         "fq": [
             {
-                "path":
-                    USB_ROOT
-                    / "data/crifuq/"
-                      "crifuq_sentences.txt",
-
+                "path": USB_ROOT / "data/crifuq/crifuq_sentences.txt",
                 "type": "txt_documents",
-
                 "source": "CRIFUQ",
             }
         ],
     },
-
     # ========================================================
     # 5. Informel Web
     # ========================================================
-
     "informal_web": {
-
         "fi": [
             {
-                "path":
-                    USB_ROOT
-                    / "data/comere/"
-                      "comere_informal_web_sentences.csv",
-
+                "path": USB_ROOT / "data/comere/comere_informal_web_sentences.csv",
                 "type": "csv",
-
                 "source": "CoMeRe",
             }
         ],
-
         "fq": [
             {
-                "path":
-                    USB_ROOT
-                    / "data/reddit/"
-                      "reddit_qc_sentences.txt",
-
+                "path": USB_ROOT / "data/reddit/reddit_qc_sentences.txt",
                 "type": "txt_documents",
-
                 "source": "Reddit_QC",
             },
-
             {
-                "path":
-                    USB_ROOT
-                    / "data/forums/"
-                      "forums_qc_sentences.txt",
-
+                "path": USB_ROOT / "data/forums/forums_qc_sentences.txt",
                 "type": "txt_line",
-
                 "source": "Forums_QC",
             },
         ],
     },
-
     # ========================================================
     # 6. Journalistique
     # ========================================================
-
     "journalistic": {
-
         "fi": [
             {
-                "path":
-                    USB_ROOT
-                    / "data/mlsum/processed/"
-                      "mlsum_train_sentences.csv",
-
+                "path": USB_ROOT / "data/mlsum/processed/mlsum_train_sentences.csv",
                 "type": "csv",
-
                 "source": "MLSUM",
             }
         ],
-
         "fq": [
             {
-                "path":
-                    USB_ROOT
-                    / "data/cn2i/"
-                      "cn2i_sentences.txt",
-
+                "path": USB_ROOT / "data/cn2i/cn2i_sentences.txt",
                 "type": "txt_article_per_line",
-
                 "source": "CN2i",
             },
-
             {
-                "path":
-                    USB_ROOT
-                    / "data/radio_canada/"
-                      "radio_canada_sentences.txt",
-
+                "path": USB_ROOT / "data/radio_canada/radio_canada_sentences.txt",
                 "type": "txt_article_per_line",
-
                 "source": "RadioCanada",
             },
         ],
@@ -299,6 +200,7 @@ CORPORA = {
 # NORMALISATION
 # ============================================================
 
+
 def normalize_text(text):
 
     if pd.isna(text):
@@ -306,44 +208,21 @@ def normalize_text(text):
 
     text = str(text)
 
-    text = unicodedata.normalize(
-        "NFKC",
-        text
-    )
+    text = unicodedata.normalize("NFKC", text)
 
     text = text.casefold()
 
-    text = text.replace(
-        "\xa0",
-        " "
-    )
+    text = text.replace("\xa0", " ")
 
-    text = text.replace(
-        "\u200b",
-        " "
-    )
+    text = text.replace("\u200b", " ")
 
-    text = text.replace(
-        "\ufeff",
-        " "
-    )
+    text = text.replace("\ufeff", " ")
 
-    text = text.replace(
-        "</s>",
-        " "
-    )
+    text = text.replace("</s>", " ")
 
-    text = re.sub(
-        r"\s+",
-        " ",
-        text
-    )
+    text = re.sub(r"\s+", " ", text)
 
-    text = re.sub(
-        r"\s+([.,;:!?])",
-        r"\1",
-        text
-    )
+    text = re.sub(r"\s+([.,;:!?])", r"\1", text)
 
     return text.strip()
 
@@ -351,6 +230,7 @@ def normalize_text(text):
 # ============================================================
 # FILTRAGE MINIMAL
 # ============================================================
+
 
 def valid_text(text):
 
@@ -377,19 +257,14 @@ def valid_text(text):
 # CHARGEUR CSV
 # ============================================================
 
+
 def load_csv(path, source):
 
-    print(
-        f"Lecture CSV : {path}"
-    )
+    print(f"Lecture CSV : {path}")
 
-    df = pd.read_csv(
-        path,
-        low_memory=False
-    )
+    df = pd.read_csv(path, low_memory=False)
 
     if "text" not in df.columns:
-
         raise ValueError(
             f"{path} doit contenir "
             f"une colonne 'text'. "
@@ -419,63 +294,31 @@ def load_csv(path, source):
     found = None
 
     for col in candidates:
-
         if col in df.columns:
-
             if df[col].notna().sum() > 0:
                 found = col
                 break
 
     if found:
+        print(f"  document_id basé sur : {found}")
 
-        print(
-            f"  document_id basé sur : "
-            f"{found}"
-        )
-
-        df["document_id"] = (
-            df[found]
-            .fillna("")
-            .astype(str)
-        )
+        df["document_id"] = df[found].fillna("").astype(str)
 
         # Remplacer les ID vides
-        empty_mask = (
-            df["document_id"]
-            .str.strip()
-            .eq("")
-        )
+        empty_mask = df["document_id"].str.strip().eq("")
 
         if empty_mask.any():
-
-            df.loc[
-                empty_mask,
-                "document_id"
-            ] = [
-                f"{source}_row_{i}"
-                for i in df.index[
-                    empty_mask
-                ]
+            df.loc[empty_mask, "document_id"] = [
+                f"{source}_row_{i}" for i in df.index[empty_mask]
             ]
 
     else:
+        print("  ATTENTION : aucune colonne document trouvée.")
 
-        print(
-            "  ATTENTION : aucune colonne "
-            "document trouvée."
-        )
-
-        df["document_id"] = [
-            f"{source}_row_{i}"
-            for i in range(len(df))
-        ]
+        df["document_id"] = [f"{source}_row_{i}" for i in range(len(df))]
 
     # Préfixer pour éviter les collisions
-    df["document_id"] = (
-        source
-        + "::"
-        + df["document_id"].astype(str)
-    )
+    df["document_id"] = source + "::" + df["document_id"].astype(str)
 
     df["source"] = source
 
@@ -486,191 +329,120 @@ def load_csv(path, source):
 # TXT : UNE LIGNE = UNE UNITÉ
 # ============================================================
 
+
 def load_txt_lines(path, source):
 
-    print(
-        f"Lecture TXT ligne-par-ligne : "
-        f"{path}"
-    )
+    print(f"Lecture TXT ligne-par-ligne : {path}")
 
     rows = []
 
-    with path.open(
-        "r",
-        encoding="utf-8",
-        errors="ignore"
-    ) as f:
-
+    with path.open("r", encoding="utf-8", errors="ignore") as f:
         for i, line in enumerate(f):
-
-            text = (
-                line
-                .replace("</s>", "")
-                .strip()
-            )
+            text = line.replace("</s>", "").strip()
 
             if not valid_text(text):
                 continue
 
-            rows.append({
-                "text": text,
-                "document_id":
-                    f"{source}::line_{i}",
-                "source": source,
-            })
+            rows.append(
+                {
+                    "text": text,
+                    "document_id": f"{source}::line_{i}",
+                    "source": source,
+                }
+            )
 
-    return pd.DataFrame(
-        rows
-    )
+    return pd.DataFrame(rows)
 
 
 # ============================================================
 # TXT : UNE LIGNE = UN ARTICLE / DOCUMENT
 # ============================================================
 
-def load_txt_article_per_line(
-    path,
-    source
-):
 
-    print(
-        f"Lecture TXT article-par-ligne : "
-        f"{path}"
-    )
+def load_txt_article_per_line(path, source):
+
+    print(f"Lecture TXT article-par-ligne : {path}")
 
     rows = []
 
-    with path.open(
-        "r",
-        encoding="utf-8",
-        errors="ignore"
-    ) as f:
-
+    with path.open("r", encoding="utf-8", errors="ignore") as f:
         for i, line in enumerate(f):
-
-            text = (
-                line
-                .replace("</s>", "")
-                .strip()
-            )
+            text = line.replace("</s>", "").strip()
 
             if not valid_text(text):
                 continue
 
-            rows.append({
-                "text": text,
-                "document_id":
-                    f"{source}::article_{i}",
-                "source": source,
-            })
+            rows.append(
+                {
+                    "text": text,
+                    "document_id": f"{source}::article_{i}",
+                    "source": source,
+                }
+            )
 
-    return pd.DataFrame(
-        rows
-    )
+    return pd.DataFrame(rows)
 
 
 # ============================================================
 # TXT : DOCUMENTS SÉPARÉS PAR </s>
 # ============================================================
 
-def load_txt_documents(
-    path,
-    source
-):
 
-    print(
-        f"Lecture TXT avec documents : "
-        f"{path}"
-    )
+def load_txt_documents(path, source):
+
+    print(f"Lecture TXT avec documents : {path}")
 
     rows = []
 
     document_id = 0
 
-    with path.open(
-        "r",
-        encoding="utf-8",
-        errors="ignore"
-    ) as f:
-
+    with path.open("r", encoding="utf-8", errors="ignore") as f:
         for line in f:
-
             stripped = line.strip()
 
             if not stripped:
                 continue
 
             # </s> peut être seul OU à la fin d'une ligne.
-            ends_document = (
-                "</s>" in stripped
-            )
+            ends_document = "</s>" in stripped
 
-            text = (
-                stripped
-                .replace("</s>", "")
-                .strip()
-            )
+            text = stripped.replace("</s>", "").strip()
 
             if valid_text(text):
-
-                rows.append({
-                    "text": text,
-                    "document_id":
-                        f"{source}::doc_{document_id}",
-                    "source": source,
-                })
+                rows.append(
+                    {
+                        "text": text,
+                        "document_id": f"{source}::doc_{document_id}",
+                        "source": source,
+                    }
+                )
 
             if ends_document:
-
                 document_id += 1
 
     if rows:
-
-        n_documents = (
-            len({
-                row["document_id"]
-                for row in rows
-            })
-        )
+        n_documents = len({row["document_id"] for row in rows})
 
     else:
-
         n_documents = 0
 
-    print(
-        f"  Documents détectés : "
-        f"{n_documents:,}"
-    )
+    print(f"  Documents détectés : {n_documents:,}")
 
-    print(
-        f"  Textes chargés : "
-        f"{len(rows):,}"
-    )
+    print(f"  Textes chargés : {len(rows):,}")
 
-    return pd.DataFrame(
-        rows
-    )
+    return pd.DataFrame(rows)
 
 
 # ============================================================
 # VIE-PUBLIQUE JSON
 # ============================================================
 
-def load_vie_publique(
-    path,
-    source
-):
 
-    print(
-        f"Lecture Vie-publique JSON : "
-        f"{path}"
-    )
+def load_vie_publique(path, source):
 
-    with path.open(
-        "r",
-        encoding="utf-8"
-    ) as f:
+    print(f"Lecture Vie-publique JSON : {path}")
 
+    with path.open("r", encoding="utf-8") as f:
         data = json.load(f)
 
     rows = []
@@ -684,197 +456,108 @@ def load_vie_publique(
     ]
 
     for item in data:
-
-        raw_id = item.get(
-            "id"
-        )
+        raw_id = item.get("id")
 
         if raw_id is None:
             continue
 
-        document_id = (
-            f"{source}::{raw_id}"
-        )
+        document_id = f"{source}::{raw_id}"
 
         for field in fields:
-
-            value = item.get(
-                field
-            )
+            value = item.get(field)
 
             if not value:
                 continue
 
             # Segmenter sur fin de phrase / retour ligne
-            chunks = re.split(
-                r"(?<=[.!?])\s+|\n+",
-                str(value)
-            )
+            chunks = re.split(r"(?<=[.!?])\s+|\n+", str(value))
 
             for text in chunks:
-
                 text = text.strip()
 
                 if not valid_text(text):
                     continue
 
-                rows.append({
-                    "text": text,
-                    "document_id":
-                        document_id,
-                    "source": source,
-                })
+                rows.append(
+                    {
+                        "text": text,
+                        "document_id": document_id,
+                        "source": source,
+                    }
+                )
 
-    return pd.DataFrame(
-        rows
-    )
+    return pd.DataFrame(rows)
 
 
 # ============================================================
 # CHARGEUR GÉNÉRAL
 # ============================================================
 
+
 def load_source(config):
 
-    path = Path(
-        config["path"]
-    )
+    path = Path(config["path"])
 
-    source = (
-        config["source"]
-    )
+    source = config["source"]
 
-    file_type = (
-        config["type"]
-    )
+    file_type = config["type"]
 
     if not path.exists():
-
-        raise FileNotFoundError(
-            f"Fichier introuvable : "
-            f"{path}"
-        )
+        raise FileNotFoundError(f"Fichier introuvable : {path}")
 
     if file_type == "csv":
-
-        return load_csv(
-            path,
-            source
-        )
+        return load_csv(path, source)
 
     if file_type == "txt_line":
+        return load_txt_lines(path, source)
 
-        return load_txt_lines(
-            path,
-            source
-        )
+    if file_type == "txt_article_per_line":
+        return load_txt_article_per_line(path, source)
 
-    if (
-        file_type
-        == "txt_article_per_line"
-    ):
+    if file_type == "txt_documents":
+        return load_txt_documents(path, source)
 
-        return (
-            load_txt_article_per_line(
-                path,
-                source
-            )
-        )
+    if file_type == "vie_publique_json":
+        return load_vie_publique(path, source)
 
-    if (
-        file_type
-        == "txt_documents"
-    ):
-
-        return load_txt_documents(
-            path,
-            source
-        )
-
-    if (
-        file_type
-        == "vie_publique_json"
-    ):
-
-        return load_vie_publique(
-            path,
-            source
-        )
-
-    raise ValueError(
-        f"Type inconnu : "
-        f"{file_type}"
-    )
+    raise ValueError(f"Type inconnu : {file_type}")
 
 
 # ============================================================
 # CHARGER UNE VARIÉTÉ
 # ============================================================
 
-def load_variety(
-    source_configs,
-    variety,
-    genre
-):
+
+def load_variety(source_configs, variety, genre):
 
     dfs = []
 
     for config in source_configs:
-
-        df = load_source(
-            config
-        )
+        df = load_source(config)
 
         if df.empty:
-
-            print(
-                f"ATTENTION : "
-                f"{config['source']} est vide."
-            )
+            print(f"ATTENTION : {config['source']} est vide.")
 
             continue
 
-        dfs.append(
-            df
-        )
+        dfs.append(df)
 
     if not dfs:
+        raise RuntimeError(f"Aucune donnée disponible pour {genre}/{variety}")
 
-        raise RuntimeError(
-            f"Aucune donnée disponible "
-            f"pour {genre}/{variety}"
-        )
-
-    df = pd.concat(
-        dfs,
-        ignore_index=True
-    )
+    df = pd.concat(dfs, ignore_index=True)
 
     # --------------------------------------------------------
     # Nettoyage
     # --------------------------------------------------------
 
-    df["text"] = (
-        df["text"]
-        .astype(str)
-        .str.strip()
-    )
+    df["text"] = df["text"].astype(str).str.strip()
 
-    df = df[
-        df["text"]
-        .map(valid_text)
-    ].copy()
+    df = df[df["text"].map(valid_text)].copy()
 
-    df["_normalized"] = (
-        df["text"]
-        .map(normalize_text)
-    )
+    df["_normalized"] = df["text"].map(normalize_text)
 
-    df = df[
-        df["_normalized"]
-        .str.len()
-        > 0
-    ].copy()
+    df = df[df["_normalized"].str.len() > 0].copy()
 
     # --------------------------------------------------------
     # Déduplication interne à la variété/genre
@@ -882,22 +565,9 @@ def load_variety(
 
     before = len(df)
 
-    df = (
-        df.drop_duplicates(
-            subset=[
-                "_normalized"
-            ],
-            keep="first"
-        )
-        .reset_index(
-            drop=True
-        )
-    )
+    df = df.drop_duplicates(subset=["_normalized"], keep="first").reset_index(drop=True)
 
-    print(
-        f"Doublons internes supprimés : "
-        f"{before - len(df):,}"
-    )
+    print(f"Doublons internes supprimés : {before - len(df):,}")
 
     # --------------------------------------------------------
     # Métadonnées
@@ -905,11 +575,7 @@ def load_variety(
 
     df["variety"] = variety
 
-    df["label"] = (
-        0
-        if variety == "FI"
-        else 1
-    )
+    df["label"] = 0 if variety == "FI" else 1
 
     df["genre"] = genre
 
@@ -920,101 +586,47 @@ def load_variety(
 # RETIRER CHEVAUCHEMENT FI/FQ DANS UN GENRE
 # ============================================================
 
-def remove_cross_overlap(
-    fi,
-    fq
-):
 
-    fi_set = set(
-        fi["_normalized"]
-    )
+def remove_cross_overlap(fi, fq):
 
-    fq_set = set(
-        fq["_normalized"]
-    )
+    fi_set = set(fi["_normalized"])
 
-    overlap = (
-        fi_set
-        & fq_set
-    )
+    fq_set = set(fq["_normalized"])
 
-    print(
-        f"Chevauchements FI/FQ : "
-        f"{len(overlap):,}"
-    )
+    overlap = fi_set & fq_set
+
+    print(f"Chevauchements FI/FQ : {len(overlap):,}")
 
     if overlap:
+        fi = fi[~fi["_normalized"].isin(overlap)].copy()
 
-        fi = fi[
-            ~fi["_normalized"]
-            .isin(overlap)
-        ].copy()
+        fq = fq[~fq["_normalized"].isin(overlap)].copy()
 
-        fq = fq[
-            ~fq["_normalized"]
-            .isin(overlap)
-        ].copy()
-
-    return (
-        fi.reset_index(
-            drop=True
-        ),
-        fq.reset_index(
-            drop=True
-        )
-    )
+    return (fi.reset_index(drop=True), fq.reset_index(drop=True))
 
 
 # ============================================================
 # SPLIT PAR DOCUMENT
 # ============================================================
 
-def split_documents(
-    df,
-    seed
-):
 
-    docs = (
-        df.groupby(
-            "document_id"
-        )
-        .size()
-        .reset_index(
-            name="n"
-        )
-    )
+def split_documents(df, seed):
+
+    docs = df.groupby("document_id").size().reset_index(name="n")
 
     if len(docs) < 3:
-
         raise RuntimeError(
-            "Impossible de construire "
-            "train/eval/test : moins de "
-            "3 documents."
+            "Impossible de construire train/eval/test : moins de 3 documents."
         )
 
-    docs = (
-        docs.sample(
-            frac=1,
-            random_state=seed
-        )
-        .reset_index(
-            drop=True
-        )
-    )
+    docs = docs.sample(frac=1, random_state=seed).reset_index(drop=True)
 
-    total = (
-        docs["n"].sum()
-    )
+    total = docs["n"].sum()
 
     targets = {
-        "train":
-            total * TRAIN_RATIO,
-
-        "eval":
-            total * EVAL_RATIO,
-
-        "test":
-            total * TEST_RATIO,
+        "train": total * TRAIN_RATIO,
+        "eval": total * EVAL_RATIO,
+        "test": total * TEST_RATIO,
     }
 
     current = {
@@ -1026,50 +638,24 @@ def split_documents(
     assignments = {}
 
     for _, row in docs.iterrows():
+        doc = row["document_id"]
 
-        doc = (
-            row["document_id"]
-        )
-
-        n = int(
-            row["n"]
-        )
+        n = int(row["n"])
 
         deficits = {}
 
         for split in targets:
+            deficits[split] = (targets[split] - current[split]) / max(targets[split], 1)
 
-            deficits[split] = (
-                (
-                    targets[split]
-                    - current[split]
-                )
-                /
-                max(
-                    targets[split],
-                    1
-                )
-            )
+        chosen = max(deficits, key=deficits.get)
 
-        chosen = max(
-            deficits,
-            key=deficits.get
-        )
+        assignments[doc] = chosen
 
-        assignments[
-            doc
-        ] = chosen
-
-        current[
-            chosen
-        ] += n
+        current[chosen] += n
 
     result = df.copy()
 
-    result["split"] = (
-        result["document_id"]
-        .map(assignments)
-    )
+    result["split"] = result["document_id"].map(assignments)
 
     return result
 
@@ -1078,16 +664,12 @@ def split_documents(
 # CONSTRUCTION D'UN GENRE
 # ============================================================
 
-def build_genre(
-    genre,
-    config
-):
+
+def build_genre(genre, config):
 
     print()
     print("=" * 80)
-    print(
-        genre.upper()
-    )
+    print(genre.upper())
     print("=" * 80)
 
     # --------------------------------------------------------
@@ -1097,11 +679,7 @@ def build_genre(
     print()
     print("FI")
 
-    fi = load_variety(
-        config["fi"],
-        "FI",
-        genre
-    )
+    fi = load_variety(config["fi"], "FI", genre)
 
     # --------------------------------------------------------
     # FQ
@@ -1110,85 +688,44 @@ def build_genre(
     print()
     print("FQ")
 
-    fq = load_variety(
-        config["fq"],
-        "FQ",
-        genre
-    )
+    fq = load_variety(config["fq"], "FQ", genre)
 
     print()
 
-    print(
-        f"FI disponible : "
-        f"{len(fi):,}"
-    )
+    print(f"FI disponible : {len(fi):,}")
 
-    print(
-        f"FQ disponible : "
-        f"{len(fq):,}"
-    )
+    print(f"FQ disponible : {len(fq):,}")
 
     # --------------------------------------------------------
     # Retirer textes identiques FI/FQ
     # --------------------------------------------------------
 
-    fi, fq = (
-        remove_cross_overlap(
-            fi,
-            fq
-        )
-    )
+    fi, fq = remove_cross_overlap(fi, fq)
 
     # --------------------------------------------------------
     # Split par document AVANT échantillonnage
     # --------------------------------------------------------
 
-    fi = split_documents(
-        fi,
-        SEED
-    )
+    fi = split_documents(fi, SEED)
 
-    fq = split_documents(
-        fq,
-        SEED + 1000
-    )
+    fq = split_documents(fq, SEED + 1000)
 
     # --------------------------------------------------------
     # Taille cible par variété
     # --------------------------------------------------------
 
-    total_target = min(
-        len(fi),
-        len(fq),
-        MAX_PER_VARIETY_PER_GENRE
-    )
+    total_target = min(len(fi), len(fq), MAX_PER_VARIETY_PER_GENRE)
 
     targets = {
-        "train":
-            int(
-                total_target
-                * TRAIN_RATIO
-            ),
-
-        "eval":
-            int(
-                total_target
-                * EVAL_RATIO
-            ),
+        "train": int(total_target * TRAIN_RATIO),
+        "eval": int(total_target * EVAL_RATIO),
     }
 
-    targets["test"] = (
-        total_target
-        - targets["train"]
-        - targets["eval"]
-    )
+    targets["test"] = total_target - targets["train"] - targets["eval"]
 
     print()
 
-    print(
-        f"Cible totale/variété : "
-        f"{total_target:,}"
-    )
+    print(f"Cible totale/variété : {total_target:,}")
 
     final = []
 
@@ -1202,81 +739,35 @@ def build_genre(
     # Équilibrage strict FI/FQ dans chaque split
     # --------------------------------------------------------
 
-    for split in [
-        "train",
-        "eval",
-        "test"
-    ]:
+    for split in ["train", "eval", "test"]:
+        fi_s = fi[fi["split"] == split].copy()
 
-        fi_s = fi[
-            fi["split"] == split
-        ].copy()
+        fq_s = fq[fq["split"] == split].copy()
 
-        fq_s = fq[
-            fq["split"] == split
-        ].copy()
-
-        n = min(
-            len(fi_s),
-            len(fq_s),
-            targets[split]
-        )
+        n = min(len(fi_s), len(fq_s), targets[split])
 
         if n == 0:
-
             raise RuntimeError(
-                f"{genre}/{split} est vide. "
-                f"FI={len(fi_s):,}, "
-                f"FQ={len(fq_s):,}"
+                f"{genre}/{split} est vide. FI={len(fi_s):,}, FQ={len(fq_s):,}"
             )
 
-        fi_s = (
-            fi_s.sample(
-                n=n,
-                random_state=(
-                    SEED
-                    + split_seed[split]
-                )
-            )
-            .copy()
-        )
+        fi_s = fi_s.sample(n=n, random_state=(SEED + split_seed[split])).copy()
 
-        fq_s = (
-            fq_s.sample(
-                n=n,
-                random_state=(
-                    SEED
-                    + 100
-                    + split_seed[split]
-                )
-            )
-            .copy()
-        )
+        fq_s = fq_s.sample(n=n, random_state=(SEED + 100 + split_seed[split])).copy()
 
-        final.extend([
-            fi_s,
-            fq_s
-        ])
+        final.extend([fi_s, fq_s])
 
-        print(
-            f"{split}: "
-            f"{n:,} FI + "
-            f"{n:,} FQ"
-        )
+        print(f"{split}: {n:,} FI + {n:,} FQ")
 
-    return pd.concat(
-        final,
-        ignore_index=True
-    )
+    return pd.concat(final, ignore_index=True)
 
 
 # ============================================================
 # NETTOYAGE GLOBAL
 # ============================================================
 
-def remove_global_cross_split_duplicates(
-    df
-):
+
+def remove_global_cross_split_duplicates(df):
     """
     Supprime entièrement tout texte normalisé qui apparaît
     dans plusieurs splits.
@@ -1289,72 +780,39 @@ def remove_global_cross_split_duplicates(
     train/eval/test.
     """
 
-    counts = (
-        df.groupby(
-            "_normalized"
-        )["split"]
-        .nunique()
-    )
+    counts = df.groupby("_normalized")["split"].nunique()
 
-    leaking_texts = set(
-        counts[
-            counts > 1
-        ].index
-    )
+    leaking_texts = set(counts[counts > 1].index)
 
     print()
     print("=" * 80)
-    print(
-        "NETTOYAGE GLOBAL "
-        "DES FUITES TEXTUELLES"
-    )
+    print("NETTOYAGE GLOBAL DES FUITES TEXTUELLES")
     print("=" * 80)
 
-    print(
-        f"Textes présents dans "
-        f"plusieurs splits : "
-        f"{len(leaking_texts):,}"
-    )
+    print(f"Textes présents dans plusieurs splits : {len(leaking_texts):,}")
 
     if not leaking_texts:
+        print("Aucune fuite textuelle à supprimer.")
 
-        print(
-            "Aucune fuite textuelle "
-            "à supprimer."
-        )
-
-        return df.reset_index(
-            drop=True
-        )
+        return df.reset_index(drop=True)
 
     before = len(df)
 
-    df = df[
-        ~df["_normalized"]
-        .isin(leaking_texts)
-    ].copy()
+    df = df[~df["_normalized"].isin(leaking_texts)].copy()
 
-    removed = (
-        before - len(df)
-    )
+    removed = before - len(df)
 
-    print(
-        f"Lignes supprimées : "
-        f"{removed:,}"
-    )
+    print(f"Lignes supprimées : {removed:,}")
 
-    return df.reset_index(
-        drop=True
-    )
+    return df.reset_index(drop=True)
 
 
 # ============================================================
 # CONFLITS GLOBAUX FI / FQ
 # ============================================================
 
-def remove_global_label_conflicts(
-    df
-):
+
+def remove_global_label_conflicts(df):
     """
     Retire tout texte qui possède les deux labels
     quelque part dans le corpus.
@@ -1365,58 +823,31 @@ def remove_global_label_conflicts(
         -> les deux sont supprimés.
     """
 
-    label_counts = (
-        df.groupby(
-            "_normalized"
-        )["label"]
-        .nunique()
-    )
+    label_counts = df.groupby("_normalized")["label"].nunique()
 
-    conflicting = set(
-        label_counts[
-            label_counts > 1
-        ].index
-    )
+    conflicting = set(label_counts[label_counts > 1].index)
 
     print()
-    print(
-        f"Textes avec conflit "
-        f"FI/FQ global : "
-        f"{len(conflicting):,}"
-    )
+    print(f"Textes avec conflit FI/FQ global : {len(conflicting):,}")
 
     if not conflicting:
-
-        return df.reset_index(
-            drop=True
-        )
+        return df.reset_index(drop=True)
 
     before = len(df)
 
-    df = df[
-        ~df["_normalized"]
-        .isin(conflicting)
-    ].copy()
+    df = df[~df["_normalized"].isin(conflicting)].copy()
 
-    print(
-        f"Lignes supprimées pour "
-        f"conflits de labels : "
-        f"{before - len(df):,}"
-    )
+    print(f"Lignes supprimées pour conflits de labels : {before - len(df):,}")
 
-    return df.reset_index(
-        drop=True
-    )
+    return df.reset_index(drop=True)
 
 
 # ============================================================
 # RÉÉQUILIBRAGE APRÈS NETTOYAGE
 # ============================================================
 
-def rebalance_after_cleanup(
-    df,
-    seed=42
-):
+
+def rebalance_after_cleanup(df, seed=42):
     """
     Après retrait des fuites globales, conserve
     exactement autant de FI que de FQ pour chaque :
@@ -1426,43 +857,21 @@ def rebalance_after_cleanup(
 
     print()
     print("=" * 80)
-    print(
-        "RÉÉQUILIBRAGE APRÈS NETTOYAGE"
-    )
+    print("RÉÉQUILIBRAGE APRÈS NETTOYAGE")
     print("=" * 80)
 
     parts = []
 
-    groups = (
-        df.groupby(
-            [
-                "genre",
-                "split"
-            ],
-            sort=False
-        )
-    )
+    groups = df.groupby(["genre", "split"], sort=False)
 
-    for (
-        genre,
-        split
-    ), group in groups:
+    for (genre, split), group in groups:
+        fi = group[group["label"] == 0].copy()
 
-        fi = group[
-            group["label"] == 0
-        ].copy()
+        fq = group[group["label"] == 1].copy()
 
-        fq = group[
-            group["label"] == 1
-        ].copy()
-
-        n = min(
-            len(fi),
-            len(fq)
-        )
+        n = min(len(fi), len(fq))
 
         if n == 0:
-
             raise RuntimeError(
                 f"Split vide après "
                 f"nettoyage : "
@@ -1471,32 +880,15 @@ def rebalance_after_cleanup(
                 f"FQ={len(fq):,}"
             )
 
-        fi = fi.sample(
-            n=n,
-            random_state=seed
-        )
+        fi = fi.sample(n=n, random_state=seed)
 
-        fq = fq.sample(
-            n=n,
-            random_state=seed + 1
-        )
+        fq = fq.sample(n=n, random_state=seed + 1)
 
-        parts.extend([
-            fi,
-            fq
-        ])
+        parts.extend([fi, fq])
 
-        print(
-            f"{genre:18s} "
-            f"{split:6s} : "
-            f"{n:,} FI + "
-            f"{n:,} FQ"
-        )
+        print(f"{genre:18s} {split:6s} : {n:,} FI + {n:,} FQ")
 
-    result = pd.concat(
-        parts,
-        ignore_index=True
-    )
+    result = pd.concat(parts, ignore_index=True)
 
     return result
 
@@ -1505,180 +897,76 @@ def rebalance_after_cleanup(
 # VÉRIFICATIONS
 # ============================================================
 
-def verify_no_document_leakage(
-    df
-):
 
-    counts = (
-        df.groupby(
-            [
-                "genre",
-                "variety",
-                "document_id"
-            ]
-        )["split"]
-        .nunique()
-    )
+def verify_no_document_leakage(df):
 
-    leaks = counts[
-        counts > 1
-    ]
+    counts = df.groupby(["genre", "variety", "document_id"])["split"].nunique()
+
+    leaks = counts[counts > 1]
 
     if len(leaks):
+        raise RuntimeError(f"{len(leaks):,} documents présents dans plusieurs splits.")
 
-        raise RuntimeError(
-            f"{len(leaks):,} documents "
-            f"présents dans plusieurs splits."
-        )
-
-    print(
-        "✓ Aucun document partagé "
-        "entre train/eval/test"
-    )
+    print("✓ Aucun document partagé entre train/eval/test")
 
 
-def verify_no_text_leakage(
-    df
-):
+def verify_no_text_leakage(df):
 
-    counts = (
-        df.groupby(
-            "_normalized"
-        )["split"]
-        .nunique()
-    )
+    counts = df.groupby("_normalized")["split"].nunique()
 
-    leaks = counts[
-        counts > 1
-    ]
+    leaks = counts[counts > 1]
 
     if len(leaks):
+        raise RuntimeError(f"{len(leaks):,} textes présents dans plusieurs splits.")
 
-        raise RuntimeError(
-            f"{len(leaks):,} textes "
-            f"présents dans plusieurs splits."
-        )
-
-    print(
-        "✓ Aucun texte partagé "
-        "entre train/eval/test"
-    )
+    print("✓ Aucun texte partagé entre train/eval/test")
 
 
-def verify_no_label_conflicts(
-    df
-):
+def verify_no_label_conflicts(df):
 
-    counts = (
-        df.groupby(
-            "_normalized"
-        )["label"]
-        .nunique()
-    )
+    counts = df.groupby("_normalized")["label"].nunique()
 
-    conflicts = counts[
-        counts > 1
-    ]
+    conflicts = counts[counts > 1]
 
     if len(conflicts):
-
         raise RuntimeError(
-            f"{len(conflicts):,} textes "
-            f"possèdent à la fois "
-            f"les labels FI et FQ."
+            f"{len(conflicts):,} textes possèdent à la fois les labels FI et FQ."
         )
 
-    print(
-        "✓ Aucun texte avec "
-        "labels FI/FQ contradictoires"
-    )
+    print("✓ Aucun texte avec labels FI/FQ contradictoires")
 
 
-def verify_balance(
-    df
-):
+def verify_balance(df):
 
     problems = []
 
-    grouped = (
-        df.groupby(
-            [
-                "genre",
-                "split",
-                "label"
-            ]
-        )
-        .size()
-        .unstack(
-            fill_value=0
-        )
-    )
+    grouped = df.groupby(["genre", "split", "label"]).size().unstack(fill_value=0)
 
-    for index, row in (
-        grouped.iterrows()
-    ):
-
+    for index, row in grouped.iterrows():
         genre, split = index
 
-        fi = int(
-            row.get(
-                0,
-                0
-            )
-        )
+        fi = int(row.get(0, 0))
 
-        fq = int(
-            row.get(
-                1,
-                0
-            )
-        )
+        fq = int(row.get(1, 0))
 
         if fi != fq:
-
-            problems.append(
-                (
-                    genre,
-                    split,
-                    fi,
-                    fq
-                )
-            )
+            problems.append((genre, split, fi, fq))
 
     if problems:
+        raise RuntimeError(f"Déséquilibre FI/FQ détecté : {problems}")
 
-        raise RuntimeError(
-            "Déséquilibre FI/FQ détecté : "
-            f"{problems}"
-        )
-
-    print(
-        "✓ FI = FQ dans chaque "
-        "genre et chaque split"
-    )
+    print("✓ FI = FQ dans chaque genre et chaque split")
 
 
 # ============================================================
 # STATISTIQUES
 # ============================================================
 
-def build_statistics(
-    df
-):
+
+def build_statistics(df):
 
     stats = (
-        df.groupby(
-            [
-                "split",
-                "genre",
-                "variety",
-                "label"
-            ]
-        )
-        .size()
-        .reset_index(
-            name="n"
-        )
+        df.groupby(["split", "genre", "variety", "label"]).size().reset_index(name="n")
     )
 
     return stats
@@ -1688,74 +976,34 @@ def build_statistics(
 # SAUVEGARDE
 # ============================================================
 
-def save_final_splits(
-    df
-):
+
+def save_final_splits(df):
 
     split_files = {}
 
-    for split in [
-        "train",
-        "eval",
-        "test"
-    ]:
+    for split in ["train", "eval", "test"]:
+        out = df[df["split"] == split].copy()
 
-        out = df[
-            df["split"] == split
-        ].copy()
-
-        out = (
-            out.sample(
-                frac=1,
-                random_state=SEED
-            )
-            .reset_index(
-                drop=True
-            )
-        )
+        out = out.sample(frac=1, random_state=SEED).reset_index(drop=True)
 
         # Colonne temporaire seulement utilisée
         # pour nettoyage / vérifications.
-        out = out.drop(
-            columns=[
-                "_normalized"
-            ],
-            errors="ignore"
-        )
+        out = out.drop(columns=["_normalized"], errors="ignore")
 
-        output_path = (
-            OUTPUT_DIR
-            / f"{split}.csv"
-        )
+        output_path = OUTPUT_DIR / f"{split}.csv"
 
-        out.to_csv(
-            output_path,
-            index=False
-        )
+        out.to_csv(output_path, index=False)
 
-        split_files[
-            split
-        ] = out
+        split_files[split] = out
 
         print()
-        print(
-            f"{split.upper()} : "
-            f"{len(out):,}"
-        )
+        print(f"{split.upper()} : {len(out):,}")
 
-        print(
-            f"  FI : "
-            f"{(out['label'] == 0).sum():,}"
-        )
+        print(f"  FI : {(out['label'] == 0).sum():,}")
 
-        print(
-            f"  FQ : "
-            f"{(out['label'] == 1).sum():,}"
-        )
+        print(f"  FQ : {(out['label'] == 1).sum():,}")
 
-        print(
-            f"  -> {output_path}"
-        )
+        print(f"  -> {output_path}")
 
     return split_files
 
@@ -1763,6 +1011,7 @@ def save_final_splits(
 # ============================================================
 # MAIN
 # ============================================================
+
 
 def main():
 
@@ -1772,37 +1021,18 @@ def main():
     # 1. Construire ou charger chaque genre
     # ========================================================
 
-    for genre, config in (
-        CORPORA.items()
-    ):
+    for genre, config in CORPORA.items():
+        cache_path = CACHE_DIR / f"{genre}.csv"
 
-        cache_path = (
-            CACHE_DIR
-            / f"{genre}.csv"
-        )
-
-        if (
-            cache_path.exists()
-            and not REBUILD_CACHE
-        ):
-
+        if cache_path.exists() and not REBUILD_CACHE:
             print()
             print("=" * 80)
-            print(
-                f"{genre.upper()} : "
-                f"résultat déjà disponible"
-            )
+            print(f"{genre.upper()} : résultat déjà disponible")
             print("=" * 80)
 
-            print(
-                f"Chargement : "
-                f"{cache_path}"
-            )
+            print(f"Chargement : {cache_path}")
 
-            df_genre = pd.read_csv(
-                cache_path,
-                low_memory=False
-            )
+            df_genre = pd.read_csv(cache_path, low_memory=False)
 
             required_cache_columns = {
                 "text",
@@ -1815,15 +1045,9 @@ def main():
                 "split",
             }
 
-            missing = (
-                required_cache_columns
-                - set(
-                    df_genre.columns
-                )
-            )
+            missing = required_cache_columns - set(df_genre.columns)
 
             if missing:
-
                 raise RuntimeError(
                     f"Cache invalide : "
                     f"{cache_path}\n"
@@ -1833,81 +1057,48 @@ def main():
                 )
 
         else:
+            df_genre = build_genre(genre, config)
 
-            df_genre = build_genre(
-                genre,
-                config
-            )
+            df_genre.to_csv(cache_path, index=False)
 
-            df_genre.to_csv(
-                cache_path,
-                index=False
-            )
+            print(f"Sauvegarde intermédiaire : {cache_path}")
 
-            print(
-                f"Sauvegarde intermédiaire : "
-                f"{cache_path}"
-            )
-
-        parts.append(
-            df_genre
-        )
+        parts.append(df_genre)
 
     # ========================================================
     # 2. Fusion globale
     # ========================================================
 
-    df = pd.concat(
-        parts,
-        ignore_index=True
-    )
+    df = pd.concat(parts, ignore_index=True)
 
     print()
     print("=" * 80)
     print("CORPUS AVANT NETTOYAGE GLOBAL")
     print("=" * 80)
 
-    print(
-        f"Total : "
-        f"{len(df):,}"
-    )
+    print(f"Total : {len(df):,}")
 
-    print(
-        f"FI : "
-        f"{(df['label'] == 0).sum():,}"
-    )
+    print(f"FI : {(df['label'] == 0).sum():,}")
 
-    print(
-        f"FQ : "
-        f"{(df['label'] == 1).sum():,}"
-    )
+    print(f"FQ : {(df['label'] == 1).sum():,}")
 
     # ========================================================
     # 3. Supprimer conflits FI/FQ globaux
     # ========================================================
 
-    df = remove_global_label_conflicts(
-        df
-    )
+    df = remove_global_label_conflicts(df)
 
     # ========================================================
     # 4. Supprimer textes apparaissant dans plusieurs splits
     # ========================================================
 
-    df = (
-        remove_global_cross_split_duplicates(
-            df
-        )
-    )
+    df = remove_global_cross_split_duplicates(df)
 
     # ========================================================
     # 5. Rééquilibrage après nettoyage
     # ========================================================
 
-    df = rebalance_after_cleanup(
-        df,
-        seed=SEED
-    )
+    df = rebalance_after_cleanup(df, seed=SEED)
 
     # ========================================================
     # 6. Vérifications finales
@@ -1918,60 +1109,36 @@ def main():
     print("VÉRIFICATIONS FINALES")
     print("=" * 80)
 
-    verify_no_document_leakage(
-        df
-    )
+    verify_no_document_leakage(df)
 
-    verify_no_text_leakage(
-        df
-    )
+    verify_no_text_leakage(df)
 
-    verify_no_label_conflicts(
-        df
-    )
+    verify_no_label_conflicts(df)
 
-    verify_balance(
-        df
-    )
+    verify_balance(df)
 
     # ========================================================
     # 7. Statistiques
     # ========================================================
 
-    stats = build_statistics(
-        df
-    )
+    stats = build_statistics(df)
 
     print()
     print("=" * 80)
     print("RÉPARTITION FINALE")
     print("=" * 80)
 
-    print(
-        stats.to_string(
-            index=False
-        )
-    )
+    print(stats.to_string(index=False))
 
-    stats_path = (
-        OUTPUT_DIR
-        / "corpus_statistics.csv"
-    )
+    stats_path = OUTPUT_DIR / "corpus_statistics.csv"
 
-    stats.to_csv(
-        stats_path,
-        index=False
-    )
+    stats.to_csv(stats_path, index=False)
 
     # ========================================================
     # 8. Sauvegarder train / eval / test
     # ========================================================
 
-    split_files = (
-        save_final_splits(
-            df
-        )
-    )
+    split_files = save_final_splits(df)
 
     # ========================================================
     # 9. Corpus complet
@@ -1983,18 +1150,12 @@ def main():
             split_files["eval"],
             split_files["test"],
         ],
-        ignore_index=True
+        ignore_index=True,
     )
 
-    complete_path = (
-        OUTPUT_DIR
-        / "fq_fi_classifier_all.csv"
-    )
+    complete_path = OUTPUT_DIR / "fq_fi_classifier_all.csv"
 
-    complete.to_csv(
-        complete_path,
-        index=False
-    )
+    complete.to_csv(complete_path, index=False)
 
     # ========================================================
     # 10. Résumé
@@ -2005,56 +1166,27 @@ def main():
     print("TERMINÉ")
     print("=" * 80)
 
-    print(
-        f"Train : "
-        f"{len(split_files['train']):,}"
-    )
+    print(f"Train : {len(split_files['train']):,}")
 
-    print(
-        f"Eval  : "
-        f"{len(split_files['eval']):,}"
-    )
+    print(f"Eval  : {len(split_files['eval']):,}")
 
-    print(
-        f"Test  : "
-        f"{len(split_files['test']):,}"
-    )
+    print(f"Test  : {len(split_files['test']):,}")
 
-    print(
-        f"Total : "
-        f"{len(complete):,}"
-    )
+    print(f"Total : {len(complete):,}")
 
     print()
 
-    print(
-        "Labels globaux :"
-    )
+    print("Labels globaux :")
 
-    print(
-        complete[
-            "variety"
-        ]
-        .value_counts()
-        .to_string()
-    )
+    print(complete["variety"].value_counts().to_string())
 
     print()
 
-    print(
-        f"Statistiques : "
-        f"{stats_path}"
-    )
+    print(f"Statistiques : {stats_path}")
 
-    print(
-        f"Corpus complet : "
-        f"{complete_path}"
-    )
+    print(f"Corpus complet : {complete_path}")
 
-    print(
-        f"Dossier final : "
-        f"{OUTPUT_DIR}"
-    )
+    print(f"Dossier final : {OUTPUT_DIR}")
 
 
 if __name__ == "__main__":

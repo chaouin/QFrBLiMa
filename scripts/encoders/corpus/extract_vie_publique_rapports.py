@@ -99,14 +99,9 @@ def main():
     seen = set()
 
     for report in data:
-
         report_id = str(report.get("id", ""))
         title = normalize(report.get("titre", ""))
-        date = (
-            report.get("date_diffusion")
-            or report.get("date_remise")
-            or ""
-        )
+        date = report.get("date_diffusion") or report.get("date_remise") or ""
 
         # On utilise le vrai contenu rédactionnel disponible,
         # pas le sommaire.
@@ -117,12 +112,10 @@ def main():
         ]
 
         for field_name, content in fields:
-
             if not content:
                 continue
 
             for sentence in split_sentences(content):
-
                 sentence = normalize(sentence)
 
                 if not valid_sentence(sentence):
@@ -135,21 +128,20 @@ def main():
 
                 seen.add(key)
 
-                rows.append({
-                    "text": sentence,
-                    "document_id": report_id,
-                    "document_title": title,
-                    "date": date,
-                    "field": field_name,
-                    "source": "vie_publique_rapports",
-                    "register": "formal_expository",
-                    "label": 0,
-                })
+                rows.append(
+                    {
+                        "text": sentence,
+                        "document_id": report_id,
+                        "document_title": title,
+                        "date": date,
+                        "field": field_name,
+                        "source": "vie_publique_rapports",
+                        "register": "formal_expository",
+                        "label": 0,
+                    }
+                )
 
-    print(
-        f"Phrases uniques disponibles : "
-        f"{len(rows):,}"
-    )
+    print(f"Phrases uniques disponibles : {len(rows):,}")
 
     rng = random.Random(args.seed)
     rng.shuffle(rows)
@@ -161,7 +153,7 @@ def main():
             f"{args.sample:,}."
         )
 
-    rows = rows[:args.sample]
+    rows = rows[: args.sample]
 
     args.output.parent.mkdir(
         parents=True,
@@ -184,7 +176,6 @@ def main():
         encoding="utf-8",
         newline="",
     ) as f:
-
         writer = csv.DictWriter(
             f,
             fieldnames=fields,

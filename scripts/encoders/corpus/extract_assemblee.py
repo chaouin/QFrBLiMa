@@ -8,10 +8,7 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-
-NS = {
-    "an": "http://schemas.assemblee-nationale.fr/referentiel"
-}
+NS = {"an": "http://schemas.assemblee-nationale.fr/referentiel"}
 
 
 def normalize(text: str) -> str:
@@ -58,12 +55,7 @@ def remove_stage_directions(text: str) -> str:
     ]
 
     for pattern in patterns:
-        text = re.sub(
-            pattern,
-            " ",
-            text,
-            flags=re.IGNORECASE
-        )
+        text = re.sub(pattern, " ", text, flags=re.IGNORECASE)
 
     return normalize(text)
 
@@ -81,10 +73,7 @@ def split_sentences(text: str):
     if not text:
         return []
 
-    return re.split(
-        r"(?<=[.!?…])\s+(?=[A-ZÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒ«])",
-        text
-    )
+    return re.split(r"(?<=[.!?…])\s+(?=[A-ZÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒ«])", text)
 
 
 def valid_sentence(sentence: str) -> bool:
@@ -109,19 +98,13 @@ def valid_sentence(sentence: str) -> bool:
 
 
 def extract_date(root):
-    elem = root.find(
-        ".//an:metadonnees/an:dateSeanceJour",
-        NS
-    )
+    elem = root.find(".//an:metadonnees/an:dateSeanceJour", NS)
 
     return normalize(elem.text) if elem is not None else ""
 
 
 def extract_session(root):
-    elem = root.find(
-        ".//an:metadonnees/an:session",
-        NS
-    )
+    elem = root.find(".//an:metadonnees/an:session", NS)
 
     return normalize(elem.text) if elem is not None else ""
 
@@ -139,20 +122,12 @@ def extract_from_xml(xml_path: Path):
     rows = []
 
     # On ne regarde que les paragraphes dans <contenu>.
-    paragraphs = root.findall(
-        ".//an:contenu//an:paragraphe",
-        NS
-    )
+    paragraphs = root.findall(".//an:contenu//an:paragraphe", NS)
 
     for paragraph in paragraphs:
+        code_grammaire = paragraph.attrib.get("code_grammaire", "")
 
-        code_grammaire = paragraph.attrib.get(
-            "code_grammaire", ""
-        )
-
-        code_parole = paragraph.attrib.get(
-            "code_parole", ""
-        )
+        code_parole = paragraph.attrib.get("code_parole", "")
 
         # -----------------------------------------------------
         # Filtre principal :
@@ -171,32 +146,15 @@ def extract_from_xml(xml_path: Path):
         if code_parole != "PAROLE_1_2":
             continue
 
-        speaker_el = paragraph.find(
-            "./an:orateurs/an:orateur/an:nom",
-            NS
-        )
+        speaker_el = paragraph.find("./an:orateurs/an:orateur/an:nom", NS)
 
-        quality_el = paragraph.find(
-            "./an:orateurs/an:orateur/an:qualite",
-            NS
-        )
+        quality_el = paragraph.find("./an:orateurs/an:orateur/an:qualite", NS)
 
-        text_el = paragraph.find(
-            "./an:texte",
-            NS
-        )
+        text_el = paragraph.find("./an:texte", NS)
 
-        speaker = (
-            normalize(speaker_el.text)
-            if speaker_el is not None
-            else ""
-        )
+        speaker = normalize(speaker_el.text) if speaker_el is not None else ""
 
-        quality = (
-            normalize(quality_el.text)
-            if quality_el is not None
-            else ""
-        )
+        quality = normalize(quality_el.text) if quality_el is not None else ""
 
         text = element_text(text_el)
         text = remove_stage_directions(text)
@@ -205,23 +163,24 @@ def extract_from_xml(xml_path: Path):
             continue
 
         for sentence in split_sentences(text):
-
             sentence = normalize(sentence)
 
             if not valid_sentence(sentence):
                 continue
 
-            rows.append({
-                "text": sentence,
-                "speaker": speaker,
-                "quality": quality,
-                "date": date,
-                "session": session,
-                "file": xml_path.name,
-                "source": "assemblee_nationale_fr",
-                "register": "formal_institutional",
-                "label": 0,
-            })
+            rows.append(
+                {
+                    "text": sentence,
+                    "speaker": speaker,
+                    "quality": quality,
+                    "date": date,
+                    "session": session,
+                    "file": xml_path.name,
+                    "source": "assemblee_nationale_fr",
+                    "register": "formal_institutional",
+                    "label": 0,
+                }
+            )
 
     return rows
 
@@ -239,9 +198,7 @@ def main():
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path(
-            "../data/assemblee_nationale_fr.csv"
-        ),
+        default=Path("../data/assemblee_nationale_fr.csv"),
     )
 
     parser.add_argument(
@@ -259,23 +216,17 @@ def main():
 
     args = parser.parse_args()
 
-    xml_files = sorted(
-        args.input.rglob("*.xml")
-    )
+    xml_files = sorted(args.input.rglob("*.xml"))
 
-    print(
-        f"{len(xml_files):,} fichiers XML trouvés."
-    )
+    print(f"{len(xml_files):,} fichiers XML trouvés.")
 
     rows = []
     seen = set()
 
     for i, xml_path in enumerate(xml_files, 1):
-
         extracted = extract_from_xml(xml_path)
 
         for row in extracted:
-
             key = row["text"].lower()
 
             if key in seen:
@@ -285,27 +236,19 @@ def main():
             rows.append(row)
 
         if i % 100 == 0:
-            print(
-                f"{i:,}/{len(xml_files):,} fichiers | "
-                f"{len(rows):,} phrases"
-            )
+            print(f"{i:,}/{len(xml_files):,} fichiers | {len(rows):,} phrases")
 
     print()
-    print(
-        f"Phrases uniques avant sampling : "
-        f"{len(rows):,}"
-    )
+    print(f"Phrases uniques avant sampling : {len(rows):,}")
 
     # Reproductible
     rng = random.Random(args.seed)
     rng.shuffle(rows)
 
     if args.sample > 0:
-        rows = rows[:args.sample]
+        rows = rows[: args.sample]
 
-    print(
-        f"Phrases finales : {len(rows):,}"
-    )
+    print(f"Phrases finales : {len(rows):,}")
 
     args.output.parent.mkdir(
         parents=True,
@@ -329,7 +272,6 @@ def main():
         encoding="utf-8",
         newline="",
     ) as f:
-
         writer = csv.DictWriter(
             f,
             fieldnames=fields,
