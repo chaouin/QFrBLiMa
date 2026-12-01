@@ -1,4 +1,4 @@
-# QFrBLiMa: a Quebec French Benchmark of Linguistic Markers
+# QFrBLiMa: a Quebec French Benchmark of Regional Linguistic Markers
 
 **QFrBLiMa** is a contrastive benchmark designed to evaluate language models' ability to recognize documented regional associations of linguistic markers in **Quebec French (QFr)** and **Metropolitan French (MFr)**. We evaluate two widely used classification strategies: zero-shot prompting of large language models (LLMs) and supervised fine-tuning of BERT-family classifiers.
 
@@ -6,7 +6,7 @@ Unlike grammatical minimal-pair benchmarks, QFrBLiMa evaluates **regional lingui
 
 The benchmark comprises **1,205 contrastive sentence pairs**, covering **241 linguistic markers** across 12 thematic categories, with five contexts per linguistic marker. The linguistic markers are grounded in terminology documented by the *Grand dictionnaire terminologique* (GDT), maintained by the Office québécois de la langue française (OQLF).
 
-**Dataset:** [Hugging Face](https://huggingface.co/datasets/chaouin/qfrblima) | **Models:** [Fine-tuned classifiers](#supervised-encoders) | **Paper:** Preprint forthcoming
+**Dataset:** [Hugging Face](https://huggingface.co/datasets/chaouin/qfrblima) | **Models:** [Fine-tuned classifiers](#supervised-encoders) | **Paper:** [Preprint](https://doi.org/10.48550/arXiv.2611.41884)
 
 ## Terminology and Notation
 
@@ -575,8 +575,7 @@ The benchmark and fine-tuned classifiers are also available through the [QFrBLiM
 ## Citation
 
 If you use QFrBLiMa in your research, please cite the associated paper:
-
-*QFrBLiMa: a Quebec French Benchmark of Linguistic Markers.*
+*QFrBLiMa: a Quebec French Benchmark of Regional Linguistic Markers.*
 
 A BibTeX citation and preprint link will be added once the preprint is publicly available.
 
