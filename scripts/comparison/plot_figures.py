@@ -46,21 +46,6 @@ N = [
     "RoBERTa-base",
     "BERT-base-cased",
 ]
-SHORT = [
-    "Gemini",
-    "Claude",
-    "GPT-5.4",
-    "Gemma 4",
-    "Mistral NeMo",
-    "Qwen3",
-    "Aya Expanse",
-    "Llama 3.1",
-    "CamemBERT",
-    "CamemBERTv2",
-    "ModernCamemBERT",
-    "RoBERTa",
-    "BERT",
-]
 plt.rcParams.update(
     {
         "font.family": "DejaVu Sans",
@@ -242,7 +227,7 @@ def main():
             fontsize=8,
             color="#228833",
         )
-    style(ax, Y, SHORT, 112)
+    style(ax, Y, N, 112)
     ax.set_xticks(range(0, 101, 20))
     ax.axhline(8, color=".75", lw=0.8)
     ax.legend(
@@ -267,7 +252,7 @@ def main():
         bx,
         pv,
         Y,
-        SHORT,
+        N,
         [
             "Strong correct",
             "Slight correct",
@@ -297,7 +282,7 @@ def main():
         ax,
         arr,
         y,
-        SHORT[:8] + ["Random A/B", "Random 5-label", "Always A"],
+        N[:8] + ["Random A/B", "Random 5-label", "Always A"],
         ["Both correct", "Exactly one correct", "Neither correct"],
         ["#4477aa", "#ddbb66", "#bbbbbb"],
         xlabel="Sentence pairs (%)",
@@ -347,7 +332,7 @@ def main():
         ax,
         arr,
         Y,
-        SHORT,
+        N,
         ["Full (5/5)", "Partial (1–4/5)", "None (0/5)"],
         ["#4477aa", "#ddbb66", "#bbbbbb"],
         241,
@@ -404,7 +389,7 @@ def main():
     fig, axs = plt.subplots(
         1,
         3,
-        figsize=(11.5, 4.25),
+        figsize=(11.5, 4.8),
         gridspec_kw={"width_ratios": [9, 9, 6], "wspace": 0.09},
     )
     table = pd.DataFrame({"category": categories, "n_markers": counts.values})
@@ -413,7 +398,7 @@ def main():
         zip(
             axs,
             mats,
-            [SHORT[:8], SHORT[:8], SHORT[8:]],
+            [N[:8], N[:8], N[8:]],
             ["LLM mean single-order", "LLM order-robust", "Encoder strict pairwise"],
         )
     ):
@@ -426,7 +411,7 @@ def main():
         ax.set_xticks(
             range(len(labels) + 1),
             labels + ["Mean"],
-            rotation=65,
+            rotation=90,
             ha="right",
             rotation_mode="anchor",
             fontsize=9,
