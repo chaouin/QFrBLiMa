@@ -364,6 +364,23 @@ def main():
         * 100
     )
     # Figure 5a–c: independent single-column thematic heatmaps.
+    # Short display labels only: keep canonical category names in all exports.
+    category_labels = {
+        "Business, Commerce and Finance": "Business & Finance",
+        "Construction and Tools": "Construction & Tools",
+        "Education and Social Services": "Education & Social",
+        "Everyday Life and Consumer Goods": "Everyday Life & Goods",
+        "Food and Hospitality": "Food & Hospitality",
+        "Health and Medicine": "Health & Medicine",
+        "Public Administration and Law": "Administration & Law",
+        "Road Use and Safety": "Road Use & Safety",
+        "Science and Nature": "Science & Nature",
+        "Sports and Recreation": "Sports & Recreation",
+        "Technology and Communications": "Tech. & Communications",
+        "Transportation and Vehicles": "Transport & Vehicles",
+    }
+    assert set(categories) == set(category_labels), "Unexpected thematic categories"
+    row_labels = [f"{category_labels[c]} ({counts[c]})" for c in categories]
     table = pd.DataFrame({"category": categories, "n_markers": counts.values})
     means = np.column_stack([mat.mean(axis=1) for mat in mats])
     table[["llm_single_mean", "llm_robust_mean", "encoder_pairwise_mean"]] = means
@@ -378,12 +395,13 @@ def main():
         # Fixed publication width; reserve independent regions for the key and scale.
         height = 3.35 if len(names) == 8 else 3.18
         fig = plt.figure(figsize=(3.35, height))
-        ax = fig.add_axes([.16, .91/height, .82, (height-1.14)/height])
+        ax = fig.add_axes([.45, 1.06/height, .53, (height-1.29)/height])
         im = ax.imshow(display, vmin=0, vmax=100, cmap=cmap, aspect="auto")
         ax.set_xticks(range(len(names)+1), [str(i+1) for i in range(len(names))]+["Mean"])
         ax.xaxis.tick_top()
-        ax.set_yticks(range(len(categories)), [f"{i+1} ({counts[c]})" for i,c in enumerate(categories)])
-        ax.tick_params(length=0, pad=2, labelsize=7.5)
+        ax.set_yticks(range(len(categories)), row_labels)
+        ax.tick_params(axis="x", length=0, pad=2, labelsize=8)
+        ax.tick_params(axis="y", length=0, pad=3, labelsize=7.5)
         ax.axvline(len(names)-.5, color="white", lw=1.3)
         for i in range(display.shape[0]):
             for k in range(display.shape[1]):
@@ -396,17 +414,24 @@ def main():
                         color="white" if lum < .48 else "#151c28")
         for spine in ax.spines.values():
             spine.set_visible(False)
-        cax = fig.add_axes([.22,.69/height,.56,.055/height])
+        cax = fig.add_axes([.47, .84/height, .46, .055/height])
         cb = fig.colorbar(im,cax=cax,orientation="horizontal")
         cb.set_ticks([0,25,50,75,100])
-        cb.ax.tick_params(labelsize=7,length=2,pad=1)
-        cb.set_label("Accuracy (%)",fontsize=7.5,labelpad=1)
+        cb.ax.tick_params(labelsize=8,length=2,pad=1)
+        cb.set_label("Accuracy (%)",fontsize=8,labelpad=1)
         cb.outline.set_linewidth(.5)
         midpoint = (len(names)+1)//2
         for col, subset in enumerate([names[:midpoint],names[midpoint:]]):
             lines = [f"{i+1}. {name}" for i,name in enumerate(subset,start=col*midpoint)]
-            fig.text(.025+.49*col,.43/height,"\n".join(lines),ha="left",va="top",
-                     fontsize=7.2,linespacing=1.18)
+            fig.text(
+                .025 + .49 * col,
+                .58 / height,
+                "\n".join(lines),
+                ha="left",
+                va="top",
+                fontsize=8,
+                linespacing=1.18
+            )
         save(fig,filename)
     # The numbered category key and all model-level values are retained as tables.
     tex_table("Thematic category numbers and linguistic marker counts.","tab:detail_categories",
