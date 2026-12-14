@@ -35,7 +35,10 @@ def args_parser():
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--max-length", type=int, default=128)
     p.add_argument("--bootstrap", type=int, default=20000)
-    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--seed", type=int, default=42, help="Bootstrap RNG seed (not training seed)")
+    p.add_argument("--training-seed", type=int, required=True)
+    p.add_argument("--encoder", required=True)
+    p.add_argument("--expected-benchmark-sha256", required=True)
     p.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     return p.parse_args()
 
@@ -144,6 +147,12 @@ def main():
         raise FileNotFoundError(a.pairs_csv)
     if not (a.model / "config.json").is_file():
         raise FileNotFoundError(a.model / "config.json")
+    digest = hashlib.sha256(a.pairs_csv.read_bytes()).hexdigest()
+    if digest != a.expected_benchmark_sha256:
+        raise ValueError("Benchmark SHA-256 mismatch")
+    run_config = json.loads((a.model.parent / "run_config.json").read_text())
+    if int(run_config["seed"]) != a.training_seed:
+        raise ValueError("Checkpoint training seed mismatch")
     df = prepare_pairs(a.pairs_csv)
     print(f"Validated {len(df)} pairs, {df.feature_id.nunique()} markers", flush=True)
     device = (
@@ -166,6 +175,8 @@ def main():
         raise ValueError(f"Model labels not FI=0/FQ=1: {labels}")
     fi = scores(df.text_FI.tolist(), tok, model, device, a.batch_size, a.max_length)
     fq = scores(df.text_FQ.tolist(), tok, model, device, a.batch_size, a.max_length)
+    if not (np.isfinite(fi).all() and np.isfinite(fq).all()):
+        raise ValueError("Non-finite scores")
     df["score_fq_FI"] = fi
     df["score_fq_FQ"] = fq
     df["pred_FI"] = np.where(fi >= 0.5, "FQ", "FI")
@@ -198,16 +209,16 @@ def main():
     result["marker_recognition"] = {
         k: int((marker.recognition == k).sum()) for k in ("full", "partial", "none")
     }
-    result["benchmark_sha256"] = hashlib.sha256(a.pairs_csv.read_bytes()).hexdigest()
+    result["benchmark_sha256"] = digest
+    result["training_seed"] = a.training_seed
+    result["encoder"] = a.encoder
+    result["bootstrap_seed"] = a.seed
     result["bootstrap_replicates"] = a.bootstrap
     result["seed"] = a.seed
     result.update(
-        checkpoint=str(a.model),
-        input_csv=str(a.pairs_csv),
+        checkpoint=f"{a.model.parent.name}/{a.model.name}",
+        input_csv=a.pairs_csv.name,
         note="Softmax scores are not calibrated probabilities; no training performed.",
-    )
-    (a.output_dir / "overall_metrics.json").write_text(
-        json.dumps(result, indent=2, ensure_ascii=False), encoding="utf8"
     )
     print(json.dumps(result, indent=2, ensure_ascii=False), flush=True)
     for name in (
@@ -229,6 +240,9 @@ def main():
             pd.DataFrame(rows).to_csv(a.output_dir / f"by_{name}.csv", index=False)
     df.sort_values("delta_fq").head(100).to_csv(
         a.output_dir / "worst_pairs.csv", index=False
+    )
+    (a.output_dir / "overall_metrics.json").write_text(
+        json.dumps(result, indent=2, ensure_ascii=False), encoding="utf8"
     )
     print("Saved:", a.output_dir, flush=True)
 

@@ -6,7 +6,7 @@
 #SBATCH --mem=16G
 #SBATCH --gres=gpu:a100_3g.20gb:1
 #SBATCH --time=01:00:00
-#SBATCH --array=0-4
+#SBATCH --array=0-49%5
 #SBATCH --output=logs/%x_%A_%a.out
 #SBATCH --error=logs/%x_%A_%a.err
 
@@ -28,14 +28,13 @@ import yaml
 
 config = yaml.safe_load(Path("configs/encoders.yaml").read_text())
 names = ["camembert", "camembertv2", "moderncamembert", "bert_base_cased", "roberta_base"]
+seeds = list(range(42, 52))
 idx = int(os.environ["SLURM_ARRAY_TASK_ID"])
-if not 0 <= idx < len(names):
+if not 0 <= idx < len(names) * len(seeds):
     raise ValueError(f"Invalid array index: {idx}")
-name = names[idx]
-model_cfg = config["models"][name]
-seed = config["seed"]
-root = Path(os.environ.get("QFR_CHECKPOINT_ROOT", "checkpoints"))
-run = root / name
+seed_idx, model_idx = divmod(idx, len(names))
+name, seed = names[model_idx], seeds[seed_idx]
+root = Path(os.environ["QFR_CHECKPOINT_ROOT"])
 
 def require(path):
     if not path.is_file():
@@ -47,21 +46,43 @@ def flags(mapping, section):
 section = config["evaluation"]
 if float(section["classification_threshold"]) != 0.5:
     raise ValueError("Evaluation script uses a fixed threshold of 0.5")
-# Optional historical checkpoint layout, e.g. {model}_fqfi_genre_balanced_seed42.
-run = root / os.environ.get("QFR_RUN_PATTERN", "{model}").format(model=name, seed=seed)
+# Historical runs are read in place; never copy or overwrite checkpoints.
+if seed == 42:
+    historical = Path(os.environ["QFR_SEED42_ROOT"])
+    override = os.environ.get(f"QFR_SEED42_{name.upper()}")
+    run = Path(override) if override else historical / os.environ.get(
+        "QFR_SEED42_PATTERN", "{model}_fqfi_genre_balanced_seed42"
+    ).format(model=name, seed=seed)
+else:
+    run = root / f"{name}_seed{seed}"
 checkpoint = run / "best_model"
-require(checkpoint / "config.json")
-benchmark = Path(os.environ.get("QFR_BENCHMARK", "data/qfrblima.csv"))
+for file in (checkpoint / "config.json", run / "run_config.json",
+             run / "val_metrics.json", run / "test_metrics.json"):
+    require(file)
+benchmark = Path("data/qfrblima.csv")
 require(benchmark)
-out = Path(os.environ.get("QFR_EVAL_ROOT", "results/encoders/evaluation")) / name
+import hashlib
+import json
+tracked = subprocess.check_output(["git", "show", "HEAD:data/qfrblima.csv"])
+digest = hashlib.sha256(benchmark.read_bytes()).hexdigest()
+if digest != hashlib.sha256(tracked).hexdigest() or digest != os.environ["QFR_BENCHMARK_SHA256"]:
+    raise ValueError("Benchmark differs from committed/submission version")
+out = Path(os.environ["QFR_EVAL_ROOT"]) / f"{name}_seed{seed}"
 if out.exists() and any(out.iterdir()):
     raise FileExistsError(f"Refusing to overwrite existing evaluation: {out}")
 cmd = [sys.executable, "-u", "scripts/encoders/evaluate_classifiers.py",
        "--pairs-csv", str(benchmark), "--model", str(checkpoint),
-       "--output-dir", str(out), "--seed", str(seed), "--device", "cuda"]
+       "--output-dir", str(out), "--seed", str(config["seed"]), "--device", "cuda",
+       "--training-seed", str(seed), "--encoder", name,
+       "--expected-benchmark-sha256", digest]
 cmd += flags({"batch_size":"--batch-size", "max_length":"--max-length", "bootstrap":"--bootstrap"}, section)
 
 print("Model:", name, flush=True)
 print("Command:", cmd, flush=True)
 subprocess.run(cmd, check=True)
+# Copy only aggregate internal metrics; no private corpus predictions.
+import shutil
+for filename in ("val_metrics.json", "test_metrics.json"):
+    shutil.copy2(run / filename, out / filename)
+(out / "evaluation_complete.json").write_text(json.dumps({"encoder": name, "training_seed": seed, "benchmark_sha256": digest}))
 PYCODE
