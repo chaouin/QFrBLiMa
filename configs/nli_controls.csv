@@ -1,0 +1,19 @@
+control_id,expected_label,premise,hypothesis
+E01,entailment,Le train est arrivé à midi.,Le train est arrivé à douze heures.
+E02,entailment,Le concert a été annulé.,Le concert a fait l’objet d’une annulation.
+E03,entailment,Marie a acheté une voiture.,Marie a acheté une automobile.
+E04,entailment,La porte est fermée à clé.,La porte est verrouillée.
+E05,entailment,Le médecin examine le patient.,Le patient est examiné par le médecin.
+E06,entailment,Paul a réparé le vélo.,Le vélo a été réparé par Paul.
+C01,contradiction,La porte est ouverte.,La porte n'est pas ouverte.
+C02,contradiction,Le train est arrivé.,Le train n'est pas arrivé.
+C03,contradiction,Le magasin est fermé.,Le magasin n'est pas fermé.
+C04,contradiction,Le billet coûte exactement dix dollars.,Le billet coûte exactement vingt dollars.
+C05,contradiction,Le chat est vivant.,Le chat est mort.
+C06,contradiction,La lumière est allumée.,La lumière est éteinte.
+N01,neutral,Marie lit un livre.,Paul prépare le repas.
+N02,neutral,Le train est arrivé à midi.,Le magasin est fermé.
+N03,neutral,La porte est verrouillée.,Il pleut à Montréal.
+N04,neutral,Le chat dort sur le sofa.,Le facteur porte un manteau.
+N05,neutral,Le jardin contient des roses.,La réunion commence à neuf heures.
+N06,neutral,Paul a acheté un vélo.,Marie possède une voiture.

@@ -1,0 +1,11 @@
+{
+  "benchmark_sha256": "7cff81d508ba129854f6f7c1a4312ec5834b93e7867bf609e005be48bb9efe6e",
+  "bootstrap_seed": 42,
+  "bootstrap_replicates": 20000,
+  "batch_size": 32,
+  "max_tokens": 512,
+  "models": {
+    "mdeberta": {"repo": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli", "revision": "614e4485bc4aa8d38966aa1594068c13d292ef01", "labels": ["entailment", "neutral", "contradiction"], "model_type": "deberta-v2"},
+    "xlmr": {"repo": "joeddav/xlm-roberta-large-xnli", "revision": "8ea2f02d87fe9bc2d7b533c6bfd96e541975cf19", "labels": ["contradiction", "neutral", "entailment"], "model_type": "xlm-roberta"}
+  }
+}
