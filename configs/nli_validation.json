@@ -5,7 +5,25 @@
   "batch_size": 32,
   "max_tokens": 512,
   "models": {
-    "mdeberta": {"repo": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli", "revision": "614e4485bc4aa8d38966aa1594068c13d292ef01", "labels": ["entailment", "neutral", "contradiction"], "model_type": "deberta-v2"},
-    "xlmr": {"repo": "joeddav/xlm-roberta-large-xnli", "revision": "8ea2f02d87fe9bc2d7b533c6bfd96e541975cf19", "labels": ["contradiction", "neutral", "entailment"], "model_type": "xlm-roberta"}
+    "mdeberta": {
+      "repo": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+      "revision": "614e4485bc4aa8d38966aa1594068c13d292ef01",
+      "labels": [
+        "entailment",
+        "neutral",
+        "contradiction"
+      ],
+      "model_type": "deberta-v2"
+    },
+    "xlmr": {
+      "repo": "joeddav/xlm-roberta-large-xnli",
+      "revision": "b227ee8435ceadfa86dc1368a34254e2838bf242",
+      "labels": [
+        "contradiction",
+        "neutral",
+        "entailment"
+      ],
+      "model_type": "xlm-roberta"
+    }
   }
 }
