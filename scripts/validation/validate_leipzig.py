@@ -6,7 +6,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[2]
 SHA='7cff81d508ba129854f6f7c1a4312ec5834b93e7867bf609e005be48bb9efe6e'
-IDS={'CA':'fra-ca_web_2020','FR':'fra-fr_web_2020'}
+IDS={'CA':'fra-ca_web_2011_1M','FR':'fra-fr_web_2011_1M'}
+EXPECTED_SENTENCES=1_000_000
 TOKEN=re.compile(r'[^\W_]+|[^\w\s]',re.UNICODE)
 WORD=re.compile(r'^\w+$',re.UNICODE)
 TRANS=str.maketrans({'’':"'",'ʼ':"'",'‐':'-','‑':'-','«':'"','»':'"','“':'"','”':'"'})
@@ -18,7 +19,7 @@ def write(p,rows,fields):
     with p.open('w',encoding='utf-8',newline='') as f:
         w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
 def member(t,suffix,required=True):
-    matches=[m for m in t.getmembers() if m.isfile() and m.name.endswith(suffix)]
+    matches=[m for m in t.getmembers() if m.isfile() and m.name.endswith((suffix, '-'+suffix[1:]))]
     if len(matches)!=1:
         if not matches and not required:return None
         raise ValueError(f'Expected one {suffix}, found {len(matches)}')
@@ -33,8 +34,8 @@ def host(s):
 def read_archive(path,region):
     with tarfile.open(path,'r:*') as t:
         m=member(t,'_sentences.txt'); name=Path(m.name).name
-        if not name.startswith(IDS[region]):raise ValueError(f'Unexpected corpus name: {name}')
-        if region=='FR' and name!=IDS[region]+'_sentences.txt':raise ValueError('Expected full France collection')
+        if name not in (IDS[region]+'_sentences.txt', IDS[region]+'-sentences.txt'):
+            raise ValueError(f'Expected {IDS[region]} sentence file, got {name}')
         rows={}
         for line in lines(t,m):
             i,sep,s=line.partition('\t')
@@ -56,6 +57,7 @@ def read_archive(path,region):
             for line in lines(t,mm):
                 a=line.split('\t',2)
                 if len(a)==3:meta[a[1]]=a[2]
+                elif len(a)==2:meta[a[0]]=a[1]
         notices=[m.name for m in t.getmembers() if m.isfile() and any(x in Path(m.name).name.lower() for x in ('license','licence','readme','copyright'))]
         return rows,links,{'archive':path.name,'sha256':sha(path),'sentence_member':name,'n_sentences':len(rows),'n_sources':len(sources),'linked_sentences':len(links),'source_mapping_available':bool(sm and im),'metadata':meta,'notice_members':notices}
 def matcher(forms):
@@ -83,6 +85,8 @@ def run(a):
     domains={d.strip().lower().removeprefix('www.') for d in a.exclude_domain if d.strip()}
     for region,path in [('CA',a.ca_archive),('FR',a.fr_archive)]:
         data[region],links[region],prov[region]=read_archive(path,region)
+        if len(data[region])!=EXPECTED_SENTENCES:
+            raise ValueError(f'{region}: expected {EXPECTED_SENTENCES} sentences, found {len(data[region])}')
         uniq={}; hcounts=Counter();
         for sid,text in data[region].items():
             t=tokens(text)
@@ -136,7 +140,7 @@ def run(a):
             results.append(dict(mode=mode,feature_id=fid,concept_id=r['concept_id'],domaine=r['domaine'],marker_FI=r['marker_FI'],marker_FQ=r['marker_FQ'],mfr_fr=x,mfr_ca=y,qfr_fr=z,qfr_ca=w,mfr_fr_pmw=x/nf*1e6,mfr_ca_pmw=y/nc*1e6,qfr_fr_pmw=z/nf*1e6,qfr_ca_pmw=w/nc*1e6,log2_odds_ratio=math.log2((x+.5)*(w+.5)/((y+.5)*(z+.5))),both_individual_directions=x*nc>y*nf and w*nf>z*nc,mfr_fr_units=disp[fr][m],mfr_ca_units=disp[ca][m],qfr_fr_units=disp[fr][q],qfr_ca_units=disp[ca][q],status=flag or classify(x,y,z,w),status_min10=flag or classify(x,y,z,w,10,5),status_min50=flag or classify(x,y,z,w,50,5),sense_review_required=True))
     a.out.mkdir(parents=True)
     write(a.out/'regional_preferences.csv',results,list(results[0]));write(a.out/'corpus_statistics.csv',stats,list(stats[0]));write(a.out/'source_hosts.csv',source_stats,['region','host','linked_sentence_count','excluded_domain']);write(a.out/'concordances.csv',concord,['region','form','sentence_id','token_offset','context','hosts'])
-    summary=dict(benchmark_sha256=SHA,n_markers=241,corpora=prov,shared_normalized_sentences=len(shared),balanced_sentences_per_region=n,seed=a.seed,excluded_domains=sorted(domains),modes={m:dict(Counter(r['status'] for r in results if r['mode']==m)) for m in modes},notes=['Surface forms only; accents retained; no sense or inflection expansion.','All results descriptive; sentence/source dependence not modeled. No p-values.','Country labels are corpus labels, not speaker provenance.','Full_unique_units is primary; balanced_unique and unique_no_shared are sensitivity analyses.','Source exclusions are user-specified; missing source links excluded only in filtered condition.','Source host counts may overlap; not document counts. Concordances are per-form occurrence reservoir samples, keep private.','Archive metadata and hashes record provenance; license and training overlap require author verification.'])
+    summary=dict(benchmark_sha256=SHA,n_markers=241,collection_year=2011,expected_sentences_per_region=EXPECTED_SENTENCES,corpus_ids=IDS,corpora=prov,shared_normalized_sentences=len(shared),balanced_sentences_per_region=n,seed=a.seed,excluded_domains=sorted(domains),modes={m:dict(Counter(r['status'] for r in results if r['mode']==m)) for m in modes},notes=['Surface forms only; accents retained; no sense or inflection expansion.','All results descriptive; sentence/source dependence not modeled. No p-values.','Country labels are corpus labels, not speaker provenance.','Full_unique_units is primary; balanced_unique and unique_no_shared are sensitivity analyses.','Source exclusions are user-specified; missing source links excluded only in filtered condition.','Source host counts may overlap; not document counts. Concordances are per-form occurrence reservoir samples, keep private.','Archive metadata and hashes record provenance; license and training overlap require author verification.'])
     (a.out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n');print(json.dumps(summary['modes'],indent=2))
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--ca-archive',type=Path,required=True);p.add_argument('--fr-archive',type=Path,required=True);p.add_argument('--benchmark',type=Path,default=ROOT/'data/qfrblima.csv');p.add_argument('--out',type=Path,required=True);p.add_argument('--seed',type=int,default=42);p.add_argument('--concordances',type=int,default=20);p.add_argument('--exclude-domain',action='append',default=[]);a=p.parse_args()

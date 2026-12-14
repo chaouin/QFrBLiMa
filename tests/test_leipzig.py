@@ -3,13 +3,14 @@ from pathlib import Path
 from types import SimpleNamespace
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/validation'))
 import validate_leipzig as v
+from unittest.mock import patch
 
 def archive(path,region,sents):
     prefix=v.IDS[region]
-    files={'_sentences.txt':'\n'.join(f'{i}\t{s}' for i,s in enumerate(sents,1))+'\n','_sources.txt':'1\thttps://example.ca/a\t2020-01-01\n2\thttps://other.fr/a\t2020-01-01\n','_inv_so.txt':'\n'.join(f'{1 if i==1 else 2}\t{i}' for i in range(1,len(sents)+1))+'\n','_meta.txt':'1\tyear\t2020\n'}
+    files={'_sentences.txt':'\n'.join(f'{i}\t{s}' for i,s in enumerate(sents,1))+'\n','_sources.txt':'1\thttps://example.ca/a\t2011-01-01\n2\thttps://other.fr/a\t2011-01-01\n','_inv_so.txt':'\n'.join(f'{1 if i==1 else 2}\t{i}' for i in range(1,len(sents)+1))+'\n','_meta.txt':'1\tyear\t2011\n'}
     with tarfile.open(path,'w:gz') as t:
         for suffix,value in files.items():
-            b=value.encode();m=tarfile.TarInfo(prefix+'/'+prefix+suffix);m.size=len(b);t.addfile(m,io.BytesIO(b))
+            b=value.encode();m=tarfile.TarInfo(prefix+'/'+prefix+(('-'+suffix[1:]) if region=='FR' else suffix));m.size=len(b);t.addfile(m,io.BytesIO(b))
 
 class Tests(unittest.TestCase):
     def test_token(self):
@@ -36,9 +37,12 @@ class Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t);ca=p/'ca.tar.gz';fr=p/'fr.tar.gz'
             archive(ca,'CA',['Une espadrille.','Une espadrille.','Phrase commune.','Autre phrase canadienne.'])
-            archive(fr,'FR',['Un basket.','Phrase commune.','Une phrase française.'])
+            archive(fr,'FR',['Un basket.','Phrase commune.','Une phrase française.','Une phrase française.'])
             a=SimpleNamespace(benchmark=b,out=p/'out',ca_archive=ca,fr_archive=fr,seed=42,concordances=2,exclude_domain=['example.ca'])
-            v.run(a)
+            with self.assertRaisesRegex(ValueError, 'expected 1000000 sentences'):
+                v.run(a)
+            with patch.object(v,'EXPECTED_SENTENCES',4):
+                v.run(a)
             summary=json.loads((a.out/'summary.json').read_text())
             self.assertEqual(summary['shared_normalized_sentences'],1)
             self.assertEqual(summary['balanced_sentences_per_region'],3)
