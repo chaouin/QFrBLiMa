@@ -1,0 +1,12 @@
+seed: 42
+svm_seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+bootstrap_seed: 42
+svm_max_iter: 20000
+svm_tol: 1.0e-4
+word_ngrams: [1, 2]
+char_ngrams: [3, 5]
+min_df: 2
+max_features_word: 250000
+max_features_char: 300000
+C: [0.1, 1.0, 10.0]
+bootstrap: 20000
