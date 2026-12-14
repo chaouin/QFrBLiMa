@@ -1,0 +1,34 @@
+{
+  "benchmark_sha256": "7cff81d508ba129854f6f7c1a4312ec5834b93e7867bf609e005be48bb9efe6e",
+  "bootstrap": 20000,
+  "permutations": 20000,
+  "seed": 42,
+  "designs": {
+    "marker": {
+      "n_pairs": 1205,
+      "n_clusters": 241
+    },
+    "concept": {
+      "n_pairs": 1205,
+      "n_clusters": 157
+    },
+    "shared_text_component": {
+      "n_pairs": 1205,
+      "n_clusters": 154
+    },
+    "unique_pair_concept": {
+      "n_pairs": 1196,
+      "n_clusters": 157
+    },
+    "unique_pair_component": {
+      "n_pairs": 1196,
+      "n_clusters": 154
+    }
+  },
+  "estimand": "pair-weighted; ratio of cluster sums, not equal-weight concept means",
+  "intervals": "pointwise percentile; independent run resampling and shared cluster resampling",
+  "tests": "two-sided cluster sign flip conditional on observed runs, exchangeability assumed; Holm separately by family and design",
+  "sensitivity": "retain lexicographically first pair_id per normalized ordered text pair; never change benchmark",
+  "components": "transitive union of concepts sharing any normalized sentence",
+  "limitations": "shared text is not the only possible dependency; inference conditional on modeling assumptions"
+}
