@@ -1,0 +1,334 @@
+kind,occurrences,identifiers,normalized_text,feature_ids,concept_ids,cross_label,reuse_type
+pair,2,OQLF_049_P01;OQLF_050_P01,"[""nous avons choisi le canot d'expédition pour notre voyage d'été."", ""nous avons choisi le canoë d'expédition pour notre voyage d'été.""]",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,intentional_orthographic_reuse
+pair,2,OQLF_049_P02;OQLF_050_P02,"[""le club propose une initiation au canot d'expédition."", ""le club propose une initiation au canoë d'expédition.""]",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,intentional_orthographic_reuse
+pair,2,OQLF_049_P03;OQLF_050_P03,"[""les participants pratiquent le canot d'expédition près du lac."", ""les participants pratiquent le canoë d'expédition près du lac.""]",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,intentional_orthographic_reuse
+pair,2,OQLF_049_P04;OQLF_050_P04,"[""le guide explique les règles du canot d'expédition."", ""le guide explique les règles du canoë d'expédition.""]",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,intentional_orthographic_reuse
+pair,2,OQLF_049_P05;OQLF_050_P05,"[""ils préparent leur équipement pour le canot d'expédition."", ""ils préparent leur équipement pour le canoë d'expédition.""]",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,intentional_orthographic_reuse
+pair,2,OQLF_107_P01;OQLF_108_P01,"[""il porte un fixe-cravate avec sa tenue."", ""il porte une épingle à cravate avec sa tenue.""]",OQLF_107;OQLF_108,OQLF_CONCEPT_097,False,intentional_orthographic_reuse
+pair,2,OQLF_107_P02;OQLF_108_P02,"[""ce fixe-cravate appartenait à son grand-père."", ""cette épingle à cravate appartenait à son grand-père.""]",OQLF_107;OQLF_108,OQLF_CONCEPT_097,False,intentional_orthographic_reuse
+pair,2,OQLF_107_P03;OQLF_108_P03,"[""nous avons acheté un fixe-cravate en argent."", ""nous avons acheté une épingle à cravate en argent.""]",OQLF_107;OQLF_108,OQLF_CONCEPT_097,False,intentional_orthographic_reuse
+pair,2,OQLF_107_P05;OQLF_108_P05,"[""le bijoutier a réparé son fixe-cravate."", ""le bijoutier a réparé son épingle à cravate.""]",OQLF_107;OQLF_108,OQLF_CONCEPT_097,False,intentional_orthographic_reuse
+sentence,2,OQLF_002_P01:FQ;OQLF_102_P01:FQ,"""le restaurant propose une table d'hôte le midi.""",OQLF_002;OQLF_102,OQLF_CONCEPT_093,False,within_concept_shared_sentence
+sentence,2,OQLF_002_P02:FQ;OQLF_102_P02:FQ,"""nous avons choisi la table d'hôte pour le souper.""",OQLF_002;OQLF_102,OQLF_CONCEPT_093,False,within_concept_shared_sentence
+sentence,2,OQLF_002_P03:FQ;OQLF_102_P03:FQ,"""la table d'hôte comprend une entrée et un dessert.""",OQLF_002;OQLF_102,OQLF_CONCEPT_093,False,within_concept_shared_sentence
+sentence,2,OQLF_002_P05:FQ;OQLF_102_P05:FQ,"""cette table d'hôte change chaque semaine.""",OQLF_002;OQLF_102,OQLF_CONCEPT_093,False,within_concept_shared_sentence
+sentence,2,OQLF_031_P01:FQ;OQLF_032_P01:FQ,"""le guide présente la goberge parmi les espèces recensées.""",OQLF_031;OQLF_032,OQLF_CONCEPT_001,False,within_concept_shared_sentence
+sentence,2,OQLF_031_P02:FQ;OQLF_032_P02:FQ,"""les scientifiques ont observé la goberge au cours de leur étude.""",OQLF_031;OQLF_032,OQLF_CONCEPT_001,False,within_concept_shared_sentence
+sentence,2,OQLF_031_P03:FQ;OQLF_032_P03:FQ,"""le musée conserve une illustration de la goberge.""",OQLF_031;OQLF_032,OQLF_CONCEPT_001,False,within_concept_shared_sentence
+sentence,2,OQLF_031_P04:FQ;OQLF_032_P04:FQ,"""le rapport décrit l'habitat de la goberge.""",OQLF_031;OQLF_032,OQLF_CONCEPT_001,False,within_concept_shared_sentence
+sentence,2,OQLF_031_P05:FQ;OQLF_032_P05:FQ,"""les visiteurs ont découvert la goberge dans l'exposition.""",OQLF_031;OQLF_032,OQLF_CONCEPT_001,False,within_concept_shared_sentence
+sentence,2,OQLF_040_P01:FI;OQLF_184_P01:FI,"""le conseil a nommé un commissaire aux comptes pour examiner les comptes.""",OQLF_040;OQLF_184,OQLF_CONCEPT_009;OQLF_CONCEPT_152,False,cross_concept_shared_sentence
+sentence,2,OQLF_040_P02:FI;OQLF_184_P02:FI,"""le rapport du commissaire aux comptes sera publié demain.""",OQLF_040;OQLF_184,OQLF_CONCEPT_009;OQLF_CONCEPT_152,False,cross_concept_shared_sentence
+sentence,2,OQLF_040_P03:FI;OQLF_184_P03:FI,"""l'entreprise souhaite engager un commissaire aux comptes indépendant.""",OQLF_040;OQLF_184,OQLF_CONCEPT_009;OQLF_CONCEPT_152,False,cross_concept_shared_sentence
+sentence,2,OQLF_040_P04:FI;OQLF_184_P04:FI,"""le commissaire aux comptes vérifie les documents financiers.""",OQLF_040;OQLF_184,OQLF_CONCEPT_009;OQLF_CONCEPT_152,False,cross_concept_shared_sentence
+sentence,2,OQLF_040_P05:FI;OQLF_184_P05:FI,"""la direction attend l'avis du commissaire aux comptes.""",OQLF_040;OQLF_184,OQLF_CONCEPT_009;OQLF_CONCEPT_152,False,cross_concept_shared_sentence
+sentence,2,OQLF_047_P01:FI;OQLF_048_P01:FI,"""la municipalité utilise une fraise à neige pour dégager la route.""",OQLF_047;OQLF_048,OQLF_CONCEPT_024,False,within_concept_shared_sentence
+sentence,2,OQLF_047_P02:FI;OQLF_048_P02:FI,"""une fraise à neige est passée devant notre maison ce matin.""",OQLF_047;OQLF_048,OQLF_CONCEPT_024,False,within_concept_shared_sentence
+sentence,2,OQLF_047_P03:FI;OQLF_048_P03:FI,"""le conducteur a réparé la fraise à neige avant la tempête.""",OQLF_047;OQLF_048,OQLF_CONCEPT_024,False,within_concept_shared_sentence
+sentence,2,OQLF_047_P04:FI;OQLF_048_P04:FI,"""nous avons vu une fraise à neige travailler près de l'école.""",OQLF_047;OQLF_048,OQLF_CONCEPT_024,False,within_concept_shared_sentence
+sentence,2,OQLF_047_P05:FI;OQLF_048_P05:FI,"""la fraise à neige enlève rapidement la neige accumulée.""",OQLF_047;OQLF_048,OQLF_CONCEPT_024,False,within_concept_shared_sentence
+sentence,2,OQLF_049_P01:FI;OQLF_050_P01:FI,"""nous avons choisi le canoë d'expédition pour notre voyage d'été.""",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,within_concept_shared_sentence
+sentence,2,OQLF_049_P01:FQ;OQLF_050_P01:FQ,"""nous avons choisi le canot d'expédition pour notre voyage d'été.""",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,within_concept_shared_sentence
+sentence,2,OQLF_049_P02:FI;OQLF_050_P02:FI,"""le club propose une initiation au canoë d'expédition.""",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,within_concept_shared_sentence
+sentence,2,OQLF_049_P02:FQ;OQLF_050_P02:FQ,"""le club propose une initiation au canot d'expédition.""",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,within_concept_shared_sentence
+sentence,2,OQLF_049_P03:FI;OQLF_050_P03:FI,"""les participants pratiquent le canoë d'expédition près du lac.""",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,within_concept_shared_sentence
+sentence,2,OQLF_049_P03:FQ;OQLF_050_P03:FQ,"""les participants pratiquent le canot d'expédition près du lac.""",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,within_concept_shared_sentence
+sentence,2,OQLF_049_P04:FI;OQLF_050_P04:FI,"""le guide explique les règles du canoë d'expédition.""",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,within_concept_shared_sentence
+sentence,2,OQLF_049_P04:FQ;OQLF_050_P04:FQ,"""le guide explique les règles du canot d'expédition.""",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,within_concept_shared_sentence
+sentence,2,OQLF_049_P05:FI;OQLF_050_P05:FI,"""ils préparent leur équipement pour le canoë d'expédition.""",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,within_concept_shared_sentence
+sentence,2,OQLF_049_P05:FQ;OQLF_050_P05:FQ,"""ils préparent leur équipement pour le canot d'expédition.""",OQLF_049;OQLF_050,OQLF_CONCEPT_027,False,within_concept_shared_sentence
+sentence,2,OQLF_053_P01:FI;OQLF_054_P01:FI,"""la famille prépare une tourte à la viande pour le réveillon.""",OQLF_053;OQLF_054,OQLF_CONCEPT_031,False,within_concept_shared_sentence
+sentence,2,OQLF_053_P02:FI;OQLF_054_P02:FI,"""nous avons partagé une tourte à la viande au souper.""",OQLF_053;OQLF_054,OQLF_CONCEPT_031,False,within_concept_shared_sentence
+sentence,2,OQLF_053_P03:FI;OQLF_054_P03:FI,"""cette boulangerie vend une excellente tourte à la viande.""",OQLF_053;OQLF_054,OQLF_CONCEPT_031,False,within_concept_shared_sentence
+sentence,2,OQLF_053_P04:FI;OQLF_054_P04:FI,"""elle a servi une tourte à la viande bien chaude.""",OQLF_053;OQLF_054,OQLF_CONCEPT_031,False,within_concept_shared_sentence
+sentence,2,OQLF_053_P05:FI;OQLF_054_P05:FI,"""la recette de tourte à la viande vient de sa grand-mère.""",OQLF_053;OQLF_054,OQLF_CONCEPT_031,False,within_concept_shared_sentence
+sentence,2,OQLF_055_P01:FQ;OQLF_056_P01:FQ,"""les enfants ont commandé de la crème glacée molle.""",OQLF_055;OQLF_056,OQLF_CONCEPT_032,False,within_concept_shared_sentence
+sentence,2,OQLF_055_P02:FQ;OQLF_056_P02:FQ,"""ce comptoir vend de la crème glacée molle à la vanille.""",OQLF_055;OQLF_056,OQLF_CONCEPT_032,False,within_concept_shared_sentence
+sentence,2,OQLF_055_P03:FQ;OQLF_056_P03:FQ,"""nous avons mangé de la crème glacée molle après le dîner.""",OQLF_055;OQLF_056,OQLF_CONCEPT_032,False,within_concept_shared_sentence
+sentence,2,OQLF_055_P04:FQ;OQLF_056_P04:FQ,"""la machine prépare de la crème glacée molle au chocolat.""",OQLF_055;OQLF_056,OQLF_CONCEPT_032,False,within_concept_shared_sentence
+sentence,2,OQLF_055_P05:FQ;OQLF_056_P05:FQ,"""en été, ils préfèrent la crème glacée molle aux autres desserts.""",OQLF_055;OQLF_056,OQLF_CONCEPT_032,False,within_concept_shared_sentence
+sentence,2,OQLF_060_P01:FI;OQLF_061_P01:FI,"""le défenseur a tenté de subtiliser le palet à son adversaire.""",OQLF_060;OQLF_061,OQLF_CONCEPT_062,False,within_concept_shared_sentence
+sentence,2,OQLF_060_P02:FI;OQLF_061_P02:FI,"""le joueur a réussi à subtiliser le palet sans commettre de faute.""",OQLF_060;OQLF_061,OQLF_CONCEPT_062,False,within_concept_shared_sentence
+sentence,2,OQLF_060_P03:FI;OQLF_061_P03:FI,"""à la fin de l'action, il voulait subtiliser le palet.""",OQLF_060;OQLF_061,OQLF_CONCEPT_062,False,within_concept_shared_sentence
+sentence,2,OQLF_060_P04:FI;OQLF_061_P04:FI,"""l'entraîneur lui a conseillé de subtiliser le palet plus rapidement.""",OQLF_060;OQLF_061,OQLF_CONCEPT_062,False,within_concept_shared_sentence
+sentence,2,OQLF_060_P05:FI;OQLF_061_P05:FI,"""pendant l'entraînement, l'équipe apprend à subtiliser le palet.""",OQLF_060;OQLF_061,OQLF_CONCEPT_062,False,within_concept_shared_sentence
+sentence,2,OQLF_066_P01:FQ;OQLF_067_P01:FQ,"""ce joueur de soccer a marqué deux buts.""",OQLF_066;OQLF_067,OQLF_CONCEPT_068,False,within_concept_shared_sentence
+sentence,2,OQLF_066_P02:FQ;OQLF_067_P02:FQ,"""l'équipe cherche un jeune joueur de soccer talentueux.""",OQLF_066;OQLF_067,OQLF_CONCEPT_068,False,within_concept_shared_sentence
+sentence,2,OQLF_066_P03:FQ;OQLF_067_P03:FQ,"""le journaliste a interviewé le joueur de soccer.""",OQLF_066;OQLF_067,OQLF_CONCEPT_068,False,within_concept_shared_sentence
+sentence,2,OQLF_066_P04:FQ;OQLF_067_P04:FQ,"""chaque joueur de soccer s'entraîne avant le tournoi.""",OQLF_066;OQLF_067,OQLF_CONCEPT_068,False,within_concept_shared_sentence
+sentence,2,OQLF_066_P05:FQ;OQLF_067_P05:FQ,"""un joueur de soccer professionnel est venu rencontrer les élèves.""",OQLF_066;OQLF_067,OQLF_CONCEPT_068,False,within_concept_shared_sentence
+sentence,2,OQLF_071_P01:FI;OQLF_072_P01:FI,"""la ville a envoyé un hydrocureur pour nettoyer la conduite.""",OQLF_071;OQLF_072,OQLF_CONCEPT_072,False,within_concept_shared_sentence
+sentence,2,OQLF_071_P02:FI;OQLF_072_P02:FI,"""un hydrocureur travaille sur cette rue aujourd'hui.""",OQLF_071;OQLF_072,OQLF_CONCEPT_072,False,within_concept_shared_sentence
+sentence,2,OQLF_071_P03:FI;OQLF_072_P03:FI,"""le chantier nécessite un hydrocureur spécialisé.""",OQLF_071;OQLF_072,OQLF_CONCEPT_072,False,within_concept_shared_sentence
+sentence,2,OQLF_071_P04:FI;OQLF_072_P04:FI,"""la municipalité a acheté un nouvel hydrocureur.""",OQLF_071;OQLF_072,OQLF_CONCEPT_072,False,within_concept_shared_sentence
+sentence,2,OQLF_071_P05:FI;OQLF_072_P05:FI,"""l'équipe attend l'arrivée de l'hydrocureur avant de commencer.""",OQLF_071;OQLF_072,OQLF_CONCEPT_072,False,within_concept_shared_sentence
+sentence,3,OQLF_074_P01:FQ;OQLF_075_P01:FQ;OQLF_076_P01:FQ,"""peux-tu me passer la dégrafeuse pour retirer cette agrafe?""",OQLF_074;OQLF_075;OQLF_076,OQLF_CONCEPT_074,False,within_concept_shared_sentence
+sentence,3,OQLF_074_P02:FQ;OQLF_075_P02:FQ;OQLF_076_P02:FQ,"""la dégrafeuse est rangée dans le tiroir du bureau.""",OQLF_074;OQLF_075;OQLF_076,OQLF_CONCEPT_074,False,within_concept_shared_sentence
+sentence,3,OQLF_074_P03:FQ;OQLF_075_P03:FQ;OQLF_076_P03:FQ,"""nous avons acheté une dégrafeuse pour les documents.""",OQLF_074;OQLF_075;OQLF_076,OQLF_CONCEPT_074,False,within_concept_shared_sentence
+sentence,3,OQLF_074_P04:FQ;OQLF_075_P04:FQ;OQLF_076_P04:FQ,"""elle utilise la dégrafeuse pour séparer les feuilles.""",OQLF_074;OQLF_075;OQLF_076,OQLF_CONCEPT_074,False,within_concept_shared_sentence
+sentence,3,OQLF_074_P05:FQ;OQLF_075_P05:FQ;OQLF_076_P05:FQ,"""la nouvelle dégrafeuse fonctionne très bien.""",OQLF_074;OQLF_075;OQLF_076,OQLF_CONCEPT_074,False,within_concept_shared_sentence
+sentence,3,OQLF_077_P01:FI;OQLF_078_P01:FI;OQLF_079_P01:FI,"""le guide présente la picotiane parmi les espèces recensées.""",OQLF_077;OQLF_078;OQLF_079,OQLF_CONCEPT_075,False,within_concept_shared_sentence
+sentence,3,OQLF_077_P02:FI;OQLF_078_P02:FI;OQLF_079_P02:FI,"""les scientifiques ont observé la picotiane au cours de leur étude.""",OQLF_077;OQLF_078;OQLF_079,OQLF_CONCEPT_075,False,within_concept_shared_sentence
+sentence,3,OQLF_077_P03:FI;OQLF_078_P03:FI;OQLF_079_P03:FI,"""le musée conserve une illustration de la picotiane.""",OQLF_077;OQLF_078;OQLF_079,OQLF_CONCEPT_075,False,within_concept_shared_sentence
+sentence,3,OQLF_077_P04:FI;OQLF_078_P04:FI;OQLF_079_P04:FI,"""le rapport décrit l'habitat de la picotiane.""",OQLF_077;OQLF_078;OQLF_079,OQLF_CONCEPT_075,False,within_concept_shared_sentence
+sentence,3,OQLF_077_P05:FI;OQLF_078_P05:FI;OQLF_079_P05:FI,"""les visiteurs ont découvert la picotiane dans l'exposition.""",OQLF_077;OQLF_078;OQLF_079,OQLF_CONCEPT_075,False,within_concept_shared_sentence
+sentence,3,OQLF_086_P01:FI;OQLF_087_P01:FI;OQLF_088_P01:FI,"""le guide présente la mûre des marais parmi les espèces recensées.""",OQLF_086;OQLF_087;OQLF_088,OQLF_CONCEPT_085,False,within_concept_shared_sentence
+sentence,3,OQLF_086_P02:FI;OQLF_087_P02:FI;OQLF_088_P02:FI,"""les scientifiques ont observé la mûre des marais au cours de leur étude.""",OQLF_086;OQLF_087;OQLF_088,OQLF_CONCEPT_085,False,within_concept_shared_sentence
+sentence,3,OQLF_086_P03:FI;OQLF_087_P03:FI;OQLF_088_P03:FI,"""le musée conserve une illustration de la mûre des marais.""",OQLF_086;OQLF_087;OQLF_088,OQLF_CONCEPT_085,False,within_concept_shared_sentence
+sentence,3,OQLF_086_P04:FI;OQLF_087_P04:FI;OQLF_088_P04:FI,"""le rapport décrit l'habitat de la mûre des marais.""",OQLF_086;OQLF_087;OQLF_088,OQLF_CONCEPT_085,False,within_concept_shared_sentence
+sentence,3,OQLF_086_P05:FI;OQLF_087_P05:FI;OQLF_088_P05:FI,"""les visiteurs ont découvert la mûre des marais dans l'exposition.""",OQLF_086;OQLF_087;OQLF_088,OQLF_CONCEPT_085,False,within_concept_shared_sentence
+sentence,3,OQLF_091_P01:FI;OQLF_093_P01:FI;OQLF_095_P01:FI,"""le guide présente la harelde de miquelon parmi les espèces recensées.""",OQLF_091;OQLF_093;OQLF_095,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,2,OQLF_091_P01:FQ;OQLF_092_P01:FQ,"""le guide présente le cacaoui parmi les espèces recensées.""",OQLF_091;OQLF_092,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,3,OQLF_091_P02:FI;OQLF_093_P02:FI;OQLF_095_P02:FI,"""les scientifiques ont observé la harelde de miquelon au cours de leur étude.""",OQLF_091;OQLF_093;OQLF_095,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,2,OQLF_091_P02:FQ;OQLF_092_P02:FQ,"""les scientifiques ont observé le cacaoui au cours de leur étude.""",OQLF_091;OQLF_092,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,3,OQLF_091_P05:FI;OQLF_093_P05:FI;OQLF_095_P05:FI,"""les visiteurs ont découvert la harelde de miquelon dans l'exposition.""",OQLF_091;OQLF_093;OQLF_095,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,2,OQLF_091_P05:FQ;OQLF_092_P05:FQ,"""les visiteurs ont découvert le cacaoui dans l'exposition.""",OQLF_091;OQLF_092,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,3,OQLF_092_P01:FI;OQLF_094_P01:FI;OQLF_096_P01:FI,"""le guide présente la harelde boréale parmi les espèces recensées.""",OQLF_092;OQLF_094;OQLF_096,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,3,OQLF_092_P02:FI;OQLF_094_P02:FI;OQLF_096_P02:FI,"""les scientifiques ont observé la harelde boréale au cours de leur étude.""",OQLF_092;OQLF_094;OQLF_096,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,3,OQLF_092_P05:FI;OQLF_094_P05:FI;OQLF_096_P05:FI,"""les visiteurs ont découvert la harelde boréale dans l'exposition.""",OQLF_092;OQLF_094;OQLF_096,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,2,OQLF_093_P01:FQ;OQLF_094_P01:FQ,"""le guide présente le kakawi parmi les espèces recensées.""",OQLF_093;OQLF_094,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,2,OQLF_093_P02:FQ;OQLF_094_P02:FQ,"""les scientifiques ont observé le kakawi au cours de leur étude.""",OQLF_093;OQLF_094,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,2,OQLF_093_P05:FQ;OQLF_094_P05:FQ,"""les visiteurs ont découvert le kakawi dans l'exposition.""",OQLF_093;OQLF_094,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,2,OQLF_095_P01:FQ;OQLF_096_P01:FQ,"""le guide présente le canard kakawi parmi les espèces recensées.""",OQLF_095;OQLF_096,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,2,OQLF_095_P02:FQ;OQLF_096_P02:FQ,"""les scientifiques ont observé le canard kakawi au cours de leur étude.""",OQLF_095;OQLF_096,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,2,OQLF_095_P05:FQ;OQLF_096_P05:FQ,"""les visiteurs ont découvert le canard kakawi dans l'exposition.""",OQLF_095;OQLF_096,OQLF_CONCEPT_089,False,within_concept_shared_sentence
+sentence,2,OQLF_097_P01:FQ;OQLF_098_P01:FQ,"""le guide présente l'achigan à petite bouche parmi les espèces recensées.""",OQLF_097;OQLF_098,OQLF_CONCEPT_090,False,within_concept_shared_sentence
+sentence,2,OQLF_097_P02:FQ;OQLF_098_P02:FQ,"""les scientifiques ont observé l'achigan à petite bouche au cours de leur étude.""",OQLF_097;OQLF_098,OQLF_CONCEPT_090,False,within_concept_shared_sentence
+sentence,2,OQLF_097_P05:FQ;OQLF_098_P05:FQ,"""les visiteurs ont découvert l'achigan à petite bouche dans l'exposition.""",OQLF_097;OQLF_098,OQLF_CONCEPT_090,False,within_concept_shared_sentence
+sentence,2,OQLF_099_P01:FI;OQLF_100_P01:FI,"""le patient demande conseil pour un médicament-conseil.""",OQLF_099;OQLF_100,OQLF_CONCEPT_091,False,within_concept_shared_sentence
+sentence,2,OQLF_099_P02:FI;OQLF_100_P02:FI,"""la pharmacie propose un médicament-conseil.""",OQLF_099;OQLF_100,OQLF_CONCEPT_091,False,within_concept_shared_sentence
+sentence,2,OQLF_099_P03:FI;OQLF_100_P03:FI,"""ce médicament-conseil exige l'avis d'un pharmacien.""",OQLF_099;OQLF_100,OQLF_CONCEPT_091,False,within_concept_shared_sentence
+sentence,2,OQLF_099_P04:FI;OQLF_100_P04:FI,"""nous avons vérifié les conditions de vente du médicament-conseil.""",OQLF_099;OQLF_100,OQLF_CONCEPT_091,False,within_concept_shared_sentence
+sentence,2,OQLF_099_P05:FI;OQLF_100_P05:FI,"""le pharmacien explique l'usage de ce médicament-conseil.""",OQLF_099;OQLF_100,OQLF_CONCEPT_091,False,within_concept_shared_sentence
+sentence,3,OQLF_103_P01:FI;OQLF_104_P01:FI;OQLF_105_P01:FI,"""les enfants jouent sur la piste de glisse.""",OQLF_103;OQLF_104;OQLF_105,OQLF_CONCEPT_095,False,within_concept_shared_sentence
+sentence,3,OQLF_103_P02:FI;OQLF_104_P02:FI;OQLF_105_P02:FI,"""la municipalité a aménagé une nouvelle piste de glisse.""",OQLF_103;OQLF_104;OQLF_105,OQLF_CONCEPT_095,False,within_concept_shared_sentence
+sentence,3,OQLF_103_P03:FI;OQLF_104_P03:FI;OQLF_105_P03:FI,"""la piste de glisse sera ouverte pendant les vacances.""",OQLF_103;OQLF_104;OQLF_105,OQLF_CONCEPT_095,False,within_concept_shared_sentence
+sentence,3,OQLF_103_P04:FI;OQLF_104_P04:FI;OQLF_105_P04:FI,"""les moniteurs surveillent la piste de glisse.""",OQLF_103;OQLF_104;OQLF_105,OQLF_CONCEPT_095,False,within_concept_shared_sentence
+sentence,3,OQLF_103_P05:FI;OQLF_104_P05:FI;OQLF_105_P05:FI,"""nous avons essayé la piste de glisse en fin de semaine.""",OQLF_103;OQLF_104;OQLF_105,OQLF_CONCEPT_095,False,within_concept_shared_sentence
+sentence,3,OQLF_106_P01:FQ;OQLF_107_P01:FQ;OQLF_108_P01:FQ,"""il porte une épingle à cravate avec sa tenue.""",OQLF_106;OQLF_107;OQLF_108,OQLF_CONCEPT_097,False,within_concept_shared_sentence
+sentence,3,OQLF_106_P02:FQ;OQLF_107_P02:FQ;OQLF_108_P02:FQ,"""cette épingle à cravate appartenait à son grand-père.""",OQLF_106;OQLF_107;OQLF_108,OQLF_CONCEPT_097,False,within_concept_shared_sentence
+sentence,3,OQLF_106_P03:FQ;OQLF_107_P03:FQ;OQLF_108_P03:FQ,"""nous avons acheté une épingle à cravate en argent.""",OQLF_106;OQLF_107;OQLF_108,OQLF_CONCEPT_097,False,within_concept_shared_sentence
+sentence,3,OQLF_106_P05:FQ;OQLF_107_P05:FQ;OQLF_108_P05:FQ,"""le bijoutier a réparé son épingle à cravate.""",OQLF_106;OQLF_107;OQLF_108,OQLF_CONCEPT_097,False,within_concept_shared_sentence
+sentence,2,OQLF_107_P01:FI;OQLF_108_P01:FI,"""il porte un fixe-cravate avec sa tenue.""",OQLF_107;OQLF_108,OQLF_CONCEPT_097,False,within_concept_shared_sentence
+sentence,2,OQLF_107_P02:FI;OQLF_108_P02:FI,"""ce fixe-cravate appartenait à son grand-père.""",OQLF_107;OQLF_108,OQLF_CONCEPT_097,False,within_concept_shared_sentence
+sentence,2,OQLF_107_P03:FI;OQLF_108_P03:FI,"""nous avons acheté un fixe-cravate en argent.""",OQLF_107;OQLF_108,OQLF_CONCEPT_097,False,within_concept_shared_sentence
+sentence,2,OQLF_107_P05:FI;OQLF_108_P05:FI,"""le bijoutier a réparé son fixe-cravate.""",OQLF_107;OQLF_108,OQLF_CONCEPT_097,False,within_concept_shared_sentence
+sentence,3,OQLF_120_P01:FQ;OQLF_121_P01:FQ;OQLF_122_P01:FQ,"""l'hôpital accueille un amuseur-thérapeute chaque semaine.""",OQLF_120;OQLF_121;OQLF_122,OQLF_CONCEPT_109,False,within_concept_shared_sentence
+sentence,3,OQLF_120_P02:FQ;OQLF_121_P02:FQ;OQLF_122_P02:FQ,"""les enfants ont rencontré un amuseur-thérapeute au service de pédiatrie.""",OQLF_120;OQLF_121;OQLF_122,OQLF_CONCEPT_109,False,within_concept_shared_sentence
+sentence,3,OQLF_120_P03:FQ;OQLF_121_P03:FQ;OQLF_122_P03:FQ,"""un amuseur-thérapeute participe aux activités du centre.""",OQLF_120;OQLF_121;OQLF_122,OQLF_CONCEPT_109,False,within_concept_shared_sentence
+sentence,3,OQLF_120_P04:FQ;OQLF_121_P04:FQ;OQLF_122_P04:FQ,"""le personnel collabore avec un amuseur-thérapeute formé.""",OQLF_120;OQLF_121;OQLF_122,OQLF_CONCEPT_109,False,within_concept_shared_sentence
+sentence,3,OQLF_120_P05:FQ;OQLF_121_P05:FQ;OQLF_122_P05:FQ,"""le programme recrute un amuseur-thérapeute pour les visites.""",OQLF_120;OQLF_121;OQLF_122,OQLF_CONCEPT_109,False,within_concept_shared_sentence
+sentence,2,OQLF_123_P01:FI;OQLF_124_P01:FI,"""le service cherche une personne qualifiée pour le poste de chirurgien stomatologiste.""",OQLF_123;OQLF_124,OQLF_CONCEPT_110,False,within_concept_shared_sentence
+sentence,2,OQLF_123_P02:FI;OQLF_124_P02:FI,"""l'annonce indique que le poste de chirurgien stomatologiste est à pourvoir.""",OQLF_123;OQLF_124,OQLF_CONCEPT_110,False,within_concept_shared_sentence
+sentence,2,OQLF_123_P03:FI;OQLF_124_P03:FI,"""une personne exerçant le métier de chirurgien stomatologiste a été consultée.""",OQLF_123;OQLF_124,OQLF_CONCEPT_110,False,within_concept_shared_sentence
+sentence,2,OQLF_123_P04:FI;OQLF_124_P04:FI,"""la formation prépare au métier de chirurgien stomatologiste.""",OQLF_123;OQLF_124,OQLF_CONCEPT_110,False,within_concept_shared_sentence
+sentence,2,OQLF_123_P05:FI;OQLF_124_P05:FI,"""le rapport décrit les responsabilités du poste de chirurgien stomatologiste.""",OQLF_123;OQLF_124,OQLF_CONCEPT_110,False,within_concept_shared_sentence
+sentence,3,OQLF_125_P01:FI;OQLF_127_P01:FI;OQLF_129_P01:FI,"""l'opérateur propose une communication en pcv pour joindre la famille.""",OQLF_125;OQLF_127;OQLF_129,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,2,OQLF_125_P01:FQ;OQLF_126_P01:FQ,"""l'opérateur propose un appel à frais virés pour joindre la famille.""",OQLF_125;OQLF_126,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,3,OQLF_125_P02:FI;OQLF_127_P02:FI;OQLF_129_P02:FI,"""nous avons demandé une communication en pcv à la compagnie de téléphone.""",OQLF_125;OQLF_127;OQLF_129,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,2,OQLF_125_P02:FQ;OQLF_126_P02:FQ,"""nous avons demandé un appel à frais virés à la compagnie de téléphone.""",OQLF_125;OQLF_126,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,3,OQLF_125_P03:FI;OQLF_127_P03:FI;OQLF_129_P03:FI,"""cette communication en pcv transfère les frais au destinataire.""",OQLF_125;OQLF_127;OQLF_129,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,2,OQLF_125_P03:FQ;OQLF_126_P03:FQ,"""cet appel à frais virés transfère les frais au destinataire.""",OQLF_125;OQLF_126,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,3,OQLF_125_P04:FI;OQLF_127_P04:FI;OQLF_129_P04:FI,"""le service clientèle explique le fonctionnement de la communication en pcv.""",OQLF_125;OQLF_127;OQLF_129,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,3,OQLF_125_P05:FI;OQLF_127_P05:FI;OQLF_129_P05:FI,"""les clients utilisent encore cette communication en pcv à l'occasion.""",OQLF_125;OQLF_127;OQLF_129,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,2,OQLF_125_P05:FQ;OQLF_126_P05:FQ,"""les clients utilisent encore cet appel à frais virés à l'occasion.""",OQLF_125;OQLF_126,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,3,OQLF_126_P01:FI;OQLF_128_P01:FI;OQLF_130_P01:FI,"""l'opérateur propose un appel en pcv pour joindre la famille.""",OQLF_126;OQLF_128;OQLF_130,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,3,OQLF_126_P02:FI;OQLF_128_P02:FI;OQLF_130_P02:FI,"""nous avons demandé un appel en pcv à la compagnie de téléphone.""",OQLF_126;OQLF_128;OQLF_130,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,3,OQLF_126_P03:FI;OQLF_128_P03:FI;OQLF_130_P03:FI,"""cet appel en pcv transfère les frais au destinataire.""",OQLF_126;OQLF_128;OQLF_130,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,3,OQLF_126_P05:FI;OQLF_128_P05:FI;OQLF_130_P05:FI,"""les clients utilisent encore cet appel en pcv à l'occasion.""",OQLF_126;OQLF_128;OQLF_130,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,2,OQLF_127_P01:FQ;OQLF_128_P01:FQ,"""l'opérateur propose une communication à frais virés pour joindre la famille.""",OQLF_127;OQLF_128,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,2,OQLF_127_P02:FQ;OQLF_128_P02:FQ,"""nous avons demandé une communication à frais virés à la compagnie de téléphone.""",OQLF_127;OQLF_128,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,2,OQLF_127_P03:FQ;OQLF_128_P03:FQ,"""cette communication à frais virés transfère les frais au destinataire.""",OQLF_127;OQLF_128,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,2,OQLF_127_P05:FQ;OQLF_128_P05:FQ,"""les clients utilisent encore cette communication à frais virés à l'occasion.""",OQLF_127;OQLF_128,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,2,OQLF_129_P01:FQ;OQLF_130_P01:FQ,"""l'opérateur propose une communication payable à l'arrivée pour joindre la famille.""",OQLF_129;OQLF_130,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,2,OQLF_129_P02:FQ;OQLF_130_P02:FQ,"""nous avons demandé une communication payable à l'arrivée à la compagnie de téléphone.""",OQLF_129;OQLF_130,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,2,OQLF_129_P03:FQ;OQLF_130_P03:FQ,"""cette communication payable à l'arrivée transfère les frais au destinataire.""",OQLF_129;OQLF_130,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,2,OQLF_129_P05:FQ;OQLF_130_P05:FQ,"""les clients utilisent encore cette communication payable à l'arrivée à l'occasion.""",OQLF_129;OQLF_130,OQLF_CONCEPT_111,False,within_concept_shared_sentence
+sentence,2,OQLF_132_P01:FI;OQLF_133_P01:FI,"""le menuisier a sorti son mètre à ruban.""",OQLF_132;OQLF_133,OQLF_CONCEPT_114,False,within_concept_shared_sentence
+sentence,2,OQLF_132_P02:FI;OQLF_133_P02:FI,"""utilise un mètre à ruban pour vérifier la longueur.""",OQLF_132;OQLF_133,OQLF_CONCEPT_114,False,within_concept_shared_sentence
+sentence,2,OQLF_132_P03:FI;OQLF_133_P03:FI,"""elle a acheté un mètre à ruban neuf.""",OQLF_132;OQLF_133,OQLF_CONCEPT_114,False,within_concept_shared_sentence
+sentence,2,OQLF_132_P04:FI;OQLF_133_P04:FI,"""le mètre à ruban est rangé dans la boîte à outils.""",OQLF_132;OQLF_133,OQLF_CONCEPT_114,False,within_concept_shared_sentence
+sentence,2,OQLF_132_P05:FI;OQLF_133_P05:FI,"""il a mesuré la pièce avec un mètre à ruban.""",OQLF_132;OQLF_133,OQLF_CONCEPT_114,False,within_concept_shared_sentence
+sentence,3,OQLF_142_P01:FI;OQLF_144_P01:FI;OQLF_146_P01:FI,"""nous sommes passés chez le glacier après la promenade.""",OQLF_142;OQLF_144;OQLF_146,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_142_P01:FQ;OQLF_143_P01:FQ,"""nous sommes passés à la crèmerie après la promenade.""",OQLF_142;OQLF_143,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,3,OQLF_142_P02:FI;OQLF_144_P02:FI;OQLF_146_P02:FI,"""le glacier ouvre dès le printemps.""",OQLF_142;OQLF_144;OQLF_146,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_142_P02:FQ;OQLF_143_P02:FQ,"""la crèmerie ouvre dès le printemps.""",OQLF_142;OQLF_143,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,3,OQLF_142_P03:FI;OQLF_144_P03:FI;OQLF_146_P03:FI,"""les enfants veulent aller chez le glacier.""",OQLF_142;OQLF_144;OQLF_146,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_142_P03:FQ;OQLF_143_P03:FQ,"""les enfants veulent aller à la crèmerie.""",OQLF_142;OQLF_143,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,3,OQLF_142_P04:FI;OQLF_144_P04:FI;OQLF_146_P04:FI,"""un nouveau glacier s'installe près du parc.""",OQLF_142;OQLF_144;OQLF_146,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_142_P04:FQ;OQLF_143_P04:FQ,"""une nouvelle crèmerie s'installe près du parc.""",OQLF_142;OQLF_143,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,3,OQLF_142_P05:FI;OQLF_144_P05:FI;OQLF_146_P05:FI,"""le glacier propose plusieurs parfums.""",OQLF_142;OQLF_144;OQLF_146,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_142_P05:FQ;OQLF_143_P05:FQ,"""la crèmerie propose plusieurs parfums.""",OQLF_142;OQLF_143,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,3,OQLF_143_P01:FI;OQLF_145_P01:FI;OQLF_147_P01:FI,"""nous sommes passés à la boutique de glaces après la promenade.""",OQLF_143;OQLF_145;OQLF_147,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,3,OQLF_143_P02:FI;OQLF_145_P02:FI;OQLF_147_P02:FI,"""la boutique de glaces ouvre dès le printemps.""",OQLF_143;OQLF_145;OQLF_147,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,3,OQLF_143_P03:FI;OQLF_145_P03:FI;OQLF_147_P03:FI,"""les enfants veulent aller à la boutique de glaces.""",OQLF_143;OQLF_145;OQLF_147,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,3,OQLF_143_P04:FI;OQLF_145_P04:FI;OQLF_147_P04:FI,"""une nouvelle boutique de glaces s'installe près du parc.""",OQLF_143;OQLF_145;OQLF_147,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,3,OQLF_143_P05:FI;OQLF_145_P05:FI;OQLF_147_P05:FI,"""la boutique de glaces propose plusieurs parfums.""",OQLF_143;OQLF_145;OQLF_147,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_144_P01:FQ;OQLF_145_P01:FQ,"""nous sommes passés au bar laitier après la promenade.""",OQLF_144;OQLF_145,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_144_P02:FQ;OQLF_145_P02:FQ,"""le bar laitier ouvre dès le printemps.""",OQLF_144;OQLF_145,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_144_P03:FQ;OQLF_145_P03:FQ,"""les enfants veulent aller au bar laitier.""",OQLF_144;OQLF_145,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_144_P04:FQ;OQLF_145_P04:FQ,"""un nouveau bar laitier s'installe près du parc.""",OQLF_144;OQLF_145,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_144_P05:FQ;OQLF_145_P05:FQ,"""le bar laitier propose plusieurs parfums.""",OQLF_144;OQLF_145,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_146_P01:FQ;OQLF_147_P01:FQ,"""nous sommes passés au comptoir de crème glacée après la promenade.""",OQLF_146;OQLF_147,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_146_P02:FQ;OQLF_147_P02:FQ,"""le comptoir de crème glacée ouvre dès le printemps.""",OQLF_146;OQLF_147,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_146_P03:FQ;OQLF_147_P03:FQ,"""les enfants veulent aller au comptoir de crème glacée.""",OQLF_146;OQLF_147,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_146_P04:FQ;OQLF_147_P04:FQ,"""un nouveau comptoir de crème glacée s'installe près du parc.""",OQLF_146;OQLF_147,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_146_P05:FQ;OQLF_147_P05:FQ,"""le comptoir de crème glacée propose plusieurs parfums.""",OQLF_146;OQLF_147,OQLF_CONCEPT_126,False,within_concept_shared_sentence
+sentence,2,OQLF_151_P01:FI;OQLF_152_P01:FI,"""l'organisme dispose d'une ligne numéro vert pour les appels.""",OQLF_151;OQLF_152,OQLF_CONCEPT_129,False,within_concept_shared_sentence
+sentence,2,OQLF_151_P02:FI;OQLF_152_P02:FI,"""nous avons composé la ligne numéro vert indiquée sur la lettre.""",OQLF_151;OQLF_152,OQLF_CONCEPT_129,False,within_concept_shared_sentence
+sentence,2,OQLF_151_P03:FI;OQLF_152_P03:FI,"""le service clientèle propose une ligne numéro vert.""",OQLF_151;OQLF_152,OQLF_CONCEPT_129,False,within_concept_shared_sentence
+sentence,2,OQLF_151_P04:FI;OQLF_152_P04:FI,"""le site affiche une ligne numéro vert pour obtenir de l'aide.""",OQLF_151;OQLF_152,OQLF_CONCEPT_129,False,within_concept_shared_sentence
+sentence,2,OQLF_151_P05:FI;OQLF_152_P05:FI,"""les citoyens peuvent utiliser la ligne numéro vert en semaine.""",OQLF_151;OQLF_152,OQLF_CONCEPT_129,False,within_concept_shared_sentence
+sentence,3,OQLF_153_P01:FI;OQLF_154_P01:FI;OQLF_155_P01:FI,"""l'organisme dispose d'un numéro vert pour les appels.""",OQLF_153;OQLF_154;OQLF_155,OQLF_CONCEPT_130,False,within_concept_shared_sentence
+sentence,3,OQLF_153_P02:FI;OQLF_154_P02:FI;OQLF_155_P02:FI,"""nous avons composé le numéro vert indiqué sur la lettre.""",OQLF_153;OQLF_154;OQLF_155,OQLF_CONCEPT_130,False,within_concept_shared_sentence
+sentence,3,OQLF_153_P03:FI;OQLF_154_P03:FI;OQLF_155_P03:FI,"""le service clientèle propose un numéro vert.""",OQLF_153;OQLF_154;OQLF_155,OQLF_CONCEPT_130,False,within_concept_shared_sentence
+sentence,3,OQLF_153_P04:FI;OQLF_154_P04:FI;OQLF_155_P04:FI,"""le site affiche un numéro vert pour obtenir de l'aide.""",OQLF_153;OQLF_154;OQLF_155,OQLF_CONCEPT_130,False,within_concept_shared_sentence
+sentence,3,OQLF_153_P05:FI;OQLF_154_P05:FI;OQLF_155_P05:FI,"""les citoyens peuvent utiliser le numéro vert en semaine.""",OQLF_153;OQLF_154;OQLF_155,OQLF_CONCEPT_130,False,within_concept_shared_sentence
+sentence,2,OQLF_162_P01:FQ;OQLF_163_P01:FQ,"""les techniciens ont installé un atténuateur d'impact non redirectionnel le long de la route.""",OQLF_162;OQLF_163,OQLF_CONCEPT_138,False,within_concept_shared_sentence
+sentence,2,OQLF_162_P02:FQ;OQLF_163_P02:FQ,"""le plan prévoit un nouvel atténuateur d'impact non redirectionnel devant l'obstacle.""",OQLF_162;OQLF_163,OQLF_CONCEPT_138,False,within_concept_shared_sentence
+sentence,2,OQLF_162_P03:FQ;OQLF_163_P03:FQ,"""un atténuateur d'impact non redirectionnel protège les usagers en cas de collision.""",OQLF_162;OQLF_163,OQLF_CONCEPT_138,False,within_concept_shared_sentence
+sentence,2,OQLF_162_P04:FQ;OQLF_163_P04:FQ,"""l'équipe inspecte chaque atténuateur d'impact non redirectionnel après un accident.""",OQLF_162;OQLF_163,OQLF_CONCEPT_138,False,within_concept_shared_sentence
+sentence,2,OQLF_162_P05:FQ;OQLF_163_P05:FQ,"""le chantier comprend la pose d'un atténuateur d'impact non redirectionnel de sécurité.""",OQLF_162;OQLF_163,OQLF_CONCEPT_138,False,within_concept_shared_sentence
+sentence,2,OQLF_164_P01:FQ;OQLF_165_P01:FQ,"""les techniciens ont installé un atténuateur d'impact redirectionnel le long de la route.""",OQLF_164;OQLF_165,OQLF_CONCEPT_139,False,within_concept_shared_sentence
+sentence,2,OQLF_164_P02:FQ;OQLF_165_P02:FQ,"""le plan prévoit un nouvel atténuateur d'impact redirectionnel devant l'obstacle.""",OQLF_164;OQLF_165,OQLF_CONCEPT_139,False,within_concept_shared_sentence
+sentence,2,OQLF_164_P03:FQ;OQLF_165_P03:FQ,"""un atténuateur d'impact redirectionnel protège les usagers en cas de collision.""",OQLF_164;OQLF_165,OQLF_CONCEPT_139,False,within_concept_shared_sentence
+sentence,2,OQLF_164_P04:FQ;OQLF_165_P04:FQ,"""l'équipe inspecte chaque atténuateur d'impact redirectionnel après un accident.""",OQLF_164;OQLF_165,OQLF_CONCEPT_139,False,within_concept_shared_sentence
+sentence,2,OQLF_164_P05:FQ;OQLF_165_P05:FQ,"""le chantier comprend la pose d'un atténuateur d'impact redirectionnel de sécurité.""",OQLF_164;OQLF_165,OQLF_CONCEPT_139,False,within_concept_shared_sentence
+sentence,2,OQLF_166_P01:FQ;OQLF_167_P01:FQ,"""le comptable a enregistré les redressements affectés aux exercices antérieurs.""",OQLF_166;OQLF_167,OQLF_CONCEPT_140,False,within_concept_shared_sentence
+sentence,2,OQLF_166_P02:FQ;OQLF_167_P02:FQ,"""le rapport explique les redressements affectés aux exercices antérieurs constatés cette année.""",OQLF_166;OQLF_167,OQLF_CONCEPT_140,False,within_concept_shared_sentence
+sentence,2,OQLF_166_P03:FQ;OQLF_167_P03:FQ,"""l'auditeur examine les redressements affectés aux exercices antérieurs dans les comptes.""",OQLF_166;OQLF_167,OQLF_CONCEPT_140,False,within_concept_shared_sentence
+sentence,2,OQLF_166_P04:FQ;OQLF_167_P04:FQ,"""la direction a demandé une analyse des redressements affectés aux exercices antérieurs.""",OQLF_166;OQLF_167,OQLF_CONCEPT_140,False,within_concept_shared_sentence
+sentence,2,OQLF_166_P05:FQ;OQLF_167_P05:FQ,"""les états financiers présentent les redressements affectés aux exercices antérieurs séparément.""",OQLF_166;OQLF_167,OQLF_CONCEPT_140,False,within_concept_shared_sentence
+sentence,2,OQLF_169_P01:FI;OQLF_208_P01:FQ,"""la famille se réunit pour le dîner.""",OQLF_169;OQLF_208,OQLF_CONCEPT_037;OQLF_CONCEPT_142,True,cross_concept_shared_sentence
+sentence,2,OQLF_169_P02:FI;OQLF_208_P02:FQ,"""nous avons réservé une table pour le dîner.""",OQLF_169;OQLF_208,OQLF_CONCEPT_037;OQLF_CONCEPT_142,True,cross_concept_shared_sentence
+sentence,2,OQLF_169_P04:FI;OQLF_208_P04:FQ,"""elle prépare le dîner pour ses enfants.""",OQLF_169;OQLF_208,OQLF_CONCEPT_037;OQLF_CONCEPT_142,True,cross_concept_shared_sentence
+sentence,2,OQLF_169_P05:FI;OQLF_208_P05:FQ,"""ils ont discuté du projet pendant le dîner.""",OQLF_169;OQLF_208,OQLF_CONCEPT_037;OQLF_CONCEPT_142,True,cross_concept_shared_sentence
+sentence,2,OQLF_170_P01:FQ;OQLF_171_P01:FQ,"""les acheteurs s'intéressent au marché de la revente.""",OQLF_170;OQLF_171,OQLF_CONCEPT_143,False,within_concept_shared_sentence
+sentence,2,OQLF_170_P02:FQ;OQLF_171_P02:FQ,"""le rapport analyse les prix sur le marché de la revente.""",OQLF_170;OQLF_171,OQLF_CONCEPT_143,False,within_concept_shared_sentence
+sentence,2,OQLF_170_P03:FQ;OQLF_171_P03:FQ,"""les agents observent une hausse du marché de la revente.""",OQLF_170;OQLF_171,OQLF_CONCEPT_143,False,within_concept_shared_sentence
+sentence,2,OQLF_170_P04:FQ;OQLF_171_P04:FQ,"""les maisons sont rares sur le marché de la revente.""",OQLF_170;OQLF_171,OQLF_CONCEPT_143,False,within_concept_shared_sentence
+sentence,2,OQLF_170_P05:FQ;OQLF_171_P05:FQ,"""l'étude compare plusieurs segments du marché de la revente.""",OQLF_170;OQLF_171,OQLF_CONCEPT_143,False,within_concept_shared_sentence
+sentence,2,OQLF_172_P01:FI;OQLF_173_P01:FI,"""il prépare sa déclaration d'impôt sur le revenu.""",OQLF_172;OQLF_173,OQLF_CONCEPT_144,False,within_concept_shared_sentence
+sentence,2,OQLF_172_P02:FI;OQLF_173_P02:FI,"""la réforme concerne l'impôt sur le revenu.""",OQLF_172;OQLF_173,OQLF_CONCEPT_144,False,within_concept_shared_sentence
+sentence,2,OQLF_172_P03:FI;OQLF_173_P03:FI,"""le guide explique le calcul de l'impôt sur le revenu.""",OQLF_172;OQLF_173,OQLF_CONCEPT_144,False,within_concept_shared_sentence
+sentence,2,OQLF_172_P04:FI;OQLF_173_P04:FI,"""les contribuables posent des questions sur l'impôt sur le revenu.""",OQLF_172;OQLF_173,OQLF_CONCEPT_144,False,within_concept_shared_sentence
+sentence,2,OQLF_172_P05:FI;OQLF_173_P05:FI,"""le ministre a annoncé des changements à l'impôt sur le revenu.""",OQLF_172;OQLF_173,OQLF_CONCEPT_144,False,within_concept_shared_sentence
+sentence,2,OQLF_176_P01:FI;OQLF_178_P01:FI,"""le joueur a remplacé sa crosse de hockey avant le match.""",OQLF_176;OQLF_178,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,2,OQLF_176_P01:FQ;OQLF_177_P01:FQ,"""le joueur a remplacé son bâton de hockey avant le match.""",OQLF_176;OQLF_177,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,2,OQLF_176_P02:FI;OQLF_178_P02:FI,"""il a rangé la crosse de hockey dans son sac de sport.""",OQLF_176;OQLF_178,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,2,OQLF_176_P02:FQ;OQLF_177_P02:FQ,"""il a rangé le bâton de hockey dans son sac de sport.""",OQLF_176;OQLF_177,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,2,OQLF_176_P03:FI;OQLF_178_P03:FI,"""le magasin vend un nouveau modèle de crosse de hockey.""",OQLF_176;OQLF_178,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,2,OQLF_176_P03:FQ;OQLF_177_P03:FQ,"""le magasin vend un nouveau modèle de bâton de hockey.""",OQLF_176;OQLF_177,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,2,OQLF_176_P04:FI;OQLF_178_P04:FI,"""sa crosse de hockey s'est cassée pendant la rencontre.""",OQLF_176;OQLF_178,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,2,OQLF_176_P04:FQ;OQLF_177_P04:FQ,"""son bâton de hockey s'est cassé pendant la rencontre.""",OQLF_176;OQLF_177,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,2,OQLF_176_P05:FI;OQLF_178_P05:FI,"""l'entraîneur a vérifié l'état de la crosse de hockey.""",OQLF_176;OQLF_178,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,2,OQLF_176_P05:FQ;OQLF_177_P05:FQ,"""l'entraîneur a vérifié l'état du bâton de hockey.""",OQLF_176;OQLF_177,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,2,OQLF_177_P01:FI;OQLF_179_P01:FI,"""le joueur a remplacé sa crosse avant le match.""",OQLF_177;OQLF_179,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,2,OQLF_177_P02:FI;OQLF_179_P02:FI,"""il a rangé la crosse dans son sac de sport.""",OQLF_177;OQLF_179,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,2,OQLF_177_P03:FI;OQLF_179_P03:FI,"""le magasin vend un nouveau modèle de crosse.""",OQLF_177;OQLF_179,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,2,OQLF_177_P04:FI;OQLF_179_P04:FI,"""sa crosse s'est cassée pendant la rencontre.""",OQLF_177;OQLF_179,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,2,OQLF_177_P05:FI;OQLF_179_P05:FI,"""l'entraîneur a vérifié l'état de la crosse.""",OQLF_177;OQLF_179,OQLF_CONCEPT_147,False,within_concept_shared_sentence
+sentence,4,OQLF_178_P01:FQ;OQLF_179_P01:FQ;OQLF_194_P01:FQ;OQLF_195_P01:FQ,"""le joueur a remplacé son bâton avant le match.""",OQLF_178;OQLF_179;OQLF_194;OQLF_195,OQLF_CONCEPT_014;OQLF_CONCEPT_147,False,cross_concept_shared_sentence
+sentence,4,OQLF_178_P02:FQ;OQLF_179_P02:FQ;OQLF_194_P02:FQ;OQLF_195_P02:FQ,"""il a rangé le bâton dans son sac de sport.""",OQLF_178;OQLF_179;OQLF_194;OQLF_195,OQLF_CONCEPT_014;OQLF_CONCEPT_147,False,cross_concept_shared_sentence
+sentence,4,OQLF_178_P03:FQ;OQLF_179_P03:FQ;OQLF_194_P03:FQ;OQLF_195_P03:FQ,"""le magasin vend un nouveau modèle de bâton.""",OQLF_178;OQLF_179;OQLF_194;OQLF_195,OQLF_CONCEPT_014;OQLF_CONCEPT_147,False,cross_concept_shared_sentence
+sentence,4,OQLF_178_P04:FQ;OQLF_179_P04:FQ;OQLF_194_P04:FQ;OQLF_195_P04:FQ,"""son bâton s'est cassé pendant la rencontre.""",OQLF_178;OQLF_179;OQLF_194;OQLF_195,OQLF_CONCEPT_014;OQLF_CONCEPT_147,False,cross_concept_shared_sentence
+sentence,4,OQLF_178_P05:FQ;OQLF_179_P05:FQ;OQLF_194_P05:FQ;OQLF_195_P05:FQ,"""l'entraîneur a vérifié l'état du bâton.""",OQLF_178;OQLF_179;OQLF_194;OQLF_195,OQLF_CONCEPT_014;OQLF_CONCEPT_147,False,cross_concept_shared_sentence
+sentence,2,OQLF_185_P01:FI;OQLF_186_P01:FI,"""les enfants jouent sur le toboggan en spirale.""",OQLF_185;OQLF_186,OQLF_CONCEPT_153,False,within_concept_shared_sentence
+sentence,2,OQLF_185_P02:FI;OQLF_186_P02:FI,"""la municipalité a aménagé un nouveau toboggan en spirale.""",OQLF_185;OQLF_186,OQLF_CONCEPT_153,False,within_concept_shared_sentence
+sentence,2,OQLF_185_P03:FI;OQLF_186_P03:FI,"""le toboggan en spirale sera ouvert pendant les vacances.""",OQLF_185;OQLF_186,OQLF_CONCEPT_153,False,within_concept_shared_sentence
+sentence,2,OQLF_185_P04:FI;OQLF_186_P04:FI,"""les moniteurs surveillent le toboggan en spirale.""",OQLF_185;OQLF_186,OQLF_CONCEPT_153,False,within_concept_shared_sentence
+sentence,2,OQLF_185_P05:FI;OQLF_186_P05:FI,"""nous avons essayé le toboggan en spirale en fin de semaine.""",OQLF_185;OQLF_186,OQLF_CONCEPT_153,False,within_concept_shared_sentence
+sentence,2,OQLF_191_P01:FI;OQLF_192_P01:FI,"""le service cherche une personne qualifiée pour le poste de policier en patrouille.""",OQLF_191;OQLF_192,OQLF_CONCEPT_012,False,within_concept_shared_sentence
+sentence,2,OQLF_191_P02:FI;OQLF_192_P02:FI,"""l'annonce indique que le poste de policier en patrouille est à pourvoir.""",OQLF_191;OQLF_192,OQLF_CONCEPT_012,False,within_concept_shared_sentence
+sentence,2,OQLF_191_P03:FI;OQLF_192_P03:FI,"""une personne exerçant le métier de policier en patrouille a été consultée.""",OQLF_191;OQLF_192,OQLF_CONCEPT_012,False,within_concept_shared_sentence
+sentence,2,OQLF_191_P04:FI;OQLF_192_P04:FI,"""la formation prépare au métier de policier en patrouille.""",OQLF_191;OQLF_192,OQLF_CONCEPT_012,False,within_concept_shared_sentence
+sentence,2,OQLF_191_P05:FI;OQLF_192_P05:FI,"""le rapport décrit les responsabilités du poste de policier en patrouille.""",OQLF_191;OQLF_192,OQLF_CONCEPT_012,False,within_concept_shared_sentence
+sentence,2,OQLF_198_P01:FI;OQLF_199_P01:FI,"""le service cherche une personne qualifiée pour le poste de secrétaire de mairie.""",OQLF_198;OQLF_199,OQLF_CONCEPT_017,False,within_concept_shared_sentence
+sentence,2,OQLF_198_P02:FI;OQLF_199_P02:FI,"""l'annonce indique que le poste de secrétaire de mairie est à pourvoir.""",OQLF_198;OQLF_199,OQLF_CONCEPT_017,False,within_concept_shared_sentence
+sentence,2,OQLF_198_P03:FI;OQLF_199_P03:FI,"""une personne exerçant le métier de secrétaire de mairie a été consultée.""",OQLF_198;OQLF_199,OQLF_CONCEPT_017,False,within_concept_shared_sentence
+sentence,2,OQLF_198_P04:FI;OQLF_199_P04:FI,"""la formation prépare au métier de secrétaire de mairie.""",OQLF_198;OQLF_199,OQLF_CONCEPT_017,False,within_concept_shared_sentence
+sentence,2,OQLF_198_P05:FI;OQLF_199_P05:FI,"""le rapport décrit les responsabilités du poste de secrétaire de mairie.""",OQLF_198;OQLF_199,OQLF_CONCEPT_017,False,within_concept_shared_sentence
+sentence,2,OQLF_202_P01:FQ;OQLF_203_P01:FQ,"""l'entrepreneur a remplacé le comptoir de salle de bains.""",OQLF_202;OQLF_203,OQLF_CONCEPT_033,False,within_concept_shared_sentence
+sentence,2,OQLF_202_P02:FQ;OQLF_203_P02:FQ,"""nous avons choisi un nouveau comptoir de salle de bains en pierre.""",OQLF_202;OQLF_203,OQLF_CONCEPT_033,False,within_concept_shared_sentence
+sentence,2,OQLF_202_P03:FQ;OQLF_203_P03:FQ,"""le comptoir de salle de bains est facile à nettoyer.""",OQLF_202;OQLF_203,OQLF_CONCEPT_033,False,within_concept_shared_sentence
+sentence,2,OQLF_202_P04:FQ;OQLF_203_P04:FQ,"""cette maison possède un grand comptoir de salle de bains.""",OQLF_202;OQLF_203,OQLF_CONCEPT_033,False,within_concept_shared_sentence
+sentence,2,OQLF_202_P05:FQ;OQLF_203_P05:FQ,"""le plombier inspecte le comptoir de salle de bains avant les travaux.""",OQLF_202;OQLF_203,OQLF_CONCEPT_033,False,within_concept_shared_sentence
+sentence,2,OQLF_206_P01:FQ;OQLF_207_P01:FQ,"""le glacier a installé une machine à crème glacée molle dans son commerce.""",OQLF_206;OQLF_207,OQLF_CONCEPT_036,False,within_concept_shared_sentence
+sentence,2,OQLF_206_P02:FQ;OQLF_207_P02:FQ,"""une machine à crème glacée molle neuve a été livrée ce matin.""",OQLF_206;OQLF_207,OQLF_CONCEPT_036,False,within_concept_shared_sentence
+sentence,2,OQLF_206_P03:FQ;OQLF_207_P03:FQ,"""le technicien répare la machine à crème glacée molle.""",OQLF_206;OQLF_207,OQLF_CONCEPT_036,False,within_concept_shared_sentence
+sentence,2,OQLF_206_P04:FQ;OQLF_207_P04:FQ,"""nous avons comparé plusieurs modèles de machine à crème glacée molle.""",OQLF_206;OQLF_207,OQLF_CONCEPT_036,False,within_concept_shared_sentence
+sentence,2,OQLF_206_P05:FQ;OQLF_207_P05:FQ,"""cette machine à crème glacée molle sert beaucoup de clients en été.""",OQLF_206;OQLF_207,OQLF_CONCEPT_036,False,within_concept_shared_sentence
+sentence,2,OQLF_209_P01:FQ;OQLF_210_P01:FQ,"""les élèves attendent la relâche scolaire avec impatience.""",OQLF_209;OQLF_210,OQLF_CONCEPT_039,False,within_concept_shared_sentence
+sentence,2,OQLF_209_P02:FQ;OQLF_210_P02:FQ,"""la relâche scolaire commence lundi dans cette école.""",OQLF_209;OQLF_210,OQLF_CONCEPT_039,False,within_concept_shared_sentence
+sentence,2,OQLF_209_P03:FQ;OQLF_210_P03:FQ,"""ils partiront en voyage pendant la relâche scolaire.""",OQLF_209;OQLF_210,OQLF_CONCEPT_039,False,within_concept_shared_sentence
+sentence,2,OQLF_209_P04:FQ;OQLF_210_P04:FQ,"""les parents préparent des activités pour la relâche scolaire.""",OQLF_209;OQLF_210,OQLF_CONCEPT_039,False,within_concept_shared_sentence
+sentence,2,OQLF_209_P05:FQ;OQLF_210_P05:FQ,"""le calendrier indique les dates de la relâche scolaire.""",OQLF_209;OQLF_210,OQLF_CONCEPT_039,False,within_concept_shared_sentence
+sentence,2,OQLF_212_P01:FI;OQLF_214_P01:FI,"""elle étale de la confiture allégée en sucres sur sa tartine.""",OQLF_212;OQLF_214,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_212_P01:FQ;OQLF_213_P01:FQ,"""elle étale de la tartinade de fruits sur sa tartine.""",OQLF_212;OQLF_213,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_212_P02:FI;OQLF_214_P02:FI,"""le marché propose une confiture allégée en sucres aux fraises.""",OQLF_212;OQLF_214,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_212_P02:FQ;OQLF_213_P02:FQ,"""le marché propose une tartinade de fruits aux fraises.""",OQLF_212;OQLF_213,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_212_P03:FI;OQLF_214_P03:FI,"""nous avons acheté un pot de confiture allégée en sucres.""",OQLF_212;OQLF_214,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_212_P03:FQ;OQLF_213_P03:FQ,"""nous avons acheté un pot de tartinade de fruits.""",OQLF_212;OQLF_213,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_212_P04:FI;OQLF_214_P04:FI,"""cette confiture allégée en sucres contient beaucoup de fruits.""",OQLF_212;OQLF_214,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_212_P04:FQ;OQLF_213_P04:FQ,"""cette tartinade de fruits contient beaucoup de fruits.""",OQLF_212;OQLF_213,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_212_P05:FI;OQLF_214_P05:FI,"""les enfants aiment la confiture allégée en sucres au déjeuner.""",OQLF_212;OQLF_214,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_212_P05:FQ;OQLF_213_P05:FQ,"""les enfants aiment la tartinade de fruits au déjeuner.""",OQLF_212;OQLF_213,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_213_P01:FI;OQLF_215_P01:FI,"""elle étale de la préparation de fruits sur sa tartine.""",OQLF_213;OQLF_215,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_213_P02:FI;OQLF_215_P02:FI,"""le marché propose une préparation de fruits aux fraises.""",OQLF_213;OQLF_215,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_213_P03:FI;OQLF_215_P03:FI,"""nous avons acheté un pot de préparation de fruits.""",OQLF_213;OQLF_215,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_213_P04:FI;OQLF_215_P04:FI,"""cette préparation de fruits contient beaucoup de fruits.""",OQLF_213;OQLF_215,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_213_P05:FI;OQLF_215_P05:FI,"""les enfants aiment la préparation de fruits au déjeuner.""",OQLF_213;OQLF_215,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_214_P01:FQ;OQLF_215_P01:FQ,"""elle étale de la tartinade sur sa tartine.""",OQLF_214;OQLF_215,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_214_P02:FQ;OQLF_215_P02:FQ,"""le marché propose une tartinade aux fraises.""",OQLF_214;OQLF_215,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_214_P03:FQ;OQLF_215_P03:FQ,"""nous avons acheté un pot de tartinade.""",OQLF_214;OQLF_215,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_214_P04:FQ;OQLF_215_P04:FQ,"""cette tartinade contient beaucoup de fruits.""",OQLF_214;OQLF_215,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,2,OQLF_214_P05:FQ;OQLF_215_P05:FQ,"""les enfants aiment la tartinade au déjeuner.""",OQLF_214;OQLF_215,OQLF_CONCEPT_043,False,within_concept_shared_sentence
+sentence,3,OQLF_216_P01:FQ;OQLF_217_P01:FQ;OQLF_218_P01:FQ,"""il s'est arrêté à la tabagie du quartier.""",OQLF_216;OQLF_217;OQLF_218,OQLF_CONCEPT_044,False,within_concept_shared_sentence
+sentence,3,OQLF_216_P02:FQ;OQLF_217_P02:FQ;OQLF_218_P02:FQ,"""la tabagie ferme à dix-huit heures.""",OQLF_216;OQLF_217;OQLF_218,OQLF_CONCEPT_044,False,within_concept_shared_sentence
+sentence,3,OQLF_216_P03:FQ;OQLF_217_P03:FQ;OQLF_218_P03:FQ,"""une nouvelle tabagie a ouvert près de la gare.""",OQLF_216;OQLF_217;OQLF_218,OQLF_CONCEPT_044,False,within_concept_shared_sentence
+sentence,3,OQLF_216_P04:FQ;OQLF_217_P04:FQ;OQLF_218_P04:FQ,"""nous sommes passés à la tabagie ce matin.""",OQLF_216;OQLF_217;OQLF_218,OQLF_CONCEPT_044,False,within_concept_shared_sentence
+sentence,3,OQLF_216_P05:FQ;OQLF_217_P05:FQ;OQLF_218_P05:FQ,"""le propriétaire de la tabagie connaît ses clients.""",OQLF_216;OQLF_217;OQLF_218,OQLF_CONCEPT_044,False,within_concept_shared_sentence
+sentence,3,OQLF_219_P01:FQ;OQLF_220_P01:FQ;OQLF_221_P01:FQ,"""le service cherche une personne qualifiée pour le poste de tabagiste.""",OQLF_219;OQLF_220;OQLF_221,OQLF_CONCEPT_045,False,within_concept_shared_sentence
+sentence,3,OQLF_219_P02:FQ;OQLF_220_P02:FQ;OQLF_221_P02:FQ,"""l'annonce indique que le poste de tabagiste est à pourvoir.""",OQLF_219;OQLF_220;OQLF_221,OQLF_CONCEPT_045,False,within_concept_shared_sentence
+sentence,3,OQLF_219_P03:FQ;OQLF_220_P03:FQ;OQLF_221_P03:FQ,"""une personne exerçant le métier de tabagiste a été consultée.""",OQLF_219;OQLF_220;OQLF_221,OQLF_CONCEPT_045,False,within_concept_shared_sentence
+sentence,3,OQLF_219_P04:FQ;OQLF_220_P04:FQ;OQLF_221_P04:FQ,"""la formation prépare au métier de tabagiste.""",OQLF_219;OQLF_220;OQLF_221,OQLF_CONCEPT_045,False,within_concept_shared_sentence
+sentence,3,OQLF_219_P05:FQ;OQLF_220_P05:FQ;OQLF_221_P05:FQ,"""le rapport décrit les responsabilités du poste de tabagiste.""",OQLF_219;OQLF_220;OQLF_221,OQLF_CONCEPT_045,False,within_concept_shared_sentence
+sentence,2,OQLF_224_P01:FI;OQLF_226_P01:FI,"""le retraité reçoit une allocation de solidarité aux personnes âgées chaque mois.""",OQLF_224;OQLF_226,OQLF_CONCEPT_048,False,within_concept_shared_sentence
+sentence,2,OQLF_224_P01:FQ;OQLF_225_P01:FQ,"""le retraité reçoit une pension de la sécurité de la vieillesse chaque mois.""",OQLF_224;OQLF_225,OQLF_CONCEPT_048,False,within_concept_shared_sentence
+sentence,2,OQLF_224_P02:FI;OQLF_226_P02:FI,"""le programme prévoit une allocation de solidarité aux personnes âgées pour certains retraités.""",OQLF_224;OQLF_226,OQLF_CONCEPT_048,False,within_concept_shared_sentence
+sentence,2,OQLF_224_P02:FQ;OQLF_225_P02:FQ,"""le programme prévoit une pension de la sécurité de la vieillesse pour certains retraités.""",OQLF_224;OQLF_225,OQLF_CONCEPT_048,False,within_concept_shared_sentence
+sentence,2,OQLF_224_P03:FQ;OQLF_225_P03:FQ,"""elle a fait une demande de pension de la sécurité de la vieillesse.""",OQLF_224;OQLF_225,OQLF_CONCEPT_048,False,within_concept_shared_sentence
+sentence,2,OQLF_224_P04:FQ;OQLF_225_P04:FQ,"""le montant de la pension de la sécurité de la vieillesse a été révisé.""",OQLF_224;OQLF_225,OQLF_CONCEPT_048,False,within_concept_shared_sentence
+sentence,2,OQLF_224_P05:FQ;OQLF_225_P05:FQ,"""le conseiller explique les conditions de la pension de la sécurité de la vieillesse.""",OQLF_224;OQLF_225,OQLF_CONCEPT_048,False,within_concept_shared_sentence
+sentence,2,OQLF_225_P01:FI;OQLF_227_P01:FI,"""le retraité reçoit un minimum vieillesse chaque mois.""",OQLF_225;OQLF_227,OQLF_CONCEPT_048,False,within_concept_shared_sentence
+sentence,2,OQLF_225_P02:FI;OQLF_227_P02:FI,"""le programme prévoit un minimum vieillesse pour certains retraités.""",OQLF_225;OQLF_227,OQLF_CONCEPT_048,False,within_concept_shared_sentence
+sentence,2,OQLF_225_P03:FI;OQLF_227_P03:FI,"""elle a fait une demande de minimum vieillesse.""",OQLF_225;OQLF_227,OQLF_CONCEPT_048,False,within_concept_shared_sentence
+sentence,2,OQLF_225_P04:FI;OQLF_227_P04:FI,"""le montant du minimum vieillesse a été révisé.""",OQLF_225;OQLF_227,OQLF_CONCEPT_048,False,within_concept_shared_sentence
+sentence,2,OQLF_225_P05:FI;OQLF_227_P05:FI,"""le conseiller explique les conditions du minimum vieillesse.""",OQLF_225;OQLF_227,OQLF_CONCEPT_048,False,within_concept_shared_sentence
+sentence,2,OQLF_226_P01:FQ;OQLF_227_P01:FQ,"""le retraité reçoit une pension de vieillesse chaque mois.""",OQLF_226;OQLF_227,OQLF_CONCEPT_048,False,within_concept_shared_sentence
+sentence,2,OQLF_226_P02:FQ;OQLF_227_P02:FQ,"""le programme prévoit une pension de vieillesse pour certains retraités.""",OQLF_226;OQLF_227,OQLF_CONCEPT_048,False,within_concept_shared_sentence
+sentence,2,OQLF_228_P01:FQ;OQLF_229_P01:FQ,"""l'enfant a oublié sa boîte à lunch à l'école.""",OQLF_228;OQLF_229,OQLF_CONCEPT_049,False,within_concept_shared_sentence
+sentence,2,OQLF_228_P02:FQ;OQLF_229_P02:FQ,"""nous avons acheté une boîte à lunch isotherme.""",OQLF_228;OQLF_229,OQLF_CONCEPT_049,False,within_concept_shared_sentence
+sentence,2,OQLF_228_P03:FQ;OQLF_229_P03:FQ,"""elle range son repas dans une boîte à lunch.""",OQLF_228;OQLF_229,OQLF_CONCEPT_049,False,within_concept_shared_sentence
+sentence,2,OQLF_228_P04:FQ;OQLF_229_P04:FQ,"""la boîte à lunch est posée sur la table.""",OQLF_228;OQLF_229,OQLF_CONCEPT_049,False,within_concept_shared_sentence
+sentence,2,OQLF_228_P05:FQ;OQLF_229_P05:FQ,"""les parents préparent la boîte à lunch chaque matin.""",OQLF_228;OQLF_229,OQLF_CONCEPT_049,False,within_concept_shared_sentence
+sentence,2,OQLF_230_P01:FI;OQLF_231_P01:FI,"""l'entrepreneur a réparé la cour anglaise près du sous-sol.""",OQLF_230;OQLF_231,OQLF_CONCEPT_050,False,within_concept_shared_sentence
+sentence,2,OQLF_230_P02:FI;OQLF_231_P02:FI,"""la cour anglaise empêche l'eau d'entrer près de la fenêtre.""",OQLF_230;OQLF_231,OQLF_CONCEPT_050,False,within_concept_shared_sentence
+sentence,2,OQLF_230_P03:FI;OQLF_231_P03:FI,"""nous avons nettoyé la cour anglaise au printemps.""",OQLF_230;OQLF_231,OQLF_CONCEPT_050,False,within_concept_shared_sentence
+sentence,2,OQLF_230_P04:FI;OQLF_231_P04:FI,"""le plan indique une cour anglaise devant la fenêtre.""",OQLF_230;OQLF_231,OQLF_CONCEPT_050,False,within_concept_shared_sentence
+sentence,2,OQLF_230_P05:FI;OQLF_231_P05:FI,"""une grille protège la cour anglaise.""",OQLF_230;OQLF_231,OQLF_CONCEPT_050,False,within_concept_shared_sentence
+sentence,2,OQLF_233_P01:FI;OQLF_234_P01:FI,"""l'organisme tient à jour le répertoire électoral unique.""",OQLF_233;OQLF_234,OQLF_CONCEPT_052,False,within_concept_shared_sentence
+sentence,2,OQLF_233_P02:FI;OQLF_234_P02:FI,"""une vérification du répertoire électoral unique est prévue.""",OQLF_233;OQLF_234,OQLF_CONCEPT_052,False,within_concept_shared_sentence
+sentence,2,OQLF_233_P03:FI;OQLF_234_P03:FI,"""les responsables ont consulté le répertoire électoral unique.""",OQLF_233;OQLF_234,OQLF_CONCEPT_052,False,within_concept_shared_sentence
+sentence,2,OQLF_233_P04:FI;OQLF_234_P04:FI,"""la réforme modifiera le fonctionnement du répertoire électoral unique.""",OQLF_233;OQLF_234,OQLF_CONCEPT_052,False,within_concept_shared_sentence
+sentence,2,OQLF_233_P05:FI;OQLF_234_P05:FI,"""le rapport décrit les données du répertoire électoral unique.""",OQLF_233;OQLF_234,OQLF_CONCEPT_052,False,within_concept_shared_sentence
+sentence,2,OQLF_235_P01:FI;OQLF_236_P01:FI,"""le service cherche une personne qualifiée pour le poste de coordinateur de direction.""",OQLF_235;OQLF_236,OQLF_CONCEPT_054,False,within_concept_shared_sentence
+sentence,2,OQLF_235_P02:FI;OQLF_236_P02:FI,"""l'annonce indique que le poste de coordinateur de direction est à pourvoir.""",OQLF_235;OQLF_236,OQLF_CONCEPT_054,False,within_concept_shared_sentence
+sentence,2,OQLF_235_P03:FI;OQLF_236_P03:FI,"""une personne exerçant le métier de coordinateur de direction a été consultée.""",OQLF_235;OQLF_236,OQLF_CONCEPT_054,False,within_concept_shared_sentence
+sentence,2,OQLF_235_P04:FI;OQLF_236_P04:FI,"""la formation prépare au métier de coordinateur de direction.""",OQLF_235;OQLF_236,OQLF_CONCEPT_054,False,within_concept_shared_sentence
+sentence,2,OQLF_235_P05:FI;OQLF_236_P05:FI,"""le rapport décrit les responsabilités du poste de coordinateur de direction.""",OQLF_235;OQLF_236,OQLF_CONCEPT_054,False,within_concept_shared_sentence
+sentence,2,OQLF_240_P01:FI;OQLF_241_P01:FI,"""le bébé dort dans sa coque pour bébé.""",OQLF_240;OQLF_241,OQLF_CONCEPT_058,False,within_concept_shared_sentence
+sentence,2,OQLF_240_P02:FI;OQLF_241_P02:FI,"""les parents ont installé la coque pour bébé dans la voiture.""",OQLF_240;OQLF_241,OQLF_CONCEPT_058,False,within_concept_shared_sentence
+sentence,2,OQLF_240_P03:FI;OQLF_241_P03:FI,"""cette coque pour bébé est adaptée aux nouveau-nés.""",OQLF_240;OQLF_241,OQLF_CONCEPT_058,False,within_concept_shared_sentence
+sentence,2,OQLF_240_P04:FI;OQLF_241_P04:FI,"""nous avons vérifié les attaches de la coque pour bébé.""",OQLF_240;OQLF_241,OQLF_CONCEPT_058,False,within_concept_shared_sentence
+sentence,2,OQLF_240_P05:FI;OQLF_241_P05:FI,"""la famille transporte le bébé dans une coque pour bébé.""",OQLF_240;OQLF_241,OQLF_CONCEPT_058,False,within_concept_shared_sentence

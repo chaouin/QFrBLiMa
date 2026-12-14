@@ -1,0 +1,112 @@
+{
+  "benchmark_sha256": "7cff81d508ba129854f6f7c1a4312ec5834b93e7867bf609e005be48bb9efe6e",
+  "n_pairs": 1205,
+  "n_markers": 241,
+  "structural_issue_count": 0,
+  "structural_issue_types": {},
+  "contrastive_status": {
+    "variant_only": 791,
+    "possible_function_word_adjustment": 229,
+    "possible_grammatical_agreement": 43,
+    "possible_elision_contraction": 130,
+    "possible_marker_boundary_difference": 1,
+    "possible_syntactic_adjustment": 11
+  },
+  "both_variants_unique": 1172,
+  "both_variants_present": 1172,
+  "review_count": 414,
+  "duplicate_pair_groups": 9,
+  "duplicate_sentence_groups": 324,
+  "near_duplicate_context_pairs": 0,
+  "mean_words_FI": 9.004979253112033,
+  "mean_words_FQ": 8.960165975103735,
+  "mean_word_delta": -0.044813278008298756,
+  "length_direction": {
+    "equal": 489,
+    "MFr_longer": 391,
+    "QFr_longer": 325
+  },
+  "mean_normalized_token_edit_distance": 0.2559468581851575,
+  "candidate_order_counts": {
+    "original": {
+      "B": 603,
+      "A": 602
+    },
+    "inverted": {
+      "B": 602,
+      "A": 603
+    }
+  },
+  "auxiliary_sha256": {
+    "domain_mapping": "ac5e4d77a7b2fd0c8e75b266631f2b0b8c3b76c0eef08b01dc6c9a6701349be3",
+    "original": "e803a9b3df4a2cb45a863d0318c6179a389754da0e922dd30aeb81db977069cb",
+    "inverted": "85c63f79c130841b9c628d13fa2e0e1ae70773acfb25f57cfba2c421d0e6addc"
+  },
+  "notes": [
+    "Literal normalized matching does not resolve inflections or sense.",
+    "Function-word adjustment is a heuristic, not a grammatical verdict.",
+    "Near duplicate threshold 0.90; only within-marker comparisons with unique spans.",
+    "Candidate order is audited using released manifests, not FI/FQ column order.",
+    "No examples removed or modified.",
+    "Alias and agreement inventories were derived after inspecting the initial audit; they are not independent validation.",
+    "Intentional reuse retains all entries; shared text remains statistically dependent.",
+    "Syntactic and grammatical categories are heuristic flags, not verified judgments.",
+    "Manual acceptance records the benchmark author’s confirmation of residual edits, not independent annotation or semantic validation."
+  ],
+  "priority_review_count": 12,
+  "n_concepts": 157,
+  "both_adjusted_variants_present": 1205,
+  "both_adjusted_variants_unique": 1205,
+  "reuse_types": {
+    "intentional_orthographic_reuse": 9,
+    "within_concept_shared_sentence": 310,
+    "cross_concept_shared_sentence": 14
+  },
+  "cross_label_sentence_groups": 4,
+  "unique_normalized_pairs": 1196,
+  "unique_normalized_sentences": 2007,
+  "alias_inventory": {
+    "OQLF_011:FI": [
+      "baskets"
+    ],
+    "OQLF_011:FQ": [
+      "espadrilles"
+    ],
+    "OQLF_050:FI": [
+      "canoë d'expédition"
+    ],
+    "OQLF_052:FI": [
+      "pécans"
+    ],
+    "OQLF_052:FQ": [
+      "pacanes"
+    ],
+    "OQLF_106:FI": [
+      "pince-cravate"
+    ],
+    "OQLF_108:FI": [
+      "fixe-cravate"
+    ],
+    "OQLF_110:FI": [
+      "gymnaste-animatrice"
+    ],
+    "OQLF_112:FI": [
+      "présidente"
+    ]
+  },
+  "final_contrastive_audit": {
+    "n_pairs": 1205,
+    "automatically_accepted": 791,
+    "manual_review_required": 414,
+    "manual_review_accepted": 414,
+    "manual_review_rejected": 0,
+    "manual_review_pending": 0,
+    "total_accepted": 1205,
+    "acceptance_rate": 1.0,
+    "unresolved_anomalies": 0,
+    "reviewer_role": "benchmark_author",
+    "independent_human_validation": false,
+    "manual_review_sha256": "ac1e0357f4a308943fab99a9a26d1473d6709a51861c22f96b380b61462138c5",
+    "audit_completed": true
+  }
+}
