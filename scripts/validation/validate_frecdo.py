@@ -26,9 +26,21 @@ def read_split(root,split):
     paths=sorted((root/'data').glob('train-*.txt')) if split=='train' else [root/'data'/f'{split}.txt']
     if split=='train' and len(paths)!=6: raise ValueError('Expected six train shards')
     def lines():
+        # Shards are byte chunks, not necessarily complete lines. Preserve the
+        # start-shard provenance and decode only after reassembling each row.
+        pending = b''
+        origin = None
         for p in paths:
-            with p.open(encoding='utf-8') as f:
-                for i,line in enumerate(f,1): yield p.name,i,line.rstrip('\r\n')
+            with p.open('rb') as f:
+                for i, chunk in enumerate(f, 1):
+                    if not pending:
+                        origin = (p.name, i)
+                    pending += chunk
+                    if pending.endswith(b'\n'):
+                        yield *origin, pending.decode('utf-8').rstrip('\r\n')
+                        pending = b''
+        if pending:
+            yield *origin, pending.decode('utf-8').rstrip('\r\n')
     with (root/'data'/f'{split}.labels').open(encoding='utf-8') as labels:
         for a,b in itertools.zip_longest(lines(),labels):
             if a is None or b is None: raise ValueError(f'Length mismatch: {split}')
@@ -112,6 +124,6 @@ def main():
     write(a.out/'regional_preferences.csv',result,list(result[0]))
     st=[dict(mode=k[0],region=k[1],**v) for k,v in stats.items()];write(a.out/'corpus_statistics.csv',st,list(st[0]))
     write(a.out/'concordances.csv',concord,['region','form','split','file','line','token_offset','context'])
-    summary={'benchmark_sha256':SHA,'frecdo_revision':rev,'labels':labels,'n_markers':len(markers),'modes':{mode:dict(Counter(r['status'] for r in result if r['mode']==mode)) for mode in MODES},'file_sha256':{p.name:sha(p) for p in sorted((root/'data').iterdir()) if p.suffix in ('.txt','.labels')},'limitations':['Surface forms only; no inflection expansion or sense disambiguation.','Approximate sentence-like units, not original documents. Exact normalized unit dedup does not remove all overlapping or near-duplicate text and may remove legitimate repetition.','Counts are descriptive; document independence is unavailable, so no Fisher p-values or confidence intervals are claimed.','Concordances are first 20 matches per region and form, not a random sample. Keep locally.','Canadian source labels do not guarantee Quebec usage. Held-out refers to FreCDo splits, not verified independence from QFrBLiMa training.','Nested variants are flagged rather than interpreted as mutually exclusive alternatives.']}
+    summary={'benchmark_sha256':SHA,'frecdo_revision':rev,'train_shard_handling':'ordered byte concatenation before UTF-8 row decoding; exact external label alignment required','labels':labels,'n_markers':len(markers),'modes':{mode:dict(Counter(r['status'] for r in result if r['mode']==mode)) for mode in MODES},'file_sha256':{p.name:sha(p) for p in sorted((root/'data').iterdir()) if p.suffix in ('.txt','.labels')},'limitations':['Surface forms only; no inflection expansion or sense disambiguation.','Approximate sentence-like units, not original documents. Exact normalized unit dedup does not remove all overlapping or near-duplicate text and may remove legitimate repetition.','Counts are descriptive; document independence is unavailable, so no Fisher p-values or confidence intervals are claimed.','Concordances are first 20 matches per region and form, not a random sample. Keep locally.','Canadian source labels do not guarantee Quebec usage. Held-out refers to FreCDo splits, not verified independence from QFrBLiMa training.','Nested variants are flagged rather than interpreted as mutually exclusive alternatives.']}
     (a.out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n');print(json.dumps(summary['modes'],indent=2))
 if __name__=='__main__': main()
