@@ -9,7 +9,11 @@ These are different protocols, so no cross-family significance tests are run.
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.statistical_robustness import report, validate_hash, benchmark_frame
+from scripts.statistical_robustness import bootstrap
 
 import matplotlib
 
@@ -78,14 +82,16 @@ def main():
     p.add_argument("--benchmark", type=Path, default=Path("data/qfrblima.csv"))
     p.add_argument("--predictions", type=Path, default=Path("results/llms/predictions"))
     p.add_argument(
-        "--evaluation", type=Path, default=Path("results/encoders/evaluation")
+        "--evaluation", type=Path, default=Path("results/encoders/evaluation_multiseed")
     )
     p.add_argument("--out", type=Path, default=Path("results/comparison/analysis"))
     p.add_argument("--bootstrap", type=int, default=20000)
     p.add_argument("--seed", type=int, default=42)
     a = p.parse_args()
     require(a.bootstrap > 0, "Bootstrap count must be positive")
+    validate_hash(a.benchmark)
     b = load(a.benchmark)
+    arrays = {}
     require(
         len(b) == 1205
         and b.groupby("feature_id").size().eq(5).all()
@@ -95,16 +101,19 @@ def main():
     digest = hashlib.sha256(a.benchmark.read_bytes()).hexdigest()
     summary, markers, domains, pairs = [], [], [], []
 
-    def record(model, name, family, metric, score):
+    def record(model, name, family, metric, score, runs=None):
         data = b[["feature_id", "domaine"]].assign(score=score.astype(float))
         require(data.score.notna().all(), f"{model}: missing scores")
         m = data.groupby("feature_id").score.mean()
-        low, high = interval(m.to_numpy(), a.bootstrap, a.seed)
+        run_array=np.atleast_2d(score.to_numpy(float)) if runs is None else np.asarray(runs,float)
+        arrays[model,metric]=run_array
+        low,high,_=bootstrap(run_array,b.feature_id,a.bootstrap,a.seed)
         meta = dict(model=model, name=name, family=family, metric=metric)
         summary.append(
             dict(
                 **meta,
                 n_pairs=len(data),
+                n_runs=len(run_array),
                 accuracy=data.score.mean(),
                 ci_low=low,
                 ci_high=high,
@@ -126,7 +135,9 @@ def main():
     for model, name in LLMS.items():
         orders = []
         for order in ("original", "inverted"):
-            d = load(a.predictions / model / order / "results.csv")
+            folder=a.predictions / model / order
+            recovered=folder / "results_recovered.csv"
+            d = load(recovered if recovered.is_file() else folder / "results.csv")
             align(d, b, f"{model}/{order}")
             truth = d.true_fq_position
             require(truth.isin(["A", "B"]).all(), f"{model}: invalid truth position")
@@ -136,7 +147,9 @@ def main():
                 f"{model}/{order}: candidate mismatch",
             )
             valid = bool_col(d, "valid")
-            pred = d.predicted_fq_position
+            require(valid.all(),f"{model}/{order}: invalid outputs")
+            pred = d.overall_preference.map(lambda x: x if x=="EQUIVALENT" else x.split("_")[0])
+            require(d.overall_preference.isin(["EQUIVALENT","A_MUCH_MORE_FQ","A_SLIGHTLY_MORE_FQ","B_MUCH_MORE_FQ","B_SLIGHTLY_MORE_FQ"]).all(),f"{model}: invalid preference")
             require(
                 pred[valid].isin(["A", "B", "EQUIVALENT"]).all(),
                 f"{model}: invalid prediction",
@@ -151,7 +164,8 @@ def main():
         require(
             t1.ne(t2).all()
             and d1.candidate_a.equals(d2.candidate_b)
-            and d1.candidate_b.equals(d2.candidate_a),
+            and d1.candidate_b.equals(d2.candidate_a)
+            and d2.original_judgment_id.equals(d1.judgment_id),
             f"{model}: orders not inverted",
         )
         robust = c1 & c2
@@ -171,26 +185,32 @@ def main():
         )
         record(model, name, "LLM", "robust_accuracy", robust)
     for model, name in ENCODERS.items():
-        folder = a.evaluation / model
-        m = json.loads((folder / "overall_metrics.json").read_text())
-        require(m["benchmark_sha256"] == digest, f"{model}: benchmark SHA-256 mismatch")
-        d = load(folder / "paired_predictions.csv")
-        align(d, b, model)
-        for col in ("text_FI", "text_FQ"):
-            require(d[col].equals(b[col]), f"{model}: {col} mismatch")
-        fi = d.score_fq_FI.astype(float)
-        fq = d.score_fq_FQ.astype(float)
-        require(
-            fi.between(0, 1).all() and fq.between(0, 1).all(),
-            f"{model}: invalid scores",
-        )
-        correct = fq.gt(fi)
-        require(
-            correct.equals(bool_col(d, "pairwise_success"))
-            and np.isclose(correct.mean(), m["pairwise_FQ_higher"], atol=1e-10, rtol=0),
-            f"{model}: ordering mismatch",
-        )
-        record(model, name, "Encoder", "strict_pairwise_accuracy", correct)
+        run_scores=[]
+        for seed in range(42,52):
+            folder = a.evaluation / f"{model}_seed{seed}"
+            require(json.loads((folder/"evaluation_complete.json").read_text())=={"encoder":model,"training_seed":seed,"benchmark_sha256":digest},f"{folder}: run metadata mismatch")
+            m = json.loads((folder / "overall_metrics.json").read_text())
+            require(m["benchmark_sha256"] == digest, f"{model}: benchmark SHA-256 mismatch")
+            d = load(folder / "paired_predictions.csv")
+            align(d, b, model)
+            for col in ("text_FI", "text_FQ"):
+                require(d[col].equals(b[col]), f"{model}: {col} mismatch")
+            fi = d.score_fq_FI.astype(float)
+            fq = d.score_fq_FQ.astype(float)
+            require(
+                fi.between(0, 1).all() and fq.between(0, 1).all(),
+                f"{model}: invalid scores",
+            )
+            correct = fq.gt(fi)
+            require(
+                correct.equals(bool_col(d, "pairwise_success"))
+                and np.isclose(correct.mean(), m["pairwise_FQ_higher"], atol=1e-10, rtol=0),
+                f"{model}: ordering mismatch",
+            )
+            run_scores.append(correct.to_numpy(float))
+        run_scores=np.stack(run_scores)
+        record(model,name,'Encoder','strict_pairwise_accuracy',pd.Series(run_scores.mean(axis=0),index=b.index),run_scores)
+    report(b,arrays,a.out / "robustness",a.bootstrap,a.seed)
     a.out.mkdir(parents=True, exist_ok=True)
     figures_out = a.out.parent / "figures"
     figures_out.mkdir(parents=True, exist_ok=True)
@@ -260,9 +280,9 @@ def main():
         bootstrap=a.bootstrap,
         seed=a.seed,
         cluster="feature_id",
-        ci="pointwise percentile marker bootstrap",
+        ci="pointwise crossed seed-marker bootstrap for encoders; marker bootstrap for LLMs",
         cross_family_tests=False,
-        notes="Different protocols; descriptive comparison only. Equivalent, invalid and score ties count as failures. LLM mean averages two binary outcomes; robust requires both. Encoder scores are independently computed.",
+        notes="Different protocols; descriptive comparison only. Equivalent and score ties count as failures; invalid predictions are rejected. LLM mean averages two binary outcomes; robust requires both. Encoder scores are independently computed.",
     )
     (a.out / "comparison_config.json").write_text(json.dumps(config, indent=2) + "\n")
     print(

@@ -11,7 +11,11 @@ import argparse
 import hashlib
 import itertools
 import json
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.statistical_robustness import report, validate_hash, benchmark_frame
+
 
 import matplotlib
 
@@ -128,12 +132,14 @@ def main():
     p.add_argument("--seed", type=int, default=42)
     a = p.parse_args()
     require(a.bootstrap > 0 and a.permutations > 0, "Replicate counts must be positive")
+    validate_hash(a.benchmark)
     digest = hashlib.sha256(a.benchmark.read_bytes()).hexdigest()
     benchmark = prepare_pairs(a.benchmark).set_index("pair_id").sort_index()
     require(
         len(benchmark) == 1205 and benchmark.index.is_unique,
         "Invalid benchmark pair IDs",
     )
+    pair_scores = {}
     marker_scores, rows, cms, domains = {}, [], {}, []
     metadata = None
     for model, name in MODELS.items():
@@ -148,7 +154,7 @@ def main():
                 pd.read_csv(
                     folder / "paired_predictions.csv",
                     dtype={"pair_id": str, "feature_id": str},
-                    keep_default_na=False,
+                    keep_default_na=False, float_precision="round_trip",
                 )
                 .set_index("pair_id")
                 .sort_index()
@@ -182,6 +188,7 @@ def main():
             cm = confusion_matrix(y, pred, labels=[0, 1])
             cms.setdefault(model, []).append(cm)
             df["success"] = fq > fi
+            pair_scores[model, seed] = df.success.to_numpy(float)
             marker = df.groupby("feature_id").success.mean().sort_index()
             marker_scores[model, seed] = marker
             low, high = ci(marker.to_numpy(), a.bootstrap, a.seed)
@@ -315,6 +322,9 @@ def main():
     comp["p_seed_holm"] = holm(comp.p_seed_permutation)
     comp["significant_005"] = comp.p_holm < 0.05
     comp["seed_significant_005"] = comp.p_seed_holm < 0.05
+    arrays = {(m,'strict_pairwise_accuracy'): np.stack([pair_scores[m,s] for s in range(42,52)]) for m in MODELS}
+    contrasts = [('between_encoders',(m,'strict_pairwise_accuracy'),(k,'strict_pairwise_accuracy')) for m,k in itertools.combinations(MODELS,2)]
+    report(benchmark, arrays, a.out / 'robustness', a.bootstrap, a.seed, contrasts, a.permutations)
     a.out.mkdir(parents=True, exist_ok=True)
     per_seed.to_csv(a.out / "encoder_per_seed.csv", index=False)
     seed_scores.to_csv(a.out / "marker_pairwise_accuracy_per_seed.csv")

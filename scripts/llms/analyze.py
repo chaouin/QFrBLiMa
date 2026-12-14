@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import binomtest
 
+from scripts.statistical_robustness import report, validate_hash, benchmark_frame
 from qfrblima.protocol import PREFERENCES, digest, load_benchmark, prediction
 
 MODELS = [
@@ -92,6 +93,8 @@ def read_valid(folder, expected, benchmark, order):
         or not df.valid.astype(str).str.lower().eq("true").all()
     ):
         raise ValueError(f"{path}: invalid model outputs")
+    if not df.true_fq_position.isin(["A","B"]).all():
+        raise ValueError(f"{path}: invalid gold positions")
     if not df.feature_id.eq(benchmark.feature_id).all():
         raise ValueError("feature_id mismatch")
     for side, col in [("a", "candidate_a"), ("b", "candidate_b")]:
@@ -237,8 +240,20 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     if a.bootstrap < 100 or a.permutations < 100:
         raise ValueError("Use at least 100 resamples")
+    validate_hash(a.benchmark)
     b = load_benchmark(a.benchmark, strict=True).reset_index(drop=True)
+    b["concept_id"] = b.pair_id.map(pd.read_csv(a.benchmark,dtype=str).set_index("pair_id").concept_id)
+    b = benchmark_frame(b)
+    if len(set(a.models)) != len(a.models): raise ValueError("Duplicate model identifiers")
     frames = [pairs_for_model(a.predictions, m, b) for m in a.models]
+    arrays = {}
+    contrasts = []
+    for model, frame in zip(a.models, frames):
+        for metric in ('original_correct','inverted_correct','correct_both','position_consistent','fq_in_a_correct','fq_in_b_correct'):
+            arrays[model,metric] = frame[metric].to_numpy(float)
+        contrasts.extend([('order', (model,'original_correct'),(model,'inverted_correct')), ('position',(model,'fq_in_a_correct'),(model,'fq_in_b_correct'))])
+    contrasts.extend(('between_llms',(m,'correct_both'),(k,'correct_both')) for m,k in itertools.combinations(a.models,2))
+    report(b, arrays, a.out / 'robustness', a.bootstrap, a.seed, contrasts, a.permutations)
     all_pairs = pd.concat(frames, ignore_index=True)
     all_pairs.to_csv(a.out / "paired_observations.csv", index=False)
     rng = np.random.default_rng(a.seed)

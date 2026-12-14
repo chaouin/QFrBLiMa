@@ -7,7 +7,12 @@ import argparse
 import csv
 import re
 import unicodedata
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.statistical_robustness import report, validate_hash, benchmark_frame
+import numpy as np
+import pandas as pd
 
 MODELS = (
     "gemini",
@@ -111,7 +116,11 @@ def main():
     p.add_argument(
         "--out", type=Path, default=Path("results/llms/analysis/evidence_spans")
     )
+    p.add_argument("--bootstrap",type=int,default=20000)
+    p.add_argument("--seed",type=int,default=42)
     args = p.parse_args()
+    validate_hash(args.benchmark)
+    arrays, denominators = {}, {}
     benchmark = read_csv(args.benchmark)
     pairs = {r["pair_id"]: r for r in benchmark}
     if len(pairs) != len(benchmark):
@@ -121,12 +130,15 @@ def main():
         model_rows = []
         positions = {}
         for order in ("original", "inverted"):
-            rows = read_csv(args.predictions / model / order / "results.csv")
+            folder=args.predictions / model / order
+            path=folder / "results_recovered.csv"
+            rows = read_csv(path if path.is_file() else folder / "results.csv")
             ids = [r["pair_id"] for r in rows]
             if len(ids) != len(pairs) or set(ids) != set(pairs):
                 raise ValueError(f"Incomplete or duplicate pair IDs: {model}/{order}")
             for r in rows:
                 pair = pairs[r["pair_id"]]
+                if str(r.get("valid", "")).lower() != "true": raise ValueError(f"Invalid judgment: {model}/{order}/{r['pair_id']}")
                 pos = r["true_fq_position"]
                 if pos not in ("A", "B"):
                     raise ValueError("Invalid position")
@@ -161,6 +173,19 @@ def main():
                 )
                 model_rows.append(detail)
                 details.append(detail)
+        d = pd.DataFrame(model_rows)
+        d['correct_given_identified'] = d.identified & d.correct
+        d['incorrect'] = ~d.correct
+        d['identified_incorrect'] = d.identified & d.incorrect
+        d['non_equivalent'] = ~d.equivalent
+        d['identified_non_equivalent'] = d.identified & d.non_equivalent
+        def aligned(column):
+            return d.groupby('pair_id')[column].sum().reindex(list(pairs)).to_numpy(float)/2
+        for metric in ('grounded','identified','attributed'):
+            arrays[model,metric] = aligned(metric)
+        for metric, numerator, denominator in [('conditional_accuracy','correct_given_identified','identified'),('identification_given_incorrect','identified_incorrect','incorrect'),('identification_given_non_equivalent','identified_non_equivalent','non_equivalent')]:
+            arrays[model,metric]=aligned(numerator)
+            denominators[model,metric]=aligned(denominator)
         n = len(model_rows)
         g = sum(r["grounded"] for r in model_rows)
         i = sum(r["identified"] for r in model_rows)
@@ -192,6 +217,7 @@ def main():
                 attributed_incorrect=aw,
             )
         )
+    report(pd.DataFrame(benchmark), arrays, args.out / "robustness", args.bootstrap, args.seed, denominators=denominators)
     args.out.mkdir(parents=True, exist_ok=True)
     write_csv(args.out / "evidence_span_metrics.csv", summary)
     write_csv(args.out / "evidence_span_judgments.csv", details)
