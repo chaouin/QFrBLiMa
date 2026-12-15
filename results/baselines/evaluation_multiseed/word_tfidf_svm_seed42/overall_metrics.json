@@ -1,0 +1,45 @@
+{
+  "model": "word_tfidf_svm",
+  "training_seed": 42,
+  "benchmark_sha256": "7cff81d508ba129854f6f7c1a4312ec5834b93e7867bf609e005be48bb9efe6e",
+  "selected_parameter": "0.1",
+  "internal_val_f1": 0.8583471157088531,
+  "internal_test": {
+    "accuracy": 0.8683692254998502,
+    "f1_macro": 0.8683043269629358,
+    "roc_auc": 0.944435736429458,
+    "confusion_matrix": [
+      [
+        41602,
+        5112
+      ],
+      [
+        7186,
+        39528
+      ]
+    ]
+  },
+  "accuracy": 0.5863070539419087,
+  "f1_macro": 0.5848861281855438,
+  "roc_auc": 0.6259571977066511,
+  "confusion_matrix": [
+    [
+      636,
+      569
+    ],
+    [
+      428,
+      777
+    ]
+  ],
+  "pairwise_accuracy": 0.7128630705394191,
+  "both_correct": 0.2099585062240664,
+  "ties": 0.034854771784232366,
+  "pairwise_marker_cluster_95ci": [
+    0.662240663900415,
+    0.7618257261410788
+  ],
+  "full": 138,
+  "partial": 65,
+  "none": 38
+}

@@ -1,0 +1,55 @@
+{
+  "model": "word_tfidf_svm",
+  "training_seed": 46,
+  "config": {
+    "seed": 42,
+    "svm_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "bootstrap_seed": 42,
+    "svm_max_iter": 20000,
+    "svm_tol": 0.0001,
+    "word_ngrams": [
+      1,
+      2
+    ],
+    "char_ngrams": [
+      3,
+      5
+    ],
+    "min_df": 2,
+    "max_features_word": 250000,
+    "max_features_char": 300000,
+    "C": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "bootstrap": 20000
+  },
+  "benchmark_sha256": "7cff81d508ba129854f6f7c1a4312ec5834b93e7867bf609e005be48bb9efe6e",
+  "corpus_sha256": {
+    "train": "5b4fcbeff27171a9db088d1e1c581080333df5b9aedf968fcecbe33709e1d8ba",
+    "eval": "7741a1d77d637e3046be34ee78c588cbc395a6d07b03dd7d2558604e98d67a7c",
+    "test": "3590522c0a4fd017198ce8bde584b2488cc3de3a661826c7945be44d1dc3eaf4"
+  },
+  "exact_benchmark_overlap": {
+    "train": 0,
+    "eval": 0,
+    "test": 0
+  },
+  "sklearn": "1.6.1",
+  "numpy": "1.26.4",
+  "scipy": "1.17.0",
+  "pandas": "2.2.3",
+  "score_note": "SVM and lexical scores are sigmoid-transformed margins, not calibrated probabilities; threshold 0.5."
+}

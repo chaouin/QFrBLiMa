@@ -1,0 +1,88 @@
+{
+  "benchmark_sha256": "7cff81d508ba129854f6f7c1a4312ec5834b93e7867bf609e005be48bb9efe6e",
+  "n_markers": 241,
+  "collection_year": 2011,
+  "expected_sentences_per_region": 1000000,
+  "corpus_ids": {
+    "CA": "fra-ca_web_2011_1M",
+    "FR": "fra-fr_web_2011_1M"
+  },
+  "corpora": {
+    "CA": {
+      "archive": "fra-ca_web_2011_1M.tar.gz",
+      "sha256": "2206129c4f58e3cd39ae830356bfccadba3a313029f18848944836847e0eb681",
+      "sentence_member": "fra-ca_web_2011_1M-sentences.txt",
+      "n_sentences": 1000000,
+      "n_sources": 140522,
+      "linked_sentences": 1000000,
+      "source_mapping_available": true,
+      "metadata": {},
+      "notice_members": []
+    },
+    "FR": {
+      "archive": "fra-fr_web_2011_1M.tar.gz",
+      "sha256": "583bf4fff901cca680241eb0d776c550df1c50d3b7aea99958214eda06bc3ae0",
+      "sentence_member": "fra-fr_web_2011_1M-sentences.txt",
+      "n_sentences": 1000000,
+      "n_sources": 439558,
+      "linked_sentences": 1000000,
+      "source_mapping_available": true,
+      "metadata": {},
+      "notice_members": []
+    }
+  },
+  "shared_normalized_sentences": 2903,
+  "balanced_sentences_per_region": 998326,
+  "seed": 42,
+  "excluded_domains": [
+    "oqlf.gouv.qc.ca",
+    "radio-canada.ca",
+    "termiumplus.gc.ca"
+  ],
+  "modes": {
+    "full_raw": {
+      "directionally_supported": 50,
+      "insufficient_evidence": 109,
+      "not_attested": 74,
+      "directionally_reversed": 5,
+      "nested_forms_review_required": 3
+    },
+    "full_unique_units": {
+      "directionally_supported": 50,
+      "insufficient_evidence": 109,
+      "not_attested": 74,
+      "directionally_reversed": 5,
+      "nested_forms_review_required": 3
+    },
+    "balanced_unique": {
+      "directionally_supported": 50,
+      "insufficient_evidence": 109,
+      "not_attested": 74,
+      "directionally_reversed": 5,
+      "nested_forms_review_required": 3
+    },
+    "unique_no_shared": {
+      "directionally_supported": 50,
+      "insufficient_evidence": 109,
+      "not_attested": 74,
+      "directionally_reversed": 5,
+      "nested_forms_review_required": 3
+    },
+    "source_filtered_unique": {
+      "directionally_supported": 50,
+      "insufficient_evidence": 109,
+      "not_attested": 74,
+      "directionally_reversed": 5,
+      "nested_forms_review_required": 3
+    }
+  },
+  "notes": [
+    "Surface forms only; accents retained; no sense or inflection expansion.",
+    "All results descriptive; sentence/source dependence not modeled. No p-values.",
+    "Country labels are corpus labels, not speaker provenance.",
+    "Full_unique_units is primary; balanced_unique and unique_no_shared are sensitivity analyses.",
+    "Source exclusions are user-specified; missing source links excluded only in filtered condition.",
+    "Source host counts may overlap; not document counts. Concordances are per-form occurrence reservoir samples, keep private.",
+    "Archive metadata and hashes record provenance; license and training overlap require author verification."
+  ]
+}

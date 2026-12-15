@@ -1,0 +1,45 @@
+{
+  "model": "sentence_length",
+  "training_seed": 42,
+  "benchmark_sha256": "7cff81d508ba129854f6f7c1a4312ec5834b93e7867bf609e005be48bb9efe6e",
+  "selected_parameter": "0.1",
+  "internal_val_f1": 0.5015189939120295,
+  "internal_test": {
+    "accuracy": 0.5339084642719527,
+    "f1_macro": 0.5052660078837384,
+    "roc_auc": 0.570118777858027,
+    "confusion_matrix": [
+      [
+        36181,
+        10533
+      ],
+      [
+        33013,
+        13701
+      ]
+    ]
+  },
+  "accuracy": 0.5,
+  "f1_macro": 0.3333333333333333,
+  "roc_auc": 0.48316557910504293,
+  "confusion_matrix": [
+    [
+      1205,
+      0
+    ],
+    [
+      1205,
+      0
+    ]
+  ],
+  "pairwise_accuracy": 0.27551867219917014,
+  "both_correct": 0.0,
+  "ties": 0.38506224066390043,
+  "pairwise_marker_cluster_95ci": [
+    0.2224066390041494,
+    0.3327800829875518
+  ],
+  "full": 59,
+  "partial": 15,
+  "none": 167
+}

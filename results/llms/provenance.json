@@ -19,7 +19,20 @@
     "pair_id",
     "feature_id"
   ],
-  "non_id_content_unchanged": true,
+  "non_id_content_unchanged": false,
   "claude_valid_field_added": true,
-  "note": "Historical judgment_id values deliberately retained."
+  "note": "Historical judgment_id values deliberately retained.",
+  "public_release_note": "Local model paths replaced with model identifiers in ten prediction files; predictions and all other fields unchanged. Gemma identifier retains checkpoint basename; exact upstream repository not verified.",
+  "path_metadata_sanitized_files": [
+    "results/llms/predictions/mistral_nemo_12b/original/results.csv",
+    "results/llms/predictions/mistral_nemo_12b/inverted/results.csv",
+    "results/llms/predictions/aya_expanse_8b/original/results.csv",
+    "results/llms/predictions/aya_expanse_8b/inverted/results.csv",
+    "results/llms/predictions/qwen3_8b/original/results.csv",
+    "results/llms/predictions/qwen3_8b/inverted/results.csv",
+    "results/llms/predictions/llama31_8b/original/results.csv",
+    "results/llms/predictions/llama31_8b/inverted/results.csv",
+    "results/llms/predictions/gemma4_12b_it/original/results.csv",
+    "results/llms/predictions/gemma4_12b_it/inverted/results.csv"
+  ]
 }

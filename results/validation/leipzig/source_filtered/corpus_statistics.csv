@@ -1,0 +1,11 @@
+mode,region,units_retained,words,units_before
+full_raw,CA,1000000,20724141,1000000
+full_unique_units,CA,998326,20689788,1000000
+balanced_unique,CA,998326,20689788,1000000
+unique_no_shared,CA,995423,20635039,1000000
+source_filtered_unique,CA,996748,20659320,1000000
+full_raw,FR,1000000,19758967,1000000
+full_unique_units,FR,999704,19753316,1000000
+balanced_unique,FR,998326,19726196,1000000
+unique_no_shared,FR,996801,19698567,1000000
+source_filtered_unique,FR,999704,19753316,1000000

@@ -1,0 +1,626 @@
+model,domaine,n_pairs,n_markers,pairwise_accuracy,pairwise_accuracy_sd
+bert_base_cased,administration,5,1,0.9400000000000001,0.09660917830792956
+bert_base_cased,administration publique > prestation de services;éducation > éducation préscolaire;appellation de personne > appellation d'emploi,10,2,0.65,0.08498365855987976
+bert_base_cased,administration publique > sécurité sociale,20,4,0.325,0.15855247992033708
+bert_base_cased,administration publique;appellation de personne > appellation d'emploi,10,2,1.0,0.0
+bert_base_cased,administration publique;politique;appellation de personne > appellation d'emploi,5,1,0.24,0.2633122354417533
+bert_base_cased,agriculture;appellation de personne > appellation d'emploi,5,1,0.8400000000000001,0.20655911179772893
+bert_base_cased,alimentation > boisson,5,1,0.06000000000000001,0.1349897115421106
+bert_base_cased,alimentation > boisson alcoolique,5,1,0.27999999999999997,0.3293090409394258
+bert_base_cased,alimentation > cuisine;alimentation > restauration,10,2,0.55,0.05270462766947298
+bert_base_cased,alimentation > fruit traité,20,4,0.575,0.17989194287435753
+bert_base_cased,alimentation > glace alimentaire,10,2,0.47000000000000003,0.2907843798341918
+bert_base_cased,alimentation > glace alimentaire;alimentation > équipement de traitement des aliments,10,2,0.73,0.22632326929023938
+bert_base_cased,alimentation > gâteau;ethnologie > coutumes et traditions,5,1,0.1,0.10540925533894599
+bert_base_cased,alimentation > mets,15,3,0.58,0.13716710544009741
+bert_base_cased,alimentation > mets;alimentation > céréale traitée,5,1,0.08,0.10327955589886445
+bert_base_cased,alimentation > restauration,5,1,0.6799999999999999,0.23475755815545346
+bert_base_cased,aménagement extérieur,5,1,0.24,0.3502380143083652
+bert_base_cased,assurance > production d'assurance;finance > investissement et placement;appellation de personne,5,1,0.44000000000000006,0.18378731669453627
+bert_base_cased,bijouterie,15,3,0.6333333333333333,0.134256066373273
+bert_base_cased,botanique,5,1,0.64,0.24585451886114365
+bert_base_cased,botanique > anatomie et morphologie végétales;alimentation > fruit,30,6,0.4966666666666667,0.09743627230397221
+bert_base_cased,botanique > angiosperme,15,3,0.36,0.2614300652418265
+bert_base_cased,botanique > formation végétale;foresterie > aménagement forestier,5,1,0.62,0.28982753492378877
+bert_base_cased,bureau > article de bureau,20,4,0.53,0.11352924243950933
+bert_base_cased,chemin de fer > installation fixe ferroviaire,5,1,0.45999999999999996,0.2988868236194653
+bert_base_cased,circulation,5,1,0.96,0.08432740427115674
+bert_base_cased,commerce,5,1,0.9,0.16996731711975951
+bert_base_cased,commerce > comportement de consommation;loisir,5,1,0.62,0.28982753492378877
+bert_base_cased,commerce > immobilier,10,2,0.7,0.23570226039551584
+bert_base_cased,commerce;appellation de personne > appellation d'emploi,5,1,0.12000000000000002,0.1686548085423136
+bert_base_cased,comptabilité > audit comptable,15,3,0.9733333333333334,0.034426518632954824
+bert_base_cased,comptabilité > audit comptable;appellation de personne > appellation d'emploi,5,1,1.0,0.0
+bert_base_cased,comptabilité > audit comptable;droit;appellation de personne > appellation d'emploi,5,1,1.0,0.0
+bert_base_cased,comptabilité > comptabilité financière,5,1,0.52,0.1398411797560202
+bert_base_cased,comptabilité > comptabilité générale,10,2,1.0,0.0
+bert_base_cased,cosmétologie > produit d'hygiène,5,1,0.16,0.24585451886114368
+bert_base_cased,droit > droit commercial;pharmacologie > pharmacie,10,2,0.21000000000000002,0.17919573407620817
+bert_base_cased,droit > droit pénal et criminel;criminologie,5,1,0.9800000000000001,0.06324555320336758
+bert_base_cased,droit > droits fondamentaux;administration publique,5,1,1.0,0.0
+bert_base_cased,eau > traitement des eaux usées,15,3,0.9400000000000001,0.06629526173411687
+bert_base_cased,emballage et conditionnement > conditionnement pharmaceutique;science de l'information > document,5,1,0.48,0.16865480854231354
+bert_base_cased,emballage et conditionnement > type d'emballage et de conditionnement,10,2,0.47000000000000003,0.14181364924121764
+bert_base_cased,entreprise > entreprise commerciale;article de fumeur,15,3,0.7533333333333333,0.11352924243950936
+bert_base_cased,entreprise > entreprise commerciale;article de fumeur;appellation de personne > appellation d'emploi,15,3,0.38,0.35002645402671856
+bert_base_cased,entreprise > entreprise commerciale;commerce,5,1,0.86,0.1646545204697129
+bert_base_cased,finance,5,1,0.42000000000000004,0.33266599866332397
+bert_base_cased,finance > bourse;finance > valeurs mobilières;entreprise,5,1,0.08,0.13984117975602023
+bert_base_cased,finance > obligation,15,3,0.22666666666666666,0.1412466540628507
+bert_base_cased,gestion > organisation administrative et technique;appellation de personne > appellation d'emploi,10,2,1.0,0.0
+bert_base_cased,gestion > relations publiques;politique,5,1,0.38,0.2573367875415838
+bert_base_cased,génie climatique > ventilation;industrie de la construction > toiture,5,1,0.58,0.1751190071541826
+bert_base_cased,habillement,10,2,0.74,0.1776388345929897
+bert_base_cased,habitation,10,2,0.06999999999999999,0.09486832980505139
+bert_base_cased,immobilier,5,1,0.86,0.18973665961010275
+bert_base_cased,incendie > sécurité incendie;appellation de personne,5,1,0.8,0.2494438257849294
+bert_base_cased,industrie automobile > entretien du véhicule automobile;appellation de personne > appellation d'emploi,5,1,0.06000000000000001,0.1349897115421106
+bert_base_cased,industrie automobile > remorque et semi-remorque;industrie automobile > véhicule automobile;loisir,10,2,0.5,0.1414213562373095
+bert_base_cased,industrie automobile > véhicule automobile,5,1,0.9800000000000001,0.06324555320336757
+bert_base_cased,industrie de la construction > matériau de construction,5,1,0.48,0.3011090610836324
+bert_base_cased,industrie de la construction > matériel et outillage de construction,5,1,0.45999999999999996,0.18973665961010278
+bert_base_cased,industrie de la construction > porte et fenêtre,10,2,0.58,0.3705851229249946
+bert_base_cased,industrie de la construction > type de bâtiment;administration publique > sécurité sociale,5,1,0.6799999999999999,0.3552776691859794
+bert_base_cased,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;alimentation > restauration,30,6,0.5233333333333333,0.1343020366079273
+bert_base_cased,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;hébergement touristique et tourisme > mode d'hébergement touristique,5,1,0.16,0.1577621275493231
+bert_base_cased,industrie de la construction > élément du bâtiment,10,2,0.99,0.03162277660168379
+bert_base_cased,jeu de quilles,5,1,0.04,0.0843274042711568
+bert_base_cased,linge de maison,5,1,0.82,0.19888578520235065
+bert_base_cased,loisir,30,6,0.55,0.10801234497346432
+bert_base_cased,loisir > jeu et jouet,30,6,0.46333333333333326,0.10593499054713802
+bert_base_cased,loisir > loisir de plein air,5,1,0.9800000000000001,0.06324555320336758
+bert_base_cased,loisir > loisir de plein air;appellation de personne,5,1,0.54,0.3272783388968954
+bert_base_cased,loisir > équipement et matériel de loisirs de plein air,10,2,0.32,0.3293090409394258
+bert_base_cased,loisir;sport > sportif,10,2,0.19,0.15238839267549947
+bert_base_cased,médecine > chirurgie;médecine > gestion des soins de santé,5,1,0.04,0.0843274042711568
+bert_base_cased,médecine > diététique et nutrition;appellation de personne > appellation d'emploi,5,1,0.8,0.23094010767585033
+bert_base_cased,médecine > gestion des soins de santé,5,1,0.9,0.1414213562373095
+bert_base_cased,médecine > matériel de puériculture;industrie automobile > sécurité du véhicule automobile,10,2,0.14,0.08432740427115677
+bert_base_cased,médecine > médecine dentaire;médecine > chirurgie;appellation de personne > appellation d'emploi,10,2,0.47000000000000003,0.35916569992135944
+bert_base_cased,médecine > orthodontie,5,1,0.8,0.24944382578492943
+bert_base_cased,médecine > pneumopathie professionnelle,5,1,0.96,0.1264911064067352
+bert_base_cased,médecine > rééducation et réadaptation fonctionnelles;appellation de personne > appellation d'emploi,5,1,0.06000000000000001,0.0966091783079296
+bert_base_cased,médecine > rééducation et réadaptation fonctionnelles;sociologie;appellation de personne > appellation d'emploi,10,2,0.58,0.20976176963403034
+bert_base_cased,médecine > thérapeutique et soins de santé;appellation de personne > appellation d'emploi,15,3,0.23333333333333334,0.22054925823643565
+bert_base_cased,outillage,5,1,0.28,0.25298221281347033
+bert_base_cased,outillage > outil à mesurer et à tracer,10,2,0.0,0.0
+bert_base_cased,physique > couleur,5,1,0.76,0.4087922591134905
+bert_base_cased,plein air,5,1,0.7,0.2538591035287969
+bert_base_cased,police;appellation de personne > appellation d'emploi,10,2,0.55,0.07071067811865475
+bert_base_cased,protection de l'environnement > gestion et réduction des déchets;administration publique,5,1,0.58,0.27406406388125953
+bert_base_cased,restauration,5,1,0.26,0.31340424729448424
+bert_base_cased,route > circulation routière,5,1,0.86,0.16465452046971293
+bert_base_cased,route > entretien de la route,10,2,0.24,0.1505545305418162
+bert_base_cased,route > sécurité routière,20,4,0.5,0.18408935028645437
+bert_base_cased,route > sécurité routière;industrie automobile > sécurité du véhicule automobile,5,1,0.72,0.13984117975602017
+bert_base_cased,services municipaux,5,1,0.34,0.3134042472944842
+bert_base_cased,sociologie,5,1,1.0,0.0
+bert_base_cased,sport,20,4,0.86,0.08755950357709132
+bert_base_cased,sport > canoë-kayak;loisir > loisir de plein air,5,1,0.72,0.214993539954628
+bert_base_cased,sport > haltérophilie,5,1,0.8400000000000001,0.2065591117977289
+bert_base_cased,sport > hockey sur glace,15,3,0.9933333333333334,0.021081851067789197
+bert_base_cased,sport > hockey sur glace;sport > installation sportive,5,1,0.33999999999999997,0.2503331114069145
+bert_base_cased,sport > hockey sur glace;sport > matériel sportif,25,5,0.484,0.0893432830280051
+bert_base_cased,sport > matériel sportif;sport > baseball,10,2,0.74,0.16465452046971293
+bert_base_cased,sport > planche à neige;sport > équipement sportif,5,1,0.9800000000000001,0.06324555320336758
+bert_base_cased,sport > ski de fond;sport > matériel sportif,5,1,0.82,0.17511900715418266
+bert_base_cased,sport > soccer,5,1,1.0,0.0
+bert_base_cased,sport > soccer;sport > installation sportive,10,2,1.0,0.0
+bert_base_cased,sport > soccer;sport > sportif,10,2,1.0,0.0
+bert_base_cased,temps libre,5,1,1.0,0.0
+bert_base_cased,tourisme,5,1,0.54,0.25033311140691455
+bert_base_cased,transport,5,1,0.62,0.35839146815241635
+bert_base_cased,transport > transport routier;route > entretien de la route,5,1,0.5,0.1414213562373095
+bert_base_cased,travail,5,1,0.5,0.28674417556808757
+bert_base_cased,télécommunication,5,1,0.9800000000000001,0.06324555320336758
+bert_base_cased,télécommunication > téléphonie,60,12,0.8316666666666667,0.09668901401968458
+bert_base_cased,zoologie > ichtyologie;alimentation > poisson comestible,25,5,0.9400000000000001,0.057348835113617505
+bert_base_cased,zoologie > ornithologie,55,11,0.5109090909090909,0.048066375900359636
+bert_base_cased,économie > impôt;comptabilité > comptabilité de l'impôt,15,3,0.4533333333333333,0.0877707451472511
+bert_base_cased,éducation,10,2,0.47000000000000003,0.06749485577105527
+bert_base_cased,éducation > enseignement primaire;éducation > enseignement secondaire,10,2,0.96,0.051639777949432225
+bert_base_cased,éducation > enseignement universitaire;appellation de personne > appellation d'emploi,10,2,0.99,0.03162277660168379
+bert_base_cased,éducation > interprétation du patrimoine;loisir > loisir de plein air,5,1,0.68,0.23475755815545346
+bert_base_cased,éducation;loisir,5,1,0.04,0.1264911064067352
+bert_base_cased,élection,10,2,0.25,0.10801234497346433
+bert_base_cased,équipement ménager,5,1,0.0,0.0
+camembert,administration,5,1,0.9400000000000001,0.09660917830792956
+camembert,administration publique > prestation de services;éducation > éducation préscolaire;appellation de personne > appellation d'emploi,10,2,0.69,0.05676462121975469
+camembert,administration publique > sécurité sociale,20,4,0.72,0.04830458915396481
+camembert,administration publique;appellation de personne > appellation d'emploi,10,2,1.0,0.0
+camembert,administration publique;politique;appellation de personne > appellation d'emploi,5,1,0.5,0.19436506316151
+camembert,agriculture;appellation de personne > appellation d'emploi,5,1,0.8800000000000001,0.214993539954628
+camembert,alimentation > boisson,5,1,0.62,0.19888578520235062
+camembert,alimentation > boisson alcoolique,5,1,1.0,0.0
+camembert,alimentation > cuisine;alimentation > restauration,10,2,0.96,0.06992058987801009
+camembert,alimentation > fruit traité,20,4,0.705,0.13006408676751113
+camembert,alimentation > glace alimentaire,10,2,0.9,0.10540925533894596
+camembert,alimentation > glace alimentaire;alimentation > équipement de traitement des aliments,10,2,0.9800000000000001,0.06324555320336758
+camembert,alimentation > gâteau;ethnologie > coutumes et traditions,5,1,1.0,0.0
+camembert,alimentation > mets,15,3,0.8933333333333333,0.07825251938515113
+camembert,alimentation > mets;alimentation > céréale traitée,5,1,1.0,0.0
+camembert,alimentation > restauration,5,1,0.4,0.13333333333333333
+camembert,aménagement extérieur,5,1,0.8400000000000001,0.15776212754932312
+camembert,assurance > production d'assurance;finance > investissement et placement;appellation de personne,5,1,0.8200000000000001,0.1751190071541826
+camembert,bijouterie,15,3,0.5133333333333333,0.22010098692292238
+camembert,botanique,5,1,0.6799999999999999,0.1398411797560202
+camembert,botanique > anatomie et morphologie végétales;alimentation > fruit,30,6,0.3433333333333333,0.08020036636719374
+camembert,botanique > angiosperme,15,3,0.05333333333333333,0.06885303726590963
+camembert,botanique > formation végétale;foresterie > aménagement forestier,5,1,0.9199999999999999,0.10327955589886444
+camembert,bureau > article de bureau,20,4,0.44000000000000006,0.1370320319406298
+camembert,chemin de fer > installation fixe ferroviaire,5,1,0.9800000000000001,0.06324555320336758
+camembert,circulation,5,1,0.16,0.18378731669453627
+camembert,commerce,5,1,1.0,0.0
+camembert,commerce > comportement de consommation;loisir,5,1,0.0,0.0
+camembert,commerce > immobilier,10,2,0.4,0.10540925533894596
+camembert,commerce;appellation de personne > appellation d'emploi,5,1,0.74,0.1349897115421106
+camembert,comptabilité > audit comptable,15,3,0.9266666666666667,0.04919098582484144
+camembert,comptabilité > audit comptable;appellation de personne > appellation d'emploi,5,1,1.0,0.0
+camembert,comptabilité > audit comptable;droit;appellation de personne > appellation d'emploi,5,1,1.0,0.0
+camembert,comptabilité > comptabilité financière,5,1,0.33999999999999997,0.21186998109427604
+camembert,comptabilité > comptabilité générale,10,2,0.89,0.11005049346146117
+camembert,cosmétologie > produit d'hygiène,5,1,0.64,0.15776212754932312
+camembert,droit > droit commercial;pharmacologie > pharmacie,10,2,0.05,0.07071067811865477
+camembert,droit > droit pénal et criminel;criminologie,5,1,0.8800000000000001,0.10327955589886441
+camembert,droit > droits fondamentaux;administration publique,5,1,1.0,0.0
+camembert,eau > traitement des eaux usées,15,3,0.4866666666666667,0.15412036341688623
+camembert,emballage et conditionnement > conditionnement pharmaceutique;science de l'information > document,5,1,1.0,0.0
+camembert,emballage et conditionnement > type d'emballage et de conditionnement,10,2,0.93,0.08232726023485644
+camembert,entreprise > entreprise commerciale;article de fumeur,15,3,0.6533333333333333,0.15962919996504865
+camembert,entreprise > entreprise commerciale;article de fumeur;appellation de personne > appellation d'emploi,15,3,0.9866666666666667,0.028109134757052262
+camembert,entreprise > entreprise commerciale;commerce,5,1,0.62,0.19888578520235067
+camembert,finance,5,1,0.9199999999999999,0.10327955589886442
+camembert,finance > bourse;finance > valeurs mobilières;entreprise,5,1,1.0,0.0
+camembert,finance > obligation,15,3,0.6266666666666667,0.15460024116378743
+camembert,gestion > organisation administrative et technique;appellation de personne > appellation d'emploi,10,2,1.0,0.0
+camembert,gestion > relations publiques;politique,5,1,0.58,0.14757295747452437
+camembert,génie climatique > ventilation;industrie de la construction > toiture,5,1,0.72,0.19321835661585918
+camembert,habillement,10,2,0.9199999999999999,0.06324555320336757
+camembert,habitation,10,2,0.86,0.107496769977314
+camembert,immobilier,5,1,1.0,0.0
+camembert,incendie > sécurité incendie;appellation de personne,5,1,0.0,0.0
+camembert,industrie automobile > entretien du véhicule automobile;appellation de personne > appellation d'emploi,5,1,0.9199999999999999,0.13984117975602023
+camembert,industrie automobile > remorque et semi-remorque;industrie automobile > véhicule automobile;loisir,10,2,0.99,0.0316227766016838
+camembert,industrie automobile > véhicule automobile,5,1,1.0,0.0
+camembert,industrie de la construction > matériau de construction,5,1,0.06000000000000001,0.1349897115421106
+camembert,industrie de la construction > matériel et outillage de construction,5,1,0.52,0.10327955589886441
+camembert,industrie de la construction > porte et fenêtre,10,2,0.8300000000000001,0.17029386365926405
+camembert,industrie de la construction > type de bâtiment;administration publique > sécurité sociale,5,1,0.8,0.1333333333333334
+camembert,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;alimentation > restauration,30,6,0.9366666666666668,0.05762801102173305
+camembert,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;hébergement touristique et tourisme > mode d'hébergement touristique,5,1,0.0,0.0
+camembert,industrie de la construction > élément du bâtiment,10,2,1.0,0.0
+camembert,jeu de quilles,5,1,0.9,0.16996731711975951
+camembert,linge de maison,5,1,0.8,0.2309401076758503
+camembert,loisir,30,6,0.95,0.03600411499115477
+camembert,loisir > jeu et jouet,30,6,0.72,0.02330686329267008
+camembert,loisir > loisir de plein air,5,1,0.27999999999999997,0.23475755815545346
+camembert,loisir > loisir de plein air;appellation de personne,5,1,0.9800000000000001,0.06324555320336758
+camembert,loisir > équipement et matériel de loisirs de plein air,10,2,0.9800000000000001,0.06324555320336757
+camembert,loisir;sport > sportif,10,2,0.07,0.08232726023485648
+camembert,médecine > chirurgie;médecine > gestion des soins de santé,5,1,0.48,0.25298221281347033
+camembert,médecine > diététique et nutrition;appellation de personne > appellation d'emploi,5,1,1.0,0.0
+camembert,médecine > gestion des soins de santé,5,1,0.78,0.17511900715418263
+camembert,médecine > matériel de puériculture;industrie automobile > sécurité du véhicule automobile,10,2,0.86,0.09660917830792959
+camembert,médecine > médecine dentaire;médecine > chirurgie;appellation de personne > appellation d'emploi,10,2,0.32,0.214993539954628
+camembert,médecine > orthodontie,5,1,0.64,0.1577621275493231
+camembert,médecine > pneumopathie professionnelle,5,1,0.48,0.19321835661585918
+camembert,médecine > rééducation et réadaptation fonctionnelles;appellation de personne > appellation d'emploi,5,1,0.16,0.12649110640673517
+camembert,médecine > rééducation et réadaptation fonctionnelles;sociologie;appellation de personne > appellation d'emploi,10,2,0.97,0.04830458915396482
+camembert,médecine > thérapeutique et soins de santé;appellation de personne > appellation d'emploi,15,3,0.8933333333333333,0.07166451331820932
+camembert,outillage,5,1,0.26,0.16465452046971296
+camembert,outillage > outil à mesurer et à tracer,10,2,0.8,0.1247219128924647
+camembert,physique > couleur,5,1,0.9199999999999999,0.13984117975602023
+camembert,plein air,5,1,0.9199999999999999,0.10327955589886444
+camembert,police;appellation de personne > appellation d'emploi,10,2,0.4,0.26666666666666666
+camembert,protection de l'environnement > gestion et réduction des déchets;administration publique,5,1,0.62,0.22010098692292238
+camembert,restauration,5,1,0.2,0.13333333333333333
+camembert,route > circulation routière,5,1,0.96,0.1264911064067352
+camembert,route > entretien de la route,10,2,0.21000000000000002,0.14491376746189438
+camembert,route > sécurité routière,20,4,0.575,0.1550089603144856
+camembert,route > sécurité routière;industrie automobile > sécurité du véhicule automobile,5,1,0.6,0.13333333333333333
+camembert,services municipaux,5,1,1.0,0.0
+camembert,sociologie,5,1,0.96,0.08432740427115677
+camembert,sport,20,4,0.9099999999999999,0.0516397779494322
+camembert,sport > canoë-kayak;loisir > loisir de plein air,5,1,0.96,0.1264911064067352
+camembert,sport > haltérophilie,5,1,0.28,0.23475755815545346
+camembert,sport > hockey sur glace,15,3,1.0,0.0
+camembert,sport > hockey sur glace;sport > installation sportive,5,1,0.64,0.18378731669453632
+camembert,sport > hockey sur glace;sport > matériel sportif,25,5,0.596,0.0741170245849989
+camembert,sport > matériel sportif;sport > baseball,10,2,0.78,0.12292725943057185
+camembert,sport > planche à neige;sport > équipement sportif,5,1,0.6799999999999999,0.16865480854231352
+camembert,sport > ski de fond;sport > matériel sportif,5,1,0.8400000000000001,0.18378731669453627
+camembert,sport > soccer,5,1,0.9800000000000001,0.06324555320336758
+camembert,sport > soccer;sport > installation sportive,10,2,1.0,0.0
+camembert,sport > soccer;sport > sportif,10,2,1.0,0.0
+camembert,temps libre,5,1,0.9400000000000001,0.09660917830792956
+camembert,tourisme,5,1,0.16,0.1577621275493231
+camembert,transport,5,1,0.9800000000000001,0.06324555320336758
+camembert,transport > transport routier;route > entretien de la route,5,1,0.02,0.06324555320336758
+camembert,travail,5,1,0.54,0.1349897115421106
+camembert,télécommunication,5,1,1.0,0.0
+camembert,télécommunication > téléphonie,60,12,0.825,0.06148873228105175
+camembert,zoologie > ichtyologie;alimentation > poisson comestible,25,5,0.712,0.07728734264634365
+camembert,zoologie > ornithologie,55,11,0.45999999999999996,0.03740921057457203
+camembert,économie > impôt;comptabilité > comptabilité de l'impôt,15,3,0.8466666666666667,0.0834443704689715
+camembert,éducation,10,2,0.85,0.14337208778404378
+camembert,éducation > enseignement primaire;éducation > enseignement secondaire,10,2,1.0,0.0
+camembert,éducation > enseignement universitaire;appellation de personne > appellation d'emploi,10,2,0.69,0.08755950357709133
+camembert,éducation > interprétation du patrimoine;loisir > loisir de plein air,5,1,0.64,0.2796823595120404
+camembert,éducation;loisir,5,1,0.26,0.2503331114069145
+camembert,élection,10,2,0.75,0.17795130420052185
+camembert,équipement ménager,5,1,0.9800000000000001,0.06324555320336758
+camembertv2,administration,5,1,1.0,0.0
+camembertv2,administration publique > prestation de services;éducation > éducation préscolaire;appellation de personne > appellation d'emploi,10,2,0.6,0.06666666666666665
+camembertv2,administration publique > sécurité sociale,20,4,0.65,0.062360956446232386
+camembertv2,administration publique;appellation de personne > appellation d'emploi,10,2,1.0,0.0
+camembertv2,administration publique;politique;appellation de personne > appellation d'emploi,5,1,0.18,0.1475729574745244
+camembertv2,agriculture;appellation de personne > appellation d'emploi,5,1,0.8400000000000001,0.1577621275493231
+camembertv2,alimentation > boisson,5,1,0.36,0.18378731669453627
+camembertv2,alimentation > boisson alcoolique,5,1,1.0,0.0
+camembertv2,alimentation > cuisine;alimentation > restauration,10,2,0.78,0.06324555320336761
+camembertv2,alimentation > fruit traité,20,4,0.56,0.09067647005823629
+camembertv2,alimentation > glace alimentaire,10,2,0.8,0.3162277660168379
+camembertv2,alimentation > glace alimentaire;alimentation > équipement de traitement des aliments,10,2,0.95,0.097182531580755
+camembertv2,alimentation > gâteau;ethnologie > coutumes et traditions,5,1,0.44000000000000006,0.24585451886114368
+camembertv2,alimentation > mets,15,3,0.6933333333333334,0.11417984514369006
+camembertv2,alimentation > mets;alimentation > céréale traitée,5,1,0.8,0.21081851067789195
+camembertv2,alimentation > restauration,5,1,0.3,0.1414213562373095
+camembertv2,aménagement extérieur,5,1,0.96,0.08432740427115676
+camembertv2,assurance > production d'assurance;finance > investissement et placement;appellation de personne,5,1,0.96,0.08432740427115677
+camembertv2,bijouterie,15,3,0.22666666666666666,0.16688874093794298
+camembertv2,botanique,5,1,0.76,0.2633122354417533
+camembertv2,botanique > anatomie et morphologie végétales;alimentation > fruit,30,6,0.22000000000000003,0.08635270767877977
+camembertv2,botanique > angiosperme,15,3,0.6666666666666666,0.08888888888888895
+camembertv2,botanique > formation végétale;foresterie > aménagement forestier,5,1,1.0,0.0
+camembertv2,bureau > article de bureau,20,4,0.33999999999999997,0.08432740427115679
+camembertv2,chemin de fer > installation fixe ferroviaire,5,1,0.96,0.08432740427115674
+camembertv2,circulation,5,1,0.52,0.25298221281347033
+camembertv2,commerce,5,1,1.0,0.0
+camembertv2,commerce > comportement de consommation;loisir,5,1,0.64,0.29514591494904874
+camembertv2,commerce > immobilier,10,2,0.6,0.08164965809277257
+camembertv2,commerce;appellation de personne > appellation d'emploi,5,1,0.86,0.13498971154211056
+camembertv2,comptabilité > audit comptable,15,3,0.9733333333333334,0.03442651863295481
+camembertv2,comptabilité > audit comptable;appellation de personne > appellation d'emploi,5,1,1.0,0.0
+camembertv2,comptabilité > audit comptable;droit;appellation de personne > appellation d'emploi,5,1,1.0,0.0
+camembertv2,comptabilité > comptabilité financière,5,1,0.28,0.10327955589886445
+camembertv2,comptabilité > comptabilité générale,10,2,1.0,0.0
+camembertv2,cosmétologie > produit d'hygiène,5,1,0.32,0.23475755815545343
+camembertv2,droit > droit commercial;pharmacologie > pharmacie,10,2,0.48,0.23475755815545346
+camembertv2,droit > droit pénal et criminel;criminologie,5,1,1.0,0.0
+camembertv2,droit > droits fondamentaux;administration publique,5,1,1.0,0.0
+camembertv2,eau > traitement des eaux usées,15,3,0.7666666666666666,0.13788526273323173
+camembertv2,emballage et conditionnement > conditionnement pharmaceutique;science de l'information > document,5,1,0.72,0.1398411797560202
+camembertv2,emballage et conditionnement > type d'emballage et de conditionnement,10,2,0.97,0.04830458915396479
+camembertv2,entreprise > entreprise commerciale;article de fumeur,15,3,0.8,0.044444444444444474
+camembertv2,entreprise > entreprise commerciale;article de fumeur;appellation de personne > appellation d'emploi,15,3,0.54,0.16762686369463206
+camembertv2,entreprise > entreprise commerciale;commerce,5,1,0.22000000000000003,0.17511900715418263
+camembertv2,finance,5,1,0.32,0.214993539954628
+camembertv2,finance > bourse;finance > valeurs mobilières;entreprise,5,1,1.0,0.0
+camembertv2,finance > obligation,15,3,0.36666666666666664,0.13425606637327303
+camembertv2,gestion > organisation administrative et technique;appellation de personne > appellation d'emploi,10,2,1.0,0.0
+camembertv2,gestion > relations publiques;politique,5,1,0.66,0.16465452046971293
+camembertv2,génie climatique > ventilation;industrie de la construction > toiture,5,1,0.72,0.2699794230842212
+camembertv2,habillement,10,2,0.75,0.11785113019775795
+camembertv2,habitation,10,2,0.53,0.14944341180973258
+camembertv2,immobilier,5,1,0.9400000000000001,0.09660917830792956
+camembertv2,incendie > sécurité incendie;appellation de personne,5,1,0.12000000000000002,0.1686548085423136
+camembertv2,industrie automobile > entretien du véhicule automobile;appellation de personne > appellation d'emploi,5,1,0.62,0.27406406388125953
+camembertv2,industrie automobile > remorque et semi-remorque;industrie automobile > véhicule automobile;loisir,10,2,0.95,0.07071067811865474
+camembertv2,industrie automobile > véhicule automobile,5,1,0.62,0.27406406388125953
+camembertv2,industrie de la construction > matériau de construction,5,1,0.76,0.15776212754932312
+camembertv2,industrie de la construction > matériel et outillage de construction,5,1,0.28,0.10327955589886445
+camembertv2,industrie de la construction > porte et fenêtre,10,2,0.5,0.2
+camembertv2,industrie de la construction > type de bâtiment;administration publique > sécurité sociale,5,1,0.96,0.08432740427115676
+camembertv2,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;alimentation > restauration,30,6,0.9633333333333333,0.03668349782048704
+camembertv2,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;hébergement touristique et tourisme > mode d'hébergement touristique,5,1,0.45999999999999996,0.2674987019698517
+camembertv2,industrie de la construction > élément du bâtiment,10,2,1.0,0.0
+camembertv2,jeu de quilles,5,1,0.86,0.1646545204697129
+camembertv2,linge de maison,5,1,0.34,0.0966091783079296
+camembertv2,loisir,30,6,0.8200000000000001,0.0592129448643299
+camembertv2,loisir > jeu et jouet,30,6,0.6399999999999999,0.06440611887195305
+camembertv2,loisir > loisir de plein air,5,1,0.48,0.34253953543107013
+camembertv2,loisir > loisir de plein air;appellation de personne,5,1,0.8800000000000001,0.1398411797560202
+camembertv2,loisir > équipement et matériel de loisirs de plein air,10,2,0.5599999999999999,0.2633122354417533
+camembertv2,loisir;sport > sportif,10,2,0.01,0.0316227766016838
+camembertv2,médecine > chirurgie;médecine > gestion des soins de santé,5,1,0.62,0.17511900715418266
+camembertv2,médecine > diététique et nutrition;appellation de personne > appellation d'emploi,5,1,0.8,0.16329931618554522
+camembertv2,médecine > gestion des soins de santé,5,1,0.32,0.19321835661585918
+camembertv2,médecine > matériel de puériculture;industrie automobile > sécurité du véhicule automobile,10,2,0.78,0.16865480854231357
+camembertv2,médecine > médecine dentaire;médecine > chirurgie;appellation de personne > appellation d'emploi,10,2,0.25,0.21213203435596428
+camembertv2,médecine > orthodontie,5,1,0.08,0.10327955589886445
+camembertv2,médecine > pneumopathie professionnelle,5,1,0.44000000000000006,0.24585451886114368
+camembertv2,médecine > rééducation et réadaptation fonctionnelles;appellation de personne > appellation d'emploi,5,1,0.9400000000000001,0.1349897115421106
+camembertv2,médecine > rééducation et réadaptation fonctionnelles;sociologie;appellation de personne > appellation d'emploi,10,2,1.0,0.0
+camembertv2,médecine > thérapeutique et soins de santé;appellation de personne > appellation d'emploi,15,3,0.47333333333333333,0.10159226178366629
+camembertv2,outillage,5,1,0.12000000000000002,0.13984117975602023
+camembertv2,outillage > outil à mesurer et à tracer,10,2,0.89,0.08755950357709129
+camembertv2,physique > couleur,5,1,0.6799999999999999,0.1932183566158592
+camembertv2,plein air,5,1,0.6599999999999999,0.2988868236194653
+camembertv2,police;appellation de personne > appellation d'emploi,10,2,0.27,0.23118054512532937
+camembertv2,protection de l'environnement > gestion et réduction des déchets;administration publique,5,1,0.38,0.27406406388125953
+camembertv2,restauration,5,1,0.22000000000000003,0.06324555320336758
+camembertv2,route > circulation routière,5,1,0.3,0.21602468994692867
+camembertv2,route > entretien de la route,10,2,0.53,0.11595018087284055
+camembertv2,route > sécurité routière,20,4,0.96,0.07378647873726223
+camembertv2,route > sécurité routière;industrie automobile > sécurité du véhicule automobile,5,1,0.82,0.19888578520235062
+camembertv2,services municipaux,5,1,0.9400000000000001,0.09660917830792956
+camembertv2,sociologie,5,1,1.0,0.0
+camembertv2,sport,20,4,0.8699999999999999,0.05868938953886335
+camembertv2,sport > canoë-kayak;loisir > loisir de plein air,5,1,0.9400000000000001,0.09660917830792955
+camembertv2,sport > haltérophilie,5,1,0.36,0.18378731669453627
+camembertv2,sport > hockey sur glace,15,3,1.0,0.0
+camembertv2,sport > hockey sur glace;sport > installation sportive,5,1,0.8400000000000001,0.12649110640673517
+camembertv2,sport > hockey sur glace;sport > matériel sportif,25,5,0.688,0.07254117604658904
+camembertv2,sport > matériel sportif;sport > baseball,10,2,0.6900000000000001,0.1286683937707919
+camembertv2,sport > planche à neige;sport > équipement sportif,5,1,0.78,0.2573367875415838
+camembertv2,sport > ski de fond;sport > matériel sportif,5,1,0.76,0.18378731669453627
+camembertv2,sport > soccer,5,1,1.0,0.0
+camembertv2,sport > soccer;sport > installation sportive,10,2,1.0,0.0
+camembertv2,sport > soccer;sport > sportif,10,2,1.0,0.0
+camembertv2,temps libre,5,1,1.0,0.0
+camembertv2,tourisme,5,1,0.78,0.17511900715418266
+camembertv2,transport,5,1,0.5599999999999999,0.2633122354417533
+camembertv2,transport > transport routier;route > entretien de la route,5,1,0.0,0.0
+camembertv2,travail,5,1,0.6599999999999999,0.23190036174568116
+camembertv2,télécommunication,5,1,1.0,0.0
+camembertv2,télécommunication > téléphonie,60,12,0.8300000000000001,0.06176418715416577
+camembertv2,zoologie > ichtyologie;alimentation > poisson comestible,25,5,0.916,0.0741170245849989
+camembertv2,zoologie > ornithologie,55,11,0.38909090909090904,0.03449757447456412
+camembertv2,économie > impôt;comptabilité > comptabilité de l'impôt,15,3,0.7866666666666667,0.1167460047694551
+camembertv2,éducation,10,2,0.69,0.07378647873726224
+camembertv2,éducation > enseignement primaire;éducation > enseignement secondaire,10,2,1.0,0.0
+camembertv2,éducation > enseignement universitaire;appellation de personne > appellation d'emploi,10,2,0.96,0.06992058987801009
+camembertv2,éducation > interprétation du patrimoine;loisir > loisir de plein air,5,1,1.0,0.0
+camembertv2,éducation;loisir,5,1,1.0,0.0
+camembertv2,élection,10,2,0.65,0.15092308563562362
+camembertv2,équipement ménager,5,1,0.96,0.08432740427115679
+moderncamembert,administration,5,1,0.9400000000000001,0.1349897115421106
+moderncamembert,administration publique > prestation de services;éducation > éducation préscolaire;appellation de personne > appellation d'emploi,10,2,0.8400000000000001,0.18378731669453627
+moderncamembert,administration publique > sécurité sociale,20,4,0.77,0.17191729277636836
+moderncamembert,administration publique;appellation de personne > appellation d'emploi,10,2,1.0,0.0
+moderncamembert,administration publique;politique;appellation de personne > appellation d'emploi,5,1,0.12,0.19321835661585918
+moderncamembert,agriculture;appellation de personne > appellation d'emploi,5,1,0.9400000000000001,0.1349897115421106
+moderncamembert,alimentation > boisson,5,1,0.34,0.2836272984824353
+moderncamembert,alimentation > boisson alcoolique,5,1,1.0,0.0
+moderncamembert,alimentation > cuisine;alimentation > restauration,10,2,0.96,0.051639777949432204
+moderncamembert,alimentation > fruit traité,20,4,0.54,0.10488088481701516
+moderncamembert,alimentation > glace alimentaire,10,2,0.61,0.24698178070456936
+moderncamembert,alimentation > glace alimentaire;alimentation > équipement de traitement des aliments,10,2,0.58,0.1229272594305718
+moderncamembert,alimentation > gâteau;ethnologie > coutumes et traditions,5,1,0.18,0.23944379994757295
+moderncamembert,alimentation > mets,15,3,0.6533333333333333,0.11674600476945508
+moderncamembert,alimentation > mets;alimentation > céréale traitée,5,1,0.8800000000000001,0.16865480854231357
+moderncamembert,alimentation > restauration,5,1,0.36,0.18378731669453627
+moderncamembert,aménagement extérieur,5,1,0.8,0.13333333333333336
+moderncamembert,assurance > production d'assurance;finance > investissement et placement;appellation de personne,5,1,0.9,0.1414213562373095
+moderncamembert,bijouterie,15,3,0.6933333333333334,0.14807405554629052
+moderncamembert,botanique,5,1,0.9199999999999999,0.13984117975602023
+moderncamembert,botanique > anatomie et morphologie végétales;alimentation > fruit,30,6,0.22000000000000003,0.14840718095167998
+moderncamembert,botanique > angiosperme,15,3,0.6933333333333332,0.0562182695141045
+moderncamembert,botanique > formation végétale;foresterie > aménagement forestier,5,1,0.86,0.1646545204697129
+moderncamembert,bureau > article de bureau,20,4,0.365,0.14346892811104897
+moderncamembert,chemin de fer > installation fixe ferroviaire,5,1,0.9400000000000001,0.09660917830792955
+moderncamembert,circulation,5,1,0.54,0.21186998109427602
+moderncamembert,commerce,5,1,0.9800000000000001,0.06324555320336758
+moderncamembert,commerce > comportement de consommation;loisir,5,1,0.6799999999999999,0.25298221281347033
+moderncamembert,commerce > immobilier,10,2,0.52,0.214993539954628
+moderncamembert,commerce;appellation de personne > appellation d'emploi,5,1,0.6,0.09428090415820632
+moderncamembert,comptabilité > audit comptable,15,3,0.9333333333333333,0.031426968052735434
+moderncamembert,comptabilité > audit comptable;appellation de personne > appellation d'emploi,5,1,1.0,0.0
+moderncamembert,comptabilité > audit comptable;droit;appellation de personne > appellation d'emploi,5,1,1.0,0.0
+moderncamembert,comptabilité > comptabilité financière,5,1,0.4,0.16329931618554525
+moderncamembert,comptabilité > comptabilité générale,10,2,0.9400000000000001,0.08432740427115679
+moderncamembert,cosmétologie > produit d'hygiène,5,1,0.52,0.19321835661585918
+moderncamembert,droit > droit commercial;pharmacologie > pharmacie,10,2,0.51,0.11972189997378647
+moderncamembert,droit > droit pénal et criminel;criminologie,5,1,1.0,0.0
+moderncamembert,droit > droits fondamentaux;administration publique,5,1,1.0,0.0
+moderncamembert,eau > traitement des eaux usées,15,3,0.7533333333333333,0.13351839009599828
+moderncamembert,emballage et conditionnement > conditionnement pharmaceutique;science de l'information > document,5,1,0.9400000000000001,0.09660917830792959
+moderncamembert,emballage et conditionnement > type d'emballage et de conditionnement,10,2,1.0,0.0
+moderncamembert,entreprise > entreprise commerciale;article de fumeur,15,3,0.9866666666666667,0.02810913475705226
+moderncamembert,entreprise > entreprise commerciale;article de fumeur;appellation de personne > appellation d'emploi,15,3,0.6933333333333334,0.2065591117977289
+moderncamembert,entreprise > entreprise commerciale;commerce,5,1,0.42000000000000004,0.19888578520235065
+moderncamembert,finance,5,1,0.2,0.18856180831641264
+moderncamembert,finance > bourse;finance > valeurs mobilières;entreprise,5,1,0.96,0.08432740427115677
+moderncamembert,finance > obligation,15,3,0.7266666666666667,0.13128049322437277
+moderncamembert,gestion > organisation administrative et technique;appellation de personne > appellation d'emploi,10,2,1.0,0.0
+moderncamembert,gestion > relations publiques;politique,5,1,0.6799999999999999,0.10327955589886448
+moderncamembert,génie climatique > ventilation;industrie de la construction > toiture,5,1,0.58,0.30477678535099895
+moderncamembert,habillement,10,2,0.8400000000000001,0.12649110640673517
+moderncamembert,habitation,10,2,0.22000000000000003,0.11352924243950933
+moderncamembert,immobilier,5,1,1.0,0.0
+moderncamembert,incendie > sécurité incendie;appellation de personne,5,1,0.1,0.10540925533894599
+moderncamembert,industrie automobile > entretien du véhicule automobile;appellation de personne > appellation d'emploi,5,1,0.6799999999999999,0.2347575581554534
+moderncamembert,industrie automobile > remorque et semi-remorque;industrie automobile > véhicule automobile;loisir,10,2,0.99,0.03162277660168379
+moderncamembert,industrie automobile > véhicule automobile,5,1,0.8400000000000001,0.1837873166945363
+moderncamembert,industrie de la construction > matériau de construction,5,1,0.24,0.26331223544175336
+moderncamembert,industrie de la construction > matériel et outillage de construction,5,1,0.28,0.13984117975602023
+moderncamembert,industrie de la construction > porte et fenêtre,10,2,0.6799999999999999,0.13165611772087668
+moderncamembert,industrie de la construction > type de bâtiment;administration publique > sécurité sociale,5,1,1.0,0.0
+moderncamembert,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;alimentation > restauration,30,6,0.9099999999999999,0.0754410897634131
+moderncamembert,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;hébergement touristique et tourisme > mode d'hébergement touristique,5,1,0.38,0.1751190071541826
+moderncamembert,industrie de la construction > élément du bâtiment,10,2,0.8,0.14142135623730953
+moderncamembert,jeu de quilles,5,1,0.06000000000000001,0.0966091783079296
+moderncamembert,linge de maison,5,1,0.7,0.253859103528797
+moderncamembert,loisir,30,6,0.5933333333333334,0.10159226178366629
+moderncamembert,loisir > jeu et jouet,30,6,0.5666666666666667,0.07370277311900884
+moderncamembert,loisir > loisir de plein air,5,1,0.8800000000000001,0.21499353995462797
+moderncamembert,loisir > loisir de plein air;appellation de personne,5,1,0.96,0.08432740427115676
+moderncamembert,loisir > équipement et matériel de loisirs de plein air,10,2,0.9199999999999999,0.13984117975602023
+moderncamembert,loisir;sport > sportif,10,2,0.22000000000000003,0.12292725943057183
+moderncamembert,médecine > chirurgie;médecine > gestion des soins de santé,5,1,0.44000000000000006,0.18378731669453627
+moderncamembert,médecine > diététique et nutrition;appellation de personne > appellation d'emploi,5,1,0.96,0.08432740427115676
+moderncamembert,médecine > gestion des soins de santé,5,1,0.24,0.1837873166945363
+moderncamembert,médecine > matériel de puériculture;industrie automobile > sécurité du véhicule automobile,10,2,0.48,0.2250925735484551
+moderncamembert,médecine > médecine dentaire;médecine > chirurgie;appellation de personne > appellation d'emploi,10,2,0.18,0.1686548085423136
+moderncamembert,médecine > orthodontie,5,1,0.18,0.17511900715418263
+moderncamembert,médecine > pneumopathie professionnelle,5,1,0.1,0.16996731711975951
+moderncamembert,médecine > rééducation et réadaptation fonctionnelles;appellation de personne > appellation d'emploi,5,1,0.76,0.1837873166945363
+moderncamembert,médecine > rééducation et réadaptation fonctionnelles;sociologie;appellation de personne > appellation d'emploi,10,2,0.8800000000000001,0.1135292424395093
+moderncamembert,médecine > thérapeutique et soins de santé;appellation de personne > appellation d'emploi,15,3,0.5599999999999999,0.11417984514369002
+moderncamembert,outillage,5,1,0.22000000000000003,0.14757295747452437
+moderncamembert,outillage > outil à mesurer et à tracer,10,2,0.73,0.2263232692902394
+moderncamembert,physique > couleur,5,1,0.9400000000000001,0.13498971154211062
+moderncamembert,plein air,5,1,0.9800000000000001,0.06324555320336758
+moderncamembert,police;appellation de personne > appellation d'emploi,10,2,0.6799999999999999,0.17511900715418263
+moderncamembert,protection de l'environnement > gestion et réduction des déchets;administration publique,5,1,0.8200000000000001,0.14757295747452437
+moderncamembert,restauration,5,1,0.18,0.14757295747452437
+moderncamembert,route > circulation routière,5,1,0.62,0.19888578520235065
+moderncamembert,route > entretien de la route,10,2,0.5900000000000001,0.15951314818673865
+moderncamembert,route > sécurité routière,20,4,0.67,0.13374935098492585
+moderncamembert,route > sécurité routière;industrie automobile > sécurité du véhicule automobile,5,1,0.76,0.1577621275493231
+moderncamembert,services municipaux,5,1,0.96,0.08432740427115676
+moderncamembert,sociologie,5,1,1.0,0.0
+moderncamembert,sport,20,4,0.8800000000000001,0.06324555320336758
+moderncamembert,sport > canoë-kayak;loisir > loisir de plein air,5,1,1.0,0.0
+moderncamembert,sport > haltérophilie,5,1,0.32,0.214993539954628
+moderncamembert,sport > hockey sur glace,15,3,0.9800000000000001,0.032203059435976546
+moderncamembert,sport > hockey sur glace;sport > installation sportive,5,1,0.42000000000000004,0.1751190071541826
+moderncamembert,sport > hockey sur glace;sport > matériel sportif,25,5,0.44400000000000006,0.09879271228182775
+moderncamembert,sport > matériel sportif;sport > baseball,10,2,0.8800000000000001,0.11352924243950935
+moderncamembert,sport > planche à neige;sport > équipement sportif,5,1,0.76,0.2633122354417533
+moderncamembert,sport > ski de fond;sport > matériel sportif,5,1,0.8400000000000001,0.12649110640673517
+moderncamembert,sport > soccer,5,1,1.0,0.0
+moderncamembert,sport > soccer;sport > installation sportive,10,2,1.0,0.0
+moderncamembert,sport > soccer;sport > sportif,10,2,1.0,0.0
+moderncamembert,temps libre,5,1,1.0,0.0
+moderncamembert,tourisme,5,1,0.8,0.24944382578492943
+moderncamembert,transport,5,1,0.78,0.22010098692292238
+moderncamembert,transport > transport routier;route > entretien de la route,5,1,0.08,0.10327955589886445
+moderncamembert,travail,5,1,0.14,0.16465452046971293
+moderncamembert,télécommunication,5,1,1.0,0.0
+moderncamembert,télécommunication > téléphonie,60,12,0.795,0.07975657409336934
+moderncamembert,zoologie > ichtyologie;alimentation > poisson comestible,25,5,0.82,0.12110601416389964
+moderncamembert,zoologie > ornithologie,55,11,0.4290909090909091,0.05012381364396443
+moderncamembert,économie > impôt;comptabilité > comptabilité de l'impôt,15,3,0.8266666666666668,0.13407202781331876
+moderncamembert,éducation,10,2,0.85,0.10801234497346436
+moderncamembert,éducation > enseignement primaire;éducation > enseignement secondaire,10,2,1.0,0.0
+moderncamembert,éducation > enseignement universitaire;appellation de personne > appellation d'emploi,10,2,0.95,0.07071067811865474
+moderncamembert,éducation > interprétation du patrimoine;loisir > loisir de plein air,5,1,0.82,0.1751190071541826
+moderncamembert,éducation;loisir,5,1,0.96,0.08432740427115674
+moderncamembert,élection,10,2,0.9099999999999999,0.08755950357709132
+moderncamembert,équipement ménager,5,1,0.86,0.1349897115421106
+roberta_base,administration,5,1,1.0,0.0
+roberta_base,administration publique > prestation de services;éducation > éducation préscolaire;appellation de personne > appellation d'emploi,10,2,0.5599999999999999,0.14298407059684806
+roberta_base,administration publique > sécurité sociale,20,4,0.655,0.10658851303546318
+roberta_base,administration publique;appellation de personne > appellation d'emploi,10,2,1.0,0.0
+roberta_base,administration publique;politique;appellation de personne > appellation d'emploi,5,1,0.8,0.18856180831641264
+roberta_base,agriculture;appellation de personne > appellation d'emploi,5,1,0.56,0.30983866769659335
+roberta_base,alimentation > boisson,5,1,0.14,0.16465452046971293
+roberta_base,alimentation > boisson alcoolique,5,1,0.8800000000000001,0.10327955589886444
+roberta_base,alimentation > cuisine;alimentation > restauration,10,2,0.43,0.14181364924121762
+roberta_base,alimentation > fruit traité,20,4,0.32,0.13374935098492585
+roberta_base,alimentation > glace alimentaire,10,2,0.23000000000000004,0.24517567397911058
+roberta_base,alimentation > glace alimentaire;alimentation > équipement de traitement des aliments,10,2,0.41,0.1449137674618944
+roberta_base,alimentation > gâteau;ethnologie > coutumes et traditions,5,1,0.9199999999999999,0.13984117975602023
+roberta_base,alimentation > mets,15,3,0.7133333333333333,0.09962894120648845
+roberta_base,alimentation > mets;alimentation > céréale traitée,5,1,0.16,0.1577621275493231
+roberta_base,alimentation > restauration,5,1,0.16,0.1577621275493231
+roberta_base,aménagement extérieur,5,1,0.9400000000000001,0.1349897115421106
+roberta_base,assurance > production d'assurance;finance > investissement et placement;appellation de personne,5,1,0.48,0.19321835661585918
+roberta_base,bijouterie,15,3,0.5333333333333333,0.19116278371205833
+roberta_base,botanique,5,1,0.9800000000000001,0.06324555320336758
+roberta_base,botanique > anatomie et morphologie végétales;alimentation > fruit,30,6,0.5,0.08164965809277262
+roberta_base,botanique > angiosperme,15,3,0.5333333333333333,0.16629588385661961
+roberta_base,botanique > formation végétale;foresterie > aménagement forestier,5,1,0.42000000000000004,0.23944379994757298
+roberta_base,bureau > article de bureau,20,4,0.39,0.14681810363696826
+roberta_base,chemin de fer > installation fixe ferroviaire,5,1,0.16,0.12649110640673517
+roberta_base,circulation,5,1,0.8400000000000001,0.20655911179772887
+roberta_base,commerce,5,1,0.58,0.3705851229249945
+roberta_base,commerce > comportement de consommation;loisir,5,1,0.08,0.2529822128134704
+roberta_base,commerce > immobilier,10,2,0.43,0.1494434118097326
+roberta_base,commerce;appellation de personne > appellation d'emploi,5,1,0.06000000000000001,0.0966091783079296
+roberta_base,comptabilité > audit comptable,15,3,0.9,0.06478835438716998
+roberta_base,comptabilité > audit comptable;appellation de personne > appellation d'emploi,5,1,1.0,0.0
+roberta_base,comptabilité > audit comptable;droit;appellation de personne > appellation d'emploi,5,1,1.0,0.0
+roberta_base,comptabilité > comptabilité financière,5,1,0.58,0.06324555320336757
+roberta_base,comptabilité > comptabilité générale,10,2,1.0,0.0
+roberta_base,cosmétologie > produit d'hygiène,5,1,0.86,0.21186998109427602
+roberta_base,droit > droit commercial;pharmacologie > pharmacie,10,2,0.55,0.13540064007726596
+roberta_base,droit > droit pénal et criminel;criminologie,5,1,0.27999999999999997,0.23475755815545346
+roberta_base,droit > droits fondamentaux;administration publique,5,1,1.0,0.0
+roberta_base,eau > traitement des eaux usées,15,3,0.8266666666666665,0.18908486565495686
+roberta_base,emballage et conditionnement > conditionnement pharmaceutique;science de l'information > document,5,1,0.26,0.16465452046971293
+roberta_base,emballage et conditionnement > type d'emballage et de conditionnement,10,2,0.26,0.1577621275493231
+roberta_base,entreprise > entreprise commerciale;article de fumeur,15,3,0.7066666666666667,0.07825251938515118
+roberta_base,entreprise > entreprise commerciale;article de fumeur;appellation de personne > appellation d'emploi,15,3,0.45999999999999996,0.17624337830131867
+roberta_base,entreprise > entreprise commerciale;commerce,5,1,0.78,0.14757295747452437
+roberta_base,finance,5,1,0.45999999999999996,0.2503331114069145
+roberta_base,finance > bourse;finance > valeurs mobilières;entreprise,5,1,0.44000000000000006,0.37475918193480523
+roberta_base,finance > obligation,15,3,0.2,0.10423146132940952
+roberta_base,gestion > organisation administrative et technique;appellation de personne > appellation d'emploi,10,2,0.71,0.15951314818673867
+roberta_base,gestion > relations publiques;politique,5,1,0.7,0.28674417556808757
+roberta_base,génie climatique > ventilation;industrie de la construction > toiture,5,1,0.7,0.30184617127124724
+roberta_base,habillement,10,2,0.5599999999999999,0.21705094128132943
+roberta_base,habitation,10,2,0.44000000000000006,0.2065591117977289
+roberta_base,immobilier,5,1,0.9800000000000001,0.06324555320336758
+roberta_base,incendie > sécurité incendie;appellation de personne,5,1,0.04,0.08432740427115679
+roberta_base,industrie automobile > entretien du véhicule automobile;appellation de personne > appellation d'emploi,5,1,0.04,0.0843274042711568
+roberta_base,industrie automobile > remorque et semi-remorque;industrie automobile > véhicule automobile;loisir,10,2,0.59,0.17919573407620817
+roberta_base,industrie automobile > véhicule automobile,5,1,1.0,0.0
+roberta_base,industrie de la construction > matériau de construction,5,1,0.32,0.3155242550986462
+roberta_base,industrie de la construction > matériel et outillage de construction,5,1,0.2,0.16329931618554522
+roberta_base,industrie de la construction > porte et fenêtre,10,2,0.39,0.21832697191750416
+roberta_base,industrie de la construction > type de bâtiment;administration publique > sécurité sociale,5,1,0.32,0.3155242550986462
+roberta_base,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;alimentation > restauration,30,6,0.2866666666666667,0.10795518045769883
+roberta_base,industrie de la construction > type de bâtiment;entreprise > entreprise commerciale;hébergement touristique et tourisme > mode d'hébergement touristique,5,1,0.13999999999999999,0.18973665961010278
+roberta_base,industrie de la construction > élément du bâtiment,10,2,0.6599999999999999,0.18973665961010275
+roberta_base,jeu de quilles,5,1,0.8,0.18856180831641264
+roberta_base,linge de maison,5,1,0.96,0.08432740427115676
+roberta_base,loisir,30,6,0.6,0.07027283689263063
+roberta_base,loisir > jeu et jouet,30,6,0.6,0.1247219128924647
+roberta_base,loisir > loisir de plein air,5,1,0.9,0.19436506316151
+roberta_base,loisir > loisir de plein air;appellation de personne,5,1,0.8,0.23094010767585027
+roberta_base,loisir > équipement et matériel de loisirs de plein air,10,2,0.42000000000000004,0.332665998663324
+roberta_base,loisir;sport > sportif,10,2,0.22999999999999998,0.1567021236472421
+roberta_base,médecine > chirurgie;médecine > gestion des soins de santé,5,1,0.04,0.0843274042711568
+roberta_base,médecine > diététique et nutrition;appellation de personne > appellation d'emploi,5,1,0.9800000000000001,0.06324555320336758
+roberta_base,médecine > gestion des soins de santé,5,1,0.82,0.1475729574745244
+roberta_base,médecine > matériel de puériculture;industrie automobile > sécurité du véhicule automobile,10,2,0.51,0.1370320319406298
+roberta_base,médecine > médecine dentaire;médecine > chirurgie;appellation de personne > appellation d'emploi,10,2,0.89,0.11972189997378649
+roberta_base,médecine > orthodontie,5,1,0.52,0.1398411797560202
+roberta_base,médecine > pneumopathie professionnelle,5,1,0.64,0.22705848487901867
+roberta_base,médecine > rééducation et réadaptation fonctionnelles;appellation de personne > appellation d'emploi,5,1,0.1,0.14142135623730953
+roberta_base,médecine > rééducation et réadaptation fonctionnelles;sociologie;appellation de personne > appellation d'emploi,10,2,0.45999999999999996,0.17126976771553507
+roberta_base,médecine > thérapeutique et soins de santé;appellation de personne > appellation d'emploi,15,3,0.21333333333333332,0.18270937592083972
+roberta_base,outillage,5,1,0.38,0.27406406388125953
+roberta_base,outillage > outil à mesurer et à tracer,10,2,0.0,0.0
+roberta_base,physique > couleur,5,1,0.78,0.30477678535099895
+roberta_base,plein air,5,1,0.64,0.26331223544175336
+roberta_base,police;appellation de personne > appellation d'emploi,10,2,0.8400000000000001,0.14298407059684812
+roberta_base,protection de l'environnement > gestion et réduction des déchets;administration publique,5,1,0.96,0.08432740427115677
+roberta_base,restauration,5,1,0.02,0.0632455532033676
+roberta_base,route > circulation routière,5,1,0.82,0.22010098692292235
+roberta_base,route > entretien de la route,10,2,0.02,0.0421637021355784
+roberta_base,route > sécurité routière,20,4,0.31,0.16633299933166198
+roberta_base,route > sécurité routière;industrie automobile > sécurité du véhicule automobile,5,1,0.6799999999999999,0.214993539954628
+roberta_base,services municipaux,5,1,0.5,0.3681787005729087
+roberta_base,sociologie,5,1,0.78,0.33266599866332397
+roberta_base,sport,20,4,0.925,0.06346477588219922
+roberta_base,sport > canoë-kayak;loisir > loisir de plein air,5,1,0.5599999999999999,0.3747591819348053
+roberta_base,sport > haltérophilie,5,1,0.72,0.19321835661585918
+roberta_base,sport > hockey sur glace,15,3,0.9866666666666667,0.028109134757052255
+roberta_base,sport > hockey sur glace;sport > installation sportive,5,1,0.2,0.29814239699997197
+roberta_base,sport > hockey sur glace;sport > matériel sportif,25,5,0.6,0.0923760430703401
+roberta_base,sport > matériel sportif;sport > baseball,10,2,0.9199999999999999,0.09189365834726812
+roberta_base,sport > planche à neige;sport > équipement sportif,5,1,0.5599999999999999,0.22705848487901867
+roberta_base,sport > ski de fond;sport > matériel sportif,5,1,0.36,0.29514591494904874
+roberta_base,sport > soccer,5,1,1.0,0.0
+roberta_base,sport > soccer;sport > installation sportive,10,2,1.0,0.0
+roberta_base,sport > soccer;sport > sportif,10,2,1.0,0.0
+roberta_base,temps libre,5,1,0.9,0.10540925533894595
+roberta_base,tourisme,5,1,0.22000000000000003,0.1751190071541826
+roberta_base,transport,5,1,0.74,0.1349897115421106
+roberta_base,transport > transport routier;route > entretien de la route,5,1,0.6599999999999999,0.13498971154211054
+roberta_base,travail,5,1,0.16,0.24585451886114365
+roberta_base,télécommunication,5,1,0.9,0.16996731711975951
+roberta_base,télécommunication > téléphonie,60,12,0.865,0.06869596642066499
+roberta_base,zoologie > ichtyologie;alimentation > poisson comestible,25,5,0.924,0.08527081042837058
+roberta_base,zoologie > ornithologie,55,11,0.5509090909090909,0.05001377220794611
+roberta_base,économie > impôt;comptabilité > comptabilité de l'impôt,15,3,0.11333333333333333,0.10446808243149475
+roberta_base,éducation,10,2,0.6799999999999999,0.16865480854231352
+roberta_base,éducation > enseignement primaire;éducation > enseignement secondaire,10,2,0.97,0.04830458915396481
+roberta_base,éducation > enseignement universitaire;appellation de personne > appellation d'emploi,10,2,1.0,0.0
+roberta_base,éducation > interprétation du patrimoine;loisir > loisir de plein air,5,1,0.22000000000000003,0.19888578520235062
+roberta_base,éducation;loisir,5,1,0.08,0.10327955589886445
+roberta_base,élection,10,2,0.5700000000000001,0.13374935098492585
+roberta_base,équipement ménager,5,1,0.74,0.25033311140691455

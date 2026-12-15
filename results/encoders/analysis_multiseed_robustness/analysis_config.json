@@ -1,0 +1,25 @@
+{
+  "benchmark_sha256": "7cff81d508ba129854f6f7c1a4312ec5834b93e7867bf609e005be48bb9efe6e",
+  "bootstrap": 20000,
+  "permutations": 20000,
+  "seed": 42,
+  "cluster": "feature_id",
+  "endpoint": "strict pairwise ordering",
+  "correction": "Holm, 10 two-sided comparisons",
+  "ci": "crossed percentile bootstrap of seeds and marker clusters; independent model seed resampling",
+  "training_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "sd": "sample standard deviation across training seeds",
+  "seed_test": "unpaired permutation on run-level accuracy, fixed benchmark; exchangeability assumed; separate Holm family",
+  "permutation": "paired marker-level sign flip on seed-averaged scores, conditional on observed runs; exchangeability assumed"
+}

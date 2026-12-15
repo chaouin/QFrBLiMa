@@ -1,55 +1,35 @@
-# Encoder checkpoints
-checkpoints/
-**/best_model/
-**/checkpoint-*/
-*.safetensors
-pytorch_model.bin
-optimizer.pt
-scheduler.pt
-scaler.pt
-
-# Generated training corpus
-data/training_corpus/raw/
-data/training_corpus/processed/
-data/training_corpus/splits/
-
-# Training artifacts
-wandb/
-runs/
-.cache/
-
-# HPC logs
-*.out
-*.err
+# macOS
+.DS_Store
+__MACOSX/
 
 # Python
 __pycache__/
-*.py[cod]
-.pytest_cache/
-
-# Virtual environments
+*.pyc
 .venv/
 venv/
-env/
 
-# IDE
-.idea/
-.vscode/
-
-# macOS
-.DS_Store
-
-# Secrets
+# Credentials
 .env
 .env.*
 !.env.example
 
-# Logs
+# Model checkpoints
+*.safetensors
+*.ckpt
+pytorch_model.bin
+optimizer.pt
+scheduler.pt
+
+# Cluster logs
 logs/
+slurm-*.out
 
-# Local archives
-*.zip
-*.tar.gz
+# External corpus content
+**/concordances.csv
+**/source_hosts.csv
 
-# Ruff cache
-.ruff_cache/
+# Local exploratory validation
+results/validation/exploratory/
+
+# Reproducible raster figures
+results/**/*.png

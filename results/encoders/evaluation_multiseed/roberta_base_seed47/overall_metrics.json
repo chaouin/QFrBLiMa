@@ -1,0 +1,55 @@
+{
+  "n_pairs": 1205,
+  "n_examples": 2410,
+  "accuracy": 0.5464730290456431,
+  "balanced_accuracy": 0.5464730290456431,
+  "f1_macro": 0.5310541983087096,
+  "confusion_matrix_FI_FQ": [
+    [
+      440,
+      765
+    ],
+    [
+      328,
+      877
+    ]
+  ],
+  "mean_FI_score_fq": 0.6233449686622535,
+  "mean_FQ_score_fq": 0.7012020832304618,
+  "median_FQ_score_fq": 0.8945881128311157,
+  "FQ_score_ge_05": 0.7278008298755186,
+  "FQ_score_ge_08": 0.6174273858921162,
+  "FQ_score_ge_09": 0.4912863070539419,
+  "FI_score_lt_05": 0.3651452282157676,
+  "mean_paired_delta": 0.07785711456820826,
+  "median_paired_delta": 0.005232512950897217,
+  "delta_95ci": [
+    0.05978389614010168,
+    0.09605283895516811
+  ],
+  "pairwise_FQ_higher": 0.5867219917012448,
+  "pairwise_ties": 0.0,
+  "both_correct": 0.14937759336099585,
+  "pairwise_marker_cluster_95ci": [
+    0.5402489626556017,
+    0.6323651452282157
+  ],
+  "delta_marker_cluster_95ci": [
+    0.047079436256832176,
+    0.1099423458457618
+  ],
+  "marker_recognition": {
+    "full": 70,
+    "partial": 137,
+    "none": 34
+  },
+  "benchmark_sha256": "7cff81d508ba129854f6f7c1a4312ec5834b93e7867bf609e005be48bb9efe6e",
+  "training_seed": 47,
+  "encoder": "roberta_base",
+  "bootstrap_seed": 42,
+  "bootstrap_replicates": 20000,
+  "seed": 42,
+  "checkpoint": "roberta_base_seed47/best_model",
+  "input_csv": "qfrblima.csv",
+  "note": "Softmax scores are not calibrated probabilities; no training performed."
+}

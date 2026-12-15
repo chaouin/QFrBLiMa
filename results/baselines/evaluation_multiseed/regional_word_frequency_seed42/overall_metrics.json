@@ -1,0 +1,45 @@
+{
+  "model": "regional_word_frequency",
+  "training_seed": 42,
+  "benchmark_sha256": "7cff81d508ba129854f6f7c1a4312ec5834b93e7867bf609e005be48bb9efe6e",
+  "selected_parameter": "fixed",
+  "internal_val_f1": 0.7858723264372715,
+  "internal_test": {
+    "accuracy": 0.7993321060067645,
+    "f1_macro": 0.7993320232456238,
+    "roc_auc": 0.8714822927536309,
+    "confusion_matrix": [
+      [
+        37370,
+        9344
+      ],
+      [
+        9404,
+        37310
+      ]
+    ]
+  },
+  "accuracy": 0.5929460580912863,
+  "f1_macro": 0.5928164318077189,
+  "roc_auc": 0.6469482274754222,
+  "confusion_matrix": [
+    [
+      693,
+      512
+    ],
+    [
+      469,
+      736
+    ]
+  ],
+  "pairwise_accuracy": 0.7983402489626557,
+  "both_correct": 0.24232365145228216,
+  "ties": 0.0,
+  "pairwise_marker_cluster_95ci": [
+    0.749377593360996,
+    0.8448132780082989
+  ],
+  "full": 179,
+  "partial": 24,
+  "none": 38
+}
