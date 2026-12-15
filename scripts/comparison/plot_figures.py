@@ -9,6 +9,7 @@ No model inference is performed.
 """
 
 import argparse
+from scripts.comparison.summarize_comparison import summarize, B, N as DISPLAY
 import json
 from pathlib import Path
 
@@ -33,7 +34,7 @@ L = [
 E = ["camembert", "camembertv2", "moderncamembert", "roberta_base", "bert_base_cased"]
 N = [
     "Gemini 3.8 Flash",
-    "Claude Opus 4.8",
+    "Opus 4.8",
     "GPT-5.4",
     "Gemma 4 12B IT",
     "Mistral NeMo 12B Instruct",
@@ -65,14 +66,20 @@ def main():
     p.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     p.add_argument("--out", type=Path)
     p.add_argument("--preference", type=Path)
+    p.add_argument("--comparison", type=Path)
+    p.add_argument("--encoder", type=Path)
+    p.add_argument("--baseline", type=Path)
+    p.add_argument("--llm", type=Path)
     a = p.parse_args()
 
     r = a.root.resolve()
 
-    src = r / "results/llms/analysis"
-    comparison_out = r / "results/comparison/analysis"
-    encoder_out = r / "results/encoders/analysis"
-    out = a.out or r / "results/comparison/figures"
+    src = a.llm or r / "results/llms/analysis_robustness"
+    comparison_out = a.comparison or r / "results/comparison/analysis_robustness"
+    encoder_out = a.encoder or r / "results/encoders/analysis_multiseed_robustness"
+    baseline_out = a.baseline or r / "results/baselines/analysis_robustness"
+    out = a.out or r / "results/comparison/figures_robustness"
+    summarize(r, comparison_out, baseline_out, comparison_out)
 
     out.mkdir(parents=True, exist_ok=True)
     comparison_out.mkdir(parents=True, exist_ok=True)
@@ -92,15 +99,16 @@ def main():
                 "ModernCamemBERT": "ModernCamemBERT"}.get(name, name)
 
     def layout(y, n, xmax, xlabel, legend_rows=2):
-        height = 0.195 * (max(y) + 1) + .54 + .15 * legend_rows
+        legend_space = (.12 + .19 * legend_rows) if legend_rows else 0
+        height = 0.195 * (max(y) + 1) + .54 + legend_space
         fig, ax = plt.subplots(figsize=(3.35, height))
         fig.subplots_adjust(left=.39, right=.975, top=1-.10/height,
-                            bottom=(.48+.15*legend_rows)/height)
+                            bottom=(.48+legend_space)/height)
         ax.set(yticks=y, yticklabels=[wrap_name(x) for x in n],
                xlim=(0, xmax), ylim=(max(y)+.65, -.65), xlabel=xlabel)
         ax.tick_params(axis="y", length=0, pad=3, labelsize=8)
         ax.tick_params(axis="x", labelsize=8, length=2)
-        ax.grid(axis="x", alpha=.16)
+        ax.grid(False)
         ax.set_axisbelow(True)
         return fig, ax
 
@@ -145,39 +153,18 @@ def main():
 
     overall = pd.read_csv(src / "overall.csv").set_index("model").loc[L]
     pairs = pd.read_csv(src / "paired_observations.csv")
-    ci = pd.read_csv(src / "cluster_bootstrap_ci.csv").set_index(["model", "metric"])
-    b = pd.read_csv(r / "data/qfrblima.csv")
-    mapping = (
-        pd.read_csv(r / "data/domain_to_broad_category.csv")
-        .set_index("primary_domain")
-        .broad_category
-    )
-
-    def cats(s):
-        return s.str.split(";").str[0].str.split(">").str[0].str.strip().map(mapping)
-
-    b["category"] = cats(b.domaine)
-    assert b.category.notna().all() and b.pair_id.is_unique and len(b) == 1205
-    categories = sorted(b.category.unique())
-    counts = b.groupby("category").feature_id.nunique().reindex(categories)
-    enc = {}
-    met = {}
-    train = {}
-    for m in E:
-        d = r / "results/encoders/evaluation" / m
-        enc[m] = pd.read_csv(d / "paired_predictions.csv").merge(
-            b[["pair_id", "category"]], on="pair_id", validate="one_to_one"
-        )
-        met[m] = json.loads((d / "overall_metrics.json").read_text())
-        train[m] = json.loads(
-            (r / "results/encoders/training" / m / "test_metrics.json").read_text()
-        )
-        assert len(enc[m]) == 1205
-    pref = (
-        pd.read_csv(a.preference or comparison_out / "preference_strength.csv")
-        .set_index("model")
-        .loc[N]
-    )
+    ci = pd.read_csv(comparison_out / "robustness/robustness_ci.csv")
+    ci = ci[ci.design.eq("shared_text_component")].set_index(["model", "metric"])
+    bc = pd.read_csv(baseline_out / "robustness/robustness_ci.csv")
+    bc = bc[bc.design.eq("shared_text_component")].set_index(["model", "metric"])
+    es = pd.read_csv(encoder_out / "encoder_summary.csv").set_index("model").loc[E]
+    bs = pd.read_csv(baseline_out / "baseline_summary.csv").set_index("model").loc[B]
+    thematic = pd.read_csv(comparison_out / "thematic_model_results.csv")
+    categories = sorted(thematic.category.unique())
+    counts = thematic.groupby("category").n_markers.first().reindex(categories)
+    pref = pd.read_csv(a.preference or comparison_out / "preference_strength.csv")
+    pref["model"] = pref.model.replace({"Claude Opus 4.8":"Opus 4.8"})
+    pref = pref.set_index("model").loc[N]
     pc = [
         "strong_correct",
         "slight_correct",
@@ -187,106 +174,25 @@ def main():
     ]
     pv = pref[[c + "_pct" for c in pc]].to_numpy()
     assert np.allclose(pv.sum(1), 100) and np.array_equal(
-        pref.n.to_numpy(), [2410] * 8 + [1205] * 5
+        pref.n.to_numpy(), [2410] * 8 + [12050] * 5
     )
-    # Figure 1: overall accuracy.
-    fig, ax = layout(Y, N, 100, "Accuracy (%)")
-    fig.set_size_inches(3.35, 4.35)
-    fig.subplots_adjust(top=.975, bottom=.19)
-    accuracy_rows = []
-    for i, m in enumerate(L):
-        d = pairs[pairs.model == m]
-        g = (
-            d.groupby("feature_id")[["original_correct", "inverted_correct"]]
-            .mean()
-            .mean(axis=1)
-            .to_numpy()
-        )
-        assert len(g) == 241
-        rng = np.random.default_rng(42)
-        vals = g[rng.integers(0, len(g), size=(20000, len(g)))].mean(axis=1)
-        mean = g.mean() * 100
-        lo, hi = np.percentile(vals, [2.5, 97.5]) * 100
-        robust = ci.loc[(m, "correct_both")] * 100
-        accuracy_rows.append((N[i], [mean, lo, hi, robust.estimate, robust.low95, robust.high95]))
-        for v, lower, upper, yy, col, marker, dy in [
-            (mean, lo, hi, Y[i] - 0.23, "#4477aa", "o", 6),
-            (
-                robust.estimate,
-                robust.low95,
-                robust.high95,
-                Y[i] + 0.23,
-                "#2299bb",
-                "s",
-                -6,
-            ),
-        ]:
-            ax.errorbar(
-                v,
-                yy,
-                xerr=[[v - lower], [upper - v]],
-                fmt=marker,
-                color=col,
-                capsize=2,
-                ms=4,
-            )
-            # Place labels outside the confidence intervals, using the
-            # left side for high scores and the right side otherwise.
-            right = upper <= 80
-            ax.annotate(
-                f"{v:.2f}",
-                (upper if right else lower, yy),
-                xytext=(2 if right else -2, 0),
-                textcoords="offset points",
-                ha="left" if right else "right",
-                va="center",
-                fontsize=6.5,
-                color=col,
-            )
-
-    for j, m in enumerate(E):
-        v = met[m]["pairwise_FQ_higher"] * 100
-        lower, upper = np.array(met[m]["pairwise_marker_cluster_95ci"]) * 100
-        accuracy_rows.append((N[8+j], [v, lower, upper]))
-        ax.errorbar(
-            v,
-            Y[8 + j],
-            xerr=[[v - lower], [upper - v]],
-            fmt="D",
-            color="#228833",
-            capsize=2,
-            ms=4,
-        )
-        ax.annotate(
-            f"{v:.2f}",
-            (upper, Y[8 + j]),
-            xytext=(2, 0),
-            textcoords="offset points",
-            ha="left",
-            va="center",
-            fontsize=6.5,
-            color="#228833",
-        )
-    ax.set_xlim(0, 100)
-    ax.set_xticks([0, 25, 50, 75, 100])
-    ax.axhline(8, color=".75", lw=0.8)
-    legend(fig, ax, handles=[
-            Line2D([], [], marker=k, color=c, label=t, ls="none")
-            for k, c, t in [
-                ("o", "#4477aa", "LLM mean single-order"),
-                ("s", "#2299bb", "LLM order-robust"),
-                ("D", "#228833", "Encoder strict pairwise"),
-            ]
-        ],
-    )
-    save(fig, "figure1_overall_accuracy")
-    for offset, title, key in [(0,"LLM mean single-order","single"),(3,"LLM order-robust","robust")]:
-        tex_table(title + r" accuracy and 95\% cluster bootstrap confidence intervals (\%).",
-                  "tab:detail_"+key,["Model","Accuracy","Lower","Upper"],
-                  [(name, vals[offset:offset+3]) for name, vals in accuracy_rows[:8]], [".2f"]*3)
-    tex_table(r"Encoder strict pairwise accuracy and 95\% cluster bootstrap confidence intervals (\%).",
-              "tab:detail_pairwise",["Model","Accuracy","Lower","Upper"],accuracy_rows[8:], [".2f"]*3)
-
+    # Figure 1: primary shared-text-component CIs; includes baselines.
+    names = N + [DISPLAY[m] for m in B]
+    yy = np.r_[Y, np.arange(15,19)]
+    fig, ax = layout(yy, names, 100, "Accuracy (%)", legend_rows=0)
+    for i,m in enumerate(L+E+B):
+        specs = [("mean_single_order_accuracy", "#4477aa", "o", -.20), ("robust_accuracy", "#2299bb", "s", .20)] if m in L else [("strict_pairwise_accuracy", "#228833" if m in E else "#a66c24", "D" if m in E else "^",0)]
+        for metric,col,mk,offset in specs:
+            q=(bc if m in B else ci).loc[(m,metric)]
+            v,lo,hi=100*q[["estimate","low95","high95"]].to_numpy(float)
+            ax.errorbar(v,yy[i]+offset,xerr=[[max(0,v-lo)],[max(0,hi-v)]],fmt=mk,color=col,capsize=2,ms=3)
+            right=hi<82
+            ax.annotate(f"{v:.1f}",(hi if right else lo,yy[i]+offset),xytext=(2 if right else -2,0),textcoords="offset points",ha="left" if right else "right",va="center",fontsize=6.5,color=col)
+    ax.axhline(8,color=".75",lw=.6); ax.axhline(14,color=".75",lw=.6)
+    save(fig,"figure1_overall_accuracy")
+    for models,metrics,source,title,key in [(L,["mean_single_order_accuracy"],ci,"LLM mean single-order","single"),(L,["robust_accuracy"],ci,"LLM order-robust","robust"),(E,["strict_pairwise_accuracy"],ci,"Encoder strict pairwise","pairwise"),(B,["strict_pairwise_accuracy"],bc,"Baseline strict pairwise","baseline")]:
+        rows=[(DISPLAY[m],100*source.loc[(m,metrics[0]),["estimate","low95","high95"]].to_numpy(float)) for m in models]
+        tex_table(title+r" accuracy and 95\% shared-text-component bootstrap intervals (\%).","tab:detail_"+key,["Model","Accuracy","Lower","Upper"],rows,[".2f"]*3)
     # Figure 2: preference strength.
     fig, ax = layout(Y, N, 100, "Judgments or pair rankings (%)", legend_rows=3)
     stacked(ax, pv, Y,
@@ -301,7 +207,7 @@ def main():
     arr = np.vstack([arr,[25,50,25],[16,48,36],[0,100,0]])
     y = np.r_[np.arange(8),np.arange(9,12)]
     names = N[:8]+["Random A/B","Random 5-label","Always A"]
-    fig, ax = layout(y,names,100,"Sentence pairs (%)")
+    fig, ax = layout(y,names,100,"Sentence pairs (%)",legend_rows=2)
     stacked(ax,arr,y,["Both correct","Exactly one correct","Neither correct"],
             ["#4477aa","#ddbb66","#bbbbbb"],100,".1f")
     ax.set_xticks([0,25,50,75,100]); ax.axhline(8,color=".75",lw=.6)
@@ -311,58 +217,23 @@ def main():
     tex_table(r"Candidate-order results (\%). B: both correct; O: exactly one correct; N: neither correct; Orig. and Inv.: marginal accuracies.",
               "tab:detail_order",["Model","B","O","N","Orig.","Inv."],
               list(zip(names,np.column_stack([arr,marg]))),[".2f"]*5)
-    # Classification transfer: export exact table values instead of a figure.
-    transfer = pd.DataFrame(
-        {
-            "model": N[8:],
-            "internal_macro_f1_pct": [train[m]["f1_macro"] * 100 for m in E],
-            "external_macro_f1_pct": [met[m]["f1_macro"] * 100 for m in E],
-            "external_accuracy_pct": [met[m]["accuracy"] * 100 for m in E],
-        }
-    )
-    transfer.to_csv(encoder_out / "classification_transfer.csv", index=False)
-    # Figure 4: marker-level context consistency.
-    frames = [
-        pairs[pairs.model == m].groupby("feature_id").correct_both.sum() for m in L
-    ] + [enc[m].groupby("feature_id").pairwise_success.sum() for m in E]
-    arr = np.array([[sum(g == 5), sum((g > 0) & (g < 5)), sum(g == 0)] for g in frames])
-    assert np.all(arr.sum(1) == 241)
-    fig, ax = layout(Y,N,241,"Number of linguistic markers")
-    stacked(ax,arr,Y,["Full (5/5)","Partial (1–4/5)","None (0/5)"],
-            ["#4477aa","#ddbb66","#bbbbbb"],241,"d")
-    ax.set_xticks([0,80,160,241]); ax.axhline(8,color=".75",lw=.6)
-    legend(fig,ax); save(fig,"figure4_contextual_consistency")
-    tex_table("Number of linguistic markers recognized in all five, one to four, or none of their contexts.",
-              "tab:detail_context",["Model","Full","Partial","None"],list(zip(N,arr)),["d"]*3)
-    # Figure 5: model/category heatmap with group means, computed before rounding.
-    pairs = pairs.merge(
-        b[["pair_id", "category"]], on="pair_id", validate="many_to_one"
-    )
-    pairs["single"] = (
-        pairs.original_correct.astype(int) + pairs.inverted_correct.astype(int)
-    ) / 2
-    mats = [
-        np.array(
-            [
-                pairs[pairs.model == m]
-                .groupby("category")[k]
-                .mean()
-                .reindex(categories)
-                for m in L
-            ]
-        ).T
-        * 100
-        for k in ["single", "correct_both"]
-    ]
-    mats.append(
-        np.array(
-            [
-                enc[m].groupby("category").pairwise_success.mean().reindex(categories)
-                for m in E
-            ]
-        ).T
-        * 100
-    )
+    # Classification transfer: all supervised approaches, no redundant accuracy column.
+    transfer=pd.DataFrame({"model":N[8:]+[DISPLAY[m] for m in B],"internal_macro_f1_pct":100*np.r_[es.internal_test_f1,bs.internal_test_f1_mean],"external_macro_f1_pct":100*np.r_[es.f1_macro,bs.f1_macro_mean]})
+    transfer.to_csv(out / "classification_transfer.csv",index=False)
+    # Figure 4: counts averaged over runs, not thresholded mean scores.
+    frames=[pairs[pairs.model==m].groupby("feature_id").correct_both.sum() for m in L]
+    arr=np.vstack([np.array([[sum(g==5),sum((g>0)&(g<5)),sum(g==0)] for g in frames]),es[["full","partial","none"]].to_numpy(),bs[["full_mean","partial_mean","none_mean"]].to_numpy()])
+    assert np.allclose(arr.sum(1),241)
+    yy=np.r_[Y,np.arange(15,19)]; names=N+[DISPLAY[m] for m in B]
+    fig,ax=layout(yy,names,241,"Number of linguistic markers",legend_rows=0)
+    stacked(ax,arr,yy,["Full","Partial","None"],["#26734d","#aa94c5","#dedede"],241,".1f")
+    ax.set_xticks([0,80,160,241]); ax.axhline(8,color=".75",lw=.6); ax.axhline(14,color=".75",lw=.6)
+    save(fig,"figure4_contextual_consistency")
+    tex_table("Mean numbers of linguistic markers recognized in all five, one to four, or no contexts.","tab:detail_context",["Model","Full","Partial","None"],list(zip(names,arr)),[".1f"]*3)
+    mats=[]
+    for metric,family,models in [("mean_single_order_accuracy","LLM",L),("order_robust_accuracy","LLM",L),("strict_pairwise_accuracy","Encoder",E),("strict_pairwise_accuracy","Baseline",B)]:
+        mat=thematic[(thematic.metric==metric)&(thematic.family==family)].pivot(index="category",columns="model_id",values="accuracy_pct").loc[categories,models].to_numpy()
+        mats.append(mat)
     # Figure 5a–c: independent single-column thematic heatmaps.
     # Short display labels only: keep canonical category names in all exports.
     category_labels = {
@@ -383,11 +254,11 @@ def main():
     row_labels = [f"{category_labels[c]} ({counts[c]})" for c in categories]
     table = pd.DataFrame({"category": categories, "n_markers": counts.values})
     means = np.column_stack([mat.mean(axis=1) for mat in mats])
-    table[["llm_single_mean", "llm_robust_mean", "encoder_pairwise_mean"]] = means
+    table[["llm_single_mean", "llm_robust_mean", "encoder_pairwise_mean", "baseline_pairwise_mean"]] = means
     cmap = plt.get_cmap("viridis")
     filenames = ["figure5a_thematic_llm_single", "figure5b_thematic_llm_robust",
-                 "figure5c_thematic_encoder"]
-    for j, (mat, names, filename) in enumerate(zip(mats, [N[:8], N[:8], N[8:]], filenames)):
+                 "figure5c_thematic_encoder", "figure5d_thematic_baseline"]
+    for j, (mat, names, filename) in enumerate(zip(mats, [N[:8], N[:8], N[8:], [DISPLAY[m] for m in B]], filenames)):
         # Rows are categories; columns are models and the group mean.
         display = np.column_stack([mat, means[:, j]])
         assert display.shape == (len(categories), len(names) + 1)
@@ -436,46 +307,25 @@ def main():
     # The numbered category key and all model-level values are retained as tables.
     tex_table("Thematic category numbers and linguistic marker counts.","tab:detail_categories",
               ["Category","Markers"],[(f"{i+1}. {c}",[int(counts[c])]) for i,c in enumerate(categories)],["d"])
-    for idx,(mat,names,title) in enumerate(zip(mats,[N[:8],N[:8],N[8:]],
-            ["LLM mean single-order","LLM order-robust","Encoder strict pairwise"])):
+    for idx,(mat,names,title) in enumerate(zip(mats,[N[:8],N[:8],N[8:],[DISPLAY[m] for m in B]],
+            ["LLM mean single-order","LLM order-robust","Encoder strict pairwise","Baseline strict pairwise"])):
         for start in range(0,len(categories),6):
             stop=min(start+6,len(categories))
             rows=list(zip(names,mat[start:stop,:].T))+[("Mean",[f"{v:.1f}" for v in means[start:stop,idx]])]
             tex_table(title+r" accuracy (\%) by thematic category (Table~\ref{tab:detail_categories}). Model values rounded to whole percentages; means computed before rounding.",
                       f"tab:detail_theme_{idx}_{start}",["Model"]+[str(i+1) for i in range(start,stop)],rows,[".0f"]*(stop-start))
     (out/"figure_details.tex").write_text("\n\n".join(appendix)+"\n",encoding="utf-8")
-    table.to_csv(comparison_out / "thematic_means.csv", index=False)
-    thematic_rows = []
-
-    for matrix, model_names, metric in zip(
-        mats,
-        [N[:8], N[:8], N[8:]],
-        [
-            "mean_single_order_accuracy",
-            "order_robust_accuracy",
-            "strict_pairwise_accuracy",
-        ],
-    ):
-        for i, category in enumerate(categories):
-            for j, model_name in enumerate(model_names):
-                thematic_rows.append(
-                    {
-                        "category": category,
-                        "n_markers": int(counts[category]),
-                        "model": model_name,
-                        "metric": metric,
-                        "accuracy_pct": matrix[i, j],
-                    }
-                )
-
-    pd.DataFrame(thematic_rows).to_csv(
-        comparison_out / "thematic_model_results.csv",
-        index=False,
-    )
-
-    print(f"Saved seven PDF/PNG figure pairs to {out}")
-    print(f"Saved classification transfer results to {encoder_out}")
-    print(f"Saved thematic recognition results to {comparison_out}")
+    (out / "caption_keys.tex").write_text(r"""% Copy the appropriate text into the existing figure captions (requires xcolor).
+% Overall: blue circles = LLM mean single-order; cyan squares = LLM order-robust;
+% green diamonds = encoder strict pairwise; ochre triangles = baseline strict pairwise.
+% Intervals: 95\% shared-text-component bootstrap, with run resampling for multiseed methods.
+% Preference: dark green = strong correct; light green = slight correct;
+% gray = no preference; salmon = slight incorrect; dark red = strong incorrect.
+% Candidate order: blue = both correct; yellow = exactly one; gray = neither.
+% Context: green = full; purple = partial; light gray = none.
+% Encoder and SVM context counts are means over ten runs.
+""",encoding="utf-8")
+    print(f"Saved eight PDF/PNG figure pairs and supporting tables to {out}")
 
 
 if __name__ == "__main__":

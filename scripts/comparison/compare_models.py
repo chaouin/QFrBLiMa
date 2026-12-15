@@ -24,7 +24,7 @@ import pandas as pd
 
 LLMS = {
     "gemini": "Gemini 3.8 Flash",
-    "claude": "Claude Opus 4.8",
+    "claude": "Opus 4.8",
     "gpt54": "GPT-5.4",
     "gemma4_12b_it": "Gemma 4 12B IT",
     "mistral_nemo_12b": "Mistral NeMo 12B Instruct",
@@ -84,9 +84,10 @@ def main():
     p.add_argument(
         "--evaluation", type=Path, default=Path("results/encoders/evaluation_multiseed")
     )
-    p.add_argument("--out", type=Path, default=Path("results/comparison/analysis"))
+    p.add_argument("--out", type=Path, default=Path("results/comparison/analysis_robustness"))
     p.add_argument("--bootstrap", type=int, default=20000)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--baseline-analysis", type=Path, default=Path("results/baselines/analysis_robustness"))
     a = p.parse_args()
     require(a.bootstrap > 0, "Bootstrap count must be positive")
     validate_hash(a.benchmark)
@@ -212,7 +213,7 @@ def main():
         record(model,name,'Encoder','strict_pairwise_accuracy',pd.Series(run_scores.mean(axis=0),index=b.index),run_scores)
     report(b,arrays,a.out / "robustness",a.bootstrap,a.seed)
     a.out.mkdir(parents=True, exist_ok=True)
-    figures_out = a.out.parent / "figures"
+    figures_out = a.out / "diagnostic_figures"
     figures_out.mkdir(parents=True, exist_ok=True)
     s = pd.DataFrame(summary)
     s.to_csv(a.out / "model_comparison.csv", index=False)
@@ -266,7 +267,7 @@ def main():
         )
         ax.invert_yaxis()
         ax.legend(loc="lower right", fontsize=8)
-        ax.grid(axis="x", alpha=0.2)
+        ax.grid(False)
     fig.tight_layout()
     for ext in ("png", "pdf"):
         fig.savefig(
@@ -296,6 +297,11 @@ def main():
             )
         ][["name", "metric", "accuracy", "ci_low", "ci_high"]].to_string(index=False)
     )
+    if (a.baseline_analysis / "baseline_marker_scores_per_seed.csv").is_file():
+        from scripts.comparison.summarize_comparison import summarize
+        summarize(a.benchmark.resolve().parent.parent, a.out, a.baseline_analysis, a.out)
+    else:
+        print("Baseline analysis absent; run summarize_comparison separately.")
     print("Saved comparison results:", a.out)
     print("Saved comparison figures:", figures_out)
 

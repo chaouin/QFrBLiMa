@@ -65,8 +65,8 @@ def main():
     a = p.parse_args()
 
     r = a.root.resolve()
-    out = a.out or r / "results/comparison/analysis"
-    encoder_out = r / "results/encoders/analysis_multiseed"
+    out = a.out or r / "results/comparison/analysis_robustness"
+    encoder_out = out / "preference_diagnostics"
 
     out.mkdir(parents=True, exist_ok=True)
     encoder_out.mkdir(parents=True, exist_ok=True)

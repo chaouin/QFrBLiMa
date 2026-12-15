@@ -1,0 +1,343 @@
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+Model & Accuracy & Lower & Upper \\
+\midrule
+Gemini 3.8 Flash & 94.69 & 90.87 & 97.67 \\
+Opus 4.8 & 84.48 & 79.95 & 88.62 \\
+GPT-5.4 & 75.89 & 70.30 & 81.47 \\
+Gemma 4 12B IT & 60.62 & 54.11 & 67.19 \\
+Mistral NeMo 12B Instruct & 53.61 & 51.31 & 56.09 \\
+Qwen3 8B & 47.63 & 45.42 & 49.83 \\
+Aya Expanse 8B & 46.60 & 44.22 & 48.97 \\
+Llama 3.1 8B Instruct & 32.74 & 29.14 & 36.35 \\
+\bottomrule
+\end{tabularx}
+\caption{LLM mean single-order accuracy and 95\% shared-text-component bootstrap intervals (\%).}
+\label{tab:detail_single}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+Model & Accuracy & Lower & Upper \\
+\midrule
+Gemini 3.8 Flash & 93.53 & 89.24 & 96.94 \\
+Opus 4.8 & 76.18 & 70.08 & 82.01 \\
+GPT-5.4 & 66.56 & 60.00 & 73.25 \\
+Gemma 4 12B IT & 48.38 & 41.23 & 55.77 \\
+Mistral NeMo 12B Instruct & 11.78 & 8.19 & 15.90 \\
+Qwen3 8B & 6.56 & 4.72 & 8.62 \\
+Aya Expanse 8B & 6.97 & 4.31 & 10.08 \\
+Llama 3.1 8B Instruct & 10.29 & 7.45 & 13.45 \\
+\bottomrule
+\end{tabularx}
+\caption{LLM order-robust accuracy and 95\% shared-text-component bootstrap intervals (\%).}
+\label{tab:detail_robust}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+Model & Accuracy & Lower & Upper \\
+\midrule
+CamemBERT & 71.25 & 66.28 & 76.11 \\
+CamemBERTv2 & 68.88 & 63.98 & 73.63 \\
+ModernCamemBERT & 68.87 & 64.32 & 73.32 \\
+RoBERTa-base & 58.42 & 53.03 & 63.73 \\
+BERT-base-cased & 58.90 & 53.90 & 63.89 \\
+\bottomrule
+\end{tabularx}
+\caption{Encoder strict pairwise accuracy and 95\% shared-text-component bootstrap intervals (\%).}
+\label{tab:detail_pairwise}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+Model & Accuracy & Lower & Upper \\
+\midrule
+Sentence length & 27.55 & 20.49 & 35.12 \\
+Regional word frequency & 79.83 & 73.73 & 85.61 \\
+Word TF-IDF SVM & 71.29 & 65.67 & 76.91 \\
+Character TF-IDF SVM & 65.15 & 58.06 & 72.11 \\
+\bottomrule
+\end{tabularx}
+\caption{Baseline strict pairwise accuracy and 95\% shared-text-component bootstrap intervals (\%).}
+\label{tab:detail_baseline}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrrrr@{}}
+\toprule
+Model & SC & LC & NP & LI & SI \\
+\midrule
+Gemini 3.8 Flash & 87.59 & 7.10 & 1.87 & 0.75 & 2.70 \\
+Opus 4.8 & 38.55 & 45.93 & 3.78 & 9.29 & 2.45 \\
+GPT-5.4 & 17.22 & 58.67 & 5.44 & 16.47 & 2.20 \\
+Gemma 4 12B IT & 20.79 & 39.83 & 11.78 & 19.59 & 8.01 \\
+Mistral NeMo 12B Instruct & 0.29 & 53.32 & 0.12 & 46.10 & 0.17 \\
+Qwen3 8B & 10.83 & 36.80 & 3.15 & 37.84 & 11.37 \\
+Aya Expanse 8B & 20.21 & 26.39 & 7.63 & 29.42 & 16.35 \\
+Llama 3.1 8B Instruct & 31.91 & 0.83 & 37.30 & 0.37 & 29.59 \\
+CamemBERT & 26.21 & 11.59 & 52.22 & 4.27 & 5.71 \\
+CamemBERTv2 & 23.31 & 12.46 & 50.94 & 6.04 & 7.24 \\
+ModernCamemBERT & 27.05 & 13.63 & 45.44 & 6.43 & 7.46 \\
+RoBERTa-base & 18.71 & 13.26 & 47.39 & 11.53 & 9.11 \\
+BERT-base-cased & 22.46 & 14.91 & 38.17 & 12.40 & 12.06 \\
+\bottomrule
+\end{tabularx}
+\caption{Preference strength (\%). SC: strong correct; LC: slight correct; NP: no preference; LI: slight incorrect; SI: strong incorrect.}
+\label{tab:detail_preference}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrrrr@{}}
+\toprule
+Model & B & O & N & Orig. & Inv. \\
+\midrule
+Gemini 3.8 Flash & 93.53 & 2.32 & 4.15 & 94.94 & 94.44 \\
+Opus 4.8 & 76.18 & 16.60 & 7.22 & 86.89 & 82.07 \\
+GPT-5.4 & 66.56 & 18.67 & 14.77 & 76.02 & 75.77 \\
+Gemma 4 12B IT & 48.38 & 24.48 & 27.14 & 60.58 & 60.66 \\
+Mistral NeMo 12B Instruct & 11.78 & 83.65 & 4.56 & 53.53 & 53.69 \\
+Qwen3 8B & 6.56 & 82.16 & 11.29 & 48.63 & 46.64 \\
+Aya Expanse 8B & 6.97 & 79.25 & 13.78 & 45.31 & 47.88 \\
+Llama 3.1 8B Instruct & 10.29 & 44.90 & 44.81 & 32.28 & 33.20 \\
+Random A/B & 25.00 & 50.00 & 25.00 & 50.00 & 50.00 \\
+Random 5-label & 16.00 & 48.00 & 36.00 & 40.00 & 40.00 \\
+Always A & 0.00 & 100.00 & 0.00 & 49.96 & 50.04 \\
+\bottomrule
+\end{tabularx}
+\caption{Candidate-order results (\%). B: both correct; O: exactly one correct; N: neither correct; Orig. and Inv.: marginal accuracies.}
+\label{tab:detail_order}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+Model & Full & Partial & None \\
+\midrule
+Gemini 3.8 Flash & 219.0 & 10.0 & 12.0 \\
+Opus 4.8 & 164.0 & 29.0 & 48.0 \\
+GPT-5.4 & 115.0 & 90.0 & 36.0 \\
+Gemma 4 12B IT & 77.0 & 77.0 & 87.0 \\
+Mistral NeMo 12B Instruct & 5.0 & 60.0 & 176.0 \\
+Qwen3 8B & 0.0 & 51.0 & 190.0 \\
+Aya Expanse 8B & 3.0 & 45.0 & 193.0 \\
+Llama 3.1 8B Instruct & 3.0 & 63.0 & 175.0 \\
+CamemBERT & 111.7 & 103.6 & 25.7 \\
+CamemBERTv2 & 108.7 & 107.3 & 25.0 \\
+ModernCamemBERT & 98.2 & 121.8 & 21.0 \\
+RoBERTa-base & 79.0 & 119.8 & 42.2 \\
+BERT-base-cased & 85.5 & 110.9 & 44.6 \\
+Sentence length & 59.0 & 15.0 & 167.0 \\
+Regional word frequency & 179.0 & 24.0 & 38.0 \\
+Word TF-IDF SVM & 138.0 & 65.0 & 38.0 \\
+Character TF-IDF SVM & 124.0 & 62.0 & 55.0 \\
+\bottomrule
+\end{tabularx}
+\caption{Mean numbers of linguistic markers recognized in all five, one to four, or no contexts.}
+\label{tab:detail_context}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Category & Markers \\
+\midrule
+1. Business, Commerce and Finance & 34 \\
+2. Construction and Tools & 22 \\
+3. Education and Social Services & 9 \\
+4. Everyday Life and Consumer Goods & 16 \\
+5. Food and Hospitality & 20 \\
+6. Health and Medicine & 16 \\
+7. Public Administration and Law & 20 \\
+8. Road Use and Safety & 8 \\
+9. Science and Nature & 30 \\
+10. Sports and Recreation & 45 \\
+11. Technology and Communications & 13 \\
+12. Transportation and Vehicles & 8 \\
+\bottomrule
+\end{tabularx}
+\caption{Thematic category numbers and linguistic marker counts.}
+\label{tab:detail_categories}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrr@{}}
+\toprule
+Model & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+Gemini 3.8 Flash & 97 & 100 & 100 & 69 & 98 & 93 \\
+Opus 4.8 & 85 & 83 & 99 & 75 & 84 & 88 \\
+GPT-5.4 & 75 & 68 & 96 & 67 & 86 & 87 \\
+Gemma 4 12B IT & 45 & 71 & 80 & 62 & 70 & 60 \\
+Mistral NeMo 12B Instruct & 52 & 51 & 63 & 53 & 63 & 49 \\
+Qwen3 8B & 44 & 51 & 50 & 52 & 47 & 48 \\
+Aya Expanse 8B & 43 & 44 & 46 & 48 & 53 & 46 \\
+Llama 3.1 8B Instruct & 26 & 37 & 39 & 50 & 45 & 38 \\
+Mean & 58.3 & 63.0 & 71.5 & 59.6 & 68.3 & 63.6 \\
+\bottomrule
+\end{tabularx}
+\caption{LLM mean single-order accuracy (\%) by thematic category (Table~\ref{tab:detail_categories}). Model values rounded to whole percentages; means computed before rounding.}
+\label{tab:detail_theme_0_0}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrr@{}}
+\toprule
+Model & 7 & 8 & 9 & 10 & 11 & 12 \\
+\midrule
+Gemini 3.8 Flash & 96 & 100 & 86 & 100 & 100 & 98 \\
+Opus 4.8 & 84 & 51 & 76 & 94 & 91 & 88 \\
+GPT-5.4 & 76 & 66 & 68 & 81 & 63 & 84 \\
+Gemma 4 12B IT & 46 & 44 & 60 & 72 & 41 & 75 \\
+Mistral NeMo 12B Instruct & 49 & 50 & 57 & 52 & 48 & 68 \\
+Qwen3 8B & 50 & 49 & 43 & 52 & 35 & 52 \\
+Aya Expanse 8B & 46 & 44 & 53 & 43 & 45 & 52 \\
+Llama 3.1 8B Instruct & 22 & 10 & 38 & 27 & 34 & 26 \\
+Mean & 58.7 & 51.7 & 60.1 & 65.1 & 57.0 & 67.8 \\
+\bottomrule
+\end{tabularx}
+\caption{LLM mean single-order accuracy (\%) by thematic category (Table~\ref{tab:detail_categories}). Model values rounded to whole percentages; means computed before rounding.}
+\label{tab:detail_theme_0_6}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrr@{}}
+\toprule
+Model & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+Gemini 3.8 Flash & 96 & 99 & 100 & 65 & 97 & 92 \\
+Opus 4.8 & 72 & 76 & 98 & 70 & 77 & 81 \\
+GPT-5.4 & 65 & 56 & 91 & 57 & 78 & 76 \\
+Gemma 4 12B IT & 32 & 54 & 69 & 50 & 61 & 45 \\
+Mistral NeMo 12B Instruct & 8 & 6 & 38 & 15 & 27 & 1 \\
+Qwen3 8B & 4 & 3 & 16 & 6 & 7 & 6 \\
+Aya Expanse 8B & 8 & 4 & 0 & 4 & 15 & 8 \\
+Llama 3.1 8B Instruct & 6 & 14 & 4 & 30 & 25 & 12 \\
+Mean & 36.3 & 39.0 & 51.9 & 37.2 & 48.4 & 40.3 \\
+\bottomrule
+\end{tabularx}
+\caption{LLM order-robust accuracy (\%) by thematic category (Table~\ref{tab:detail_categories}). Model values rounded to whole percentages; means computed before rounding.}
+\label{tab:detail_theme_1_0}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrr@{}}
+\toprule
+Model & 7 & 8 & 9 & 10 & 11 & 12 \\
+\midrule
+Gemini 3.8 Flash & 94 & 100 & 84 & 100 & 100 & 95 \\
+Opus 4.8 & 77 & 28 & 63 & 88 & 82 & 88 \\
+GPT-5.4 & 68 & 42 & 56 & 76 & 54 & 72 \\
+Gemma 4 12B IT & 38 & 10 & 48 & 66 & 28 & 52 \\
+Mistral NeMo 12B Instruct & 2 & 0 & 21 & 8 & 0 & 35 \\
+Qwen3 8B & 6 & 0 & 9 & 10 & 2 & 8 \\
+Aya Expanse 8B & 0 & 5 & 17 & 2 & 6 & 18 \\
+Llama 3.1 8B Instruct & 3 & 2 & 7 & 7 & 5 & 12 \\
+Mean & 36.0 & 23.4 & 38.0 & 44.6 & 34.4 & 47.5 \\
+\bottomrule
+\end{tabularx}
+\caption{LLM order-robust accuracy (\%) by thematic category (Table~\ref{tab:detail_categories}). Model values rounded to whole percentages; means computed before rounding.}
+\label{tab:detail_theme_1_6}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrr@{}}
+\toprule
+Model & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+CamemBERT & 77 & 71 & 77 & 72 & 78 & 70 \\
+CamemBERTv2 & 74 & 78 & 92 & 53 & 66 & 56 \\
+ModernCamemBERT & 78 & 71 & 93 & 64 & 61 & 50 \\
+RoBERTa-base & 55 & 42 & 71 & 48 & 40 & 52 \\
+BERT-base-cased & 63 & 54 & 73 & 49 & 48 & 42 \\
+Mean & 69.4 & 63.3 & 81.2 & 57.2 & 58.6 & 54.0 \\
+\bottomrule
+\end{tabularx}
+\caption{Encoder strict pairwise accuracy (\%) by thematic category (Table~\ref{tab:detail_categories}). Model values rounded to whole percentages; means computed before rounding.}
+\label{tab:detail_theme_2_0}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrr@{}}
+\toprule
+Model & 7 & 8 & 9 & 10 & 11 & 12 \\
+\midrule
+CamemBERT & 65 & 53 & 50 & 79 & 84 & 76 \\
+CamemBERTv2 & 64 & 75 & 53 & 75 & 84 & 65 \\
+ModernCamemBERT & 75 & 66 & 56 & 71 & 81 & 73 \\
+RoBERTa-base & 66 & 35 & 63 & 70 & 87 & 58 \\
+BERT-base-cased & 55 & 51 & 59 & 65 & 84 & 57 \\
+Mean & 65.1 & 56.0 & 56.1 & 72.1 & 84.1 & 65.7 \\
+\bottomrule
+\end{tabularx}
+\caption{Encoder strict pairwise accuracy (\%) by thematic category (Table~\ref{tab:detail_categories}). Model values rounded to whole percentages; means computed before rounding.}
+\label{tab:detail_theme_2_6}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrr@{}}
+\toprule
+Model & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+Sentence length & 17 & 38 & 4 & 30 & 20 & 25 \\
+Regional word frequency & 74 & 75 & 100 & 84 & 94 & 62 \\
+Word TF-IDF SVM & 81 & 70 & 91 & 71 & 75 & 56 \\
+Character TF-IDF SVM & 76 & 70 & 89 & 54 & 62 & 55 \\
+Mean & 62.2 & 63.2 & 71.1 & 59.7 & 62.8 & 49.7 \\
+\bottomrule
+\end{tabularx}
+\caption{Baseline strict pairwise accuracy (\%) by thematic category (Table~\ref{tab:detail_categories}). Model values rounded to whole percentages; means computed before rounding.}
+\label{tab:detail_theme_3_0}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrr@{}}
+\toprule
+Model & 7 & 8 & 9 & 10 & 11 & 12 \\
+\midrule
+Sentence length & 53 & 0 & 28 & 18 & 68 & 38 \\
+Regional word frequency & 52 & 100 & 79 & 88 & 92 & 72 \\
+Word TF-IDF SVM & 54 & 88 & 66 & 76 & 77 & 42 \\
+Character TF-IDF SVM & 66 & 38 & 55 & 62 & 95 & 60 \\
+Mean & 56.2 & 56.2 & 56.8 & 61.2 & 83.1 & 53.1 \\
+\bottomrule
+\end{tabularx}
+\caption{Baseline strict pairwise accuracy (\%) by thematic category (Table~\ref{tab:detail_categories}). Model values rounded to whole percentages; means computed before rounding.}
+\label{tab:detail_theme_3_6}
+\end{table}

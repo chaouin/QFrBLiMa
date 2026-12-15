@@ -7,11 +7,12 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import Rectangle, Patch
 
-NAMES = dict(zip(['gemini','claude','gpt54','gemma4_12b_it','mistral_nemo_12b','qwen3_8b','aya_expanse_8b','llama31_8b','camembert','camembertv2','moderncamembert','roberta_base','bert_base_cased'], ['Gemini 3.8 Flash','Claude Opus 4.8','GPT-5.4','Gemma 4 12B IT','Mistral NeMo 12B Instruct','Qwen3 8B','Aya Expanse 8B','Llama 3.1 8B Instruct','CamemBERT','CamemBERTv2','ModernCamemBERT','RoBERTa-base','BERT-base-cased']))
+NAMES = dict(zip(['gemini','claude','gpt54','gemma4_12b_it','mistral_nemo_12b','qwen3_8b','aya_expanse_8b','llama31_8b','camembert','camembertv2','moderncamembert','roberta_base','bert_base_cased'], ['Gemini 3.8 Flash','Opus 4.8','GPT-5.4','Gemma 4 12B IT','Mistral NeMo 12B Instruct','Qwen3 8B','Aya Expanse 8B','Llama 3.1 8B Instruct','CamemBERT','CamemBERTv2','ModernCamemBERT','RoBERTa-base','BERT-base-cased']))
 
-def plot(path, columns, title, output):
+def plot(path, columns, title, output, family):
     a,b,d,p = columns
     df = pd.read_csv(path)
+    df = df[df.design.eq("shared_text_component") & df.family.eq(family)]
     present = set(df[a]) | set(df[b])
     models = [m for m in NAMES if m in present]
     assert set(models) == present
@@ -69,9 +70,9 @@ def plot(path, columns, title, output):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--llms',type=Path,default=Path('results/llms/analysis/pairwise_cluster_permutation_holm.csv'))
-    parser.add_argument('--encoders',type=Path,default=Path('results/encoders/analysis/pairwise_comparisons.csv'))
-    parser.add_argument('--out',type=Path,default=Path('results/comparison/figures'))
+    parser.add_argument('--llms',type=Path,default=Path('results/llms/analysis_robustness/robustness/robustness_comparisons.csv'))
+    parser.add_argument('--encoders',type=Path,default=Path('results/encoders/analysis_multiseed_robustness/robustness/robustness_comparisons.csv'))
+    parser.add_argument('--out',type=Path,default=Path('results/comparison/figures_robustness'))
     args=parser.parse_args(); args.out.mkdir(parents=True,exist_ok=True)
-    plot(args.llms,('model_1','model_2','delta_robust','holm_p'),'LLMs — Order-robust accuracy',args.out/'figure6_llm_statistical_comparisons')
-    plot(args.encoders,('model_a','model_b','delta_a_minus_b','p_holm'),'Encoders — Strict pairwise accuracy',args.out/'figure7_encoder_statistical_comparisons')
+    plot(args.llms,('model_a','model_b','delta','p_holm'),'LLMs — Order-robust accuracy',args.out/'figure6_llm_statistical_comparisons','between_llms')
+    plot(args.encoders,('model_a','model_b','delta','p_holm'),'Encoders — Strict pairwise accuracy',args.out/'figure7_encoder_statistical_comparisons','between_encoders')
