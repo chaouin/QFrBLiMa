@@ -11,11 +11,10 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import confusion_matrix, f1_score
 
+ROOT = Path(os.environ.get("QFR_TEST_ROOT", Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(ROOT))
 from scripts.comparison import compare_models as comparison
 from scripts.encoders import analyze_classifiers as analysis
-
-ROOT = Path(os.environ.get("QFR_TEST_ROOT", Path(__file__).resolve().parents[1]))
-sys.path.insert(0, str(ROOT / "scripts" / "encoders"))
 
 
 class StatisticalTests(unittest.TestCase):
@@ -81,7 +80,7 @@ class StatisticalTests(unittest.TestCase):
 class ReleasedResultsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.evaluation = ROOT / "results/encoders/evaluation"
+        cls.evaluation = ROOT / "results/encoders/evaluation_multiseed"
         cls.training = ROOT / "results/encoders/training"
 
     def test_training_configurations_and_checkpoints(self):
@@ -104,8 +103,9 @@ class ReleasedResultsTests(unittest.TestCase):
                 cfg = analysis.read_json(folder / "run_config.json")
                 self.assertEqual({k: cfg[k] for k in expected}, expected)
                 history = pd.read_csv(folder / "history.csv")
-                val = analysis.read_json(folder / "val_metrics.json")
-                test = analysis.read_json(folder / "test_metrics.json")
+                evaluation = self.evaluation / f"{model}_seed42"
+                val = analysis.read_json(evaluation / "val_metrics.json")
+                test = analysis.read_json(evaluation / "test_metrics.json")
                 best = history.loc[history.val_f1_macro.idxmax()]
                 self.assertEqual(int(best.epoch), val["best_epoch"])
                 self.assertEqual(val["best_epoch"], test["best_epoch"])
@@ -116,10 +116,27 @@ class ReleasedResultsTests(unittest.TestCase):
                     np.testing.assert_array_equal(cm.sum(axis=1), [n // 2, n // 2])
                     self.assertAlmostEqual(np.trace(cm) / n, metrics["accuracy"])
 
-    def test_prediction_metrics(self):
+    def test_multiseed_internal_metrics(self):
         for model in analysis.MODELS:
-            with self.subTest(model=model):
-                folder = self.evaluation / model
+            for seed in range(42, 52):
+                with self.subTest(model=model, seed=seed):
+                    folder = self.evaluation / f"{model}_seed{seed}"
+                    val = analysis.read_json(folder / "val_metrics.json")
+                    test = analysis.read_json(folder / "test_metrics.json")
+                    self.assertEqual(val["best_epoch"], test["best_epoch"])
+                    self.assertIn(val["best_epoch"], (1, 2, 3))
+                    for metrics, n in [(val, 93768), (test, 93428)]:
+                        cm = np.asarray(metrics["confusion_matrix_rows_true_0_1"])
+                        self.assertEqual(metrics["n"], n)
+                        np.testing.assert_array_equal(cm.sum(axis=1), [n // 2, n // 2])
+                        self.assertAlmostEqual(np.trace(cm) / n, metrics["accuracy"])
+                        denom = cm.sum(axis=0) + cm.sum(axis=1)
+                        self.assertAlmostEqual(np.mean(2 * cm.diagonal() / denom), metrics["f1_macro"])
+
+    def test_prediction_metrics(self):
+        for model, seed in ((m, s) for m in analysis.MODELS for s in range(42, 52)):
+            with self.subTest(model=model, seed=seed):
+                folder = self.evaluation / f"{model}_seed{seed}"
                 d = comparison.load(folder / "paired_predictions.csv")
                 m = analysis.read_json(folder / "overall_metrics.json")
                 self.assertEqual(len(d), 1205)
@@ -169,10 +186,11 @@ class ReleasedResultsTests(unittest.TestCase):
         path = ROOT / "data/qfrblima.csv"
         b = comparison.load(path)
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        for model in analysis.MODELS:
-            with self.subTest(model=model):
-                folder = self.evaluation / model
+        for model, seed in ((m, s) for m in analysis.MODELS for s in range(42, 52)):
+            with self.subTest(model=model, seed=seed):
+                folder = self.evaluation / f"{model}_seed{seed}"
                 d = comparison.load(folder / "paired_predictions.csv")
+                self.assertEqual(analysis.read_json(folder / "evaluation_complete.json"), {"encoder": model, "training_seed": seed, "benchmark_sha256": digest})
                 comparison.align(d, b, model)
                 for col in ("text_FI", "text_FQ"):
                     self.assertTrue(d[col].equals(b[col]))

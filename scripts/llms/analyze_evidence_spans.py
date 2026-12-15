@@ -114,7 +114,7 @@ def main():
     p.add_argument("--benchmark", type=Path, default=Path("data/qfrblima.csv"))
     p.add_argument("--predictions", type=Path, default=Path("results/llms/predictions"))
     p.add_argument(
-        "--out", type=Path, default=Path("results/llms/analysis/evidence_spans")
+        "--out", type=Path, default=Path("results/llms/analysis_robustness/evidence_spans")
     )
     p.add_argument("--bootstrap",type=int,default=20000)
     p.add_argument("--seed",type=int,default=42)

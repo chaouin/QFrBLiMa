@@ -1,6 +1,6 @@
 # QFrBLiMa: a Quebec French Benchmark of Regional Linguistic Markers
 
-**QFrBLiMa** is a contrastive benchmark designed to evaluate language models' ability to recognize documented regional associations of linguistic markers in **Quebec French (QFr)** and **Metropolitan French (MFr)**. We evaluate two widely used classification strategies: zero-shot prompting of large language models (LLMs) and supervised fine-tuning of BERT-family classifiers.
+**QFrBLiMa** is a contrastive benchmark designed to evaluate language models' ability to recognize documented regional associations of linguistic markers in **Quebec French (QFr)** and **Metropolitan French (MFr)**. We evaluate two widely used classification strategies: zero-shot prompting of large language models (LLMs) and supervised fine-tuning of BERT-family classifiers, contextualized by four classical supervised baselines.
 
 Unlike grammatical minimal-pair benchmarks, QFrBLiMa evaluates **regional linguistic recognition rather than grammatical acceptability**. Both sentence variants may be grammatically correct.
 
@@ -23,11 +23,16 @@ A linguistic marker consists of two lexical or terminological variants with the 
 | Sentence pairs | 1,205 |
 | Contexts per linguistic marker | 5 |
 | Thematic categories | 12 |
-| Evaluation | Zero-shot LLM judgment and supervised encoder scoring |
+| Evaluation | Zero-shot LLM judgment and supervised encoder/baseline scoring |
 | Candidate orders | Original and inverted (LLMs only) |
-| Models evaluated | 8 LLMs and 5 encoder classifiers |
+| Models evaluated | 8 LLMs, 5 encoder architectures and 4 baselines |
 | LLM judgments | 19,280 |
-| Encoder pair rankings | 6,025 |
+| Encoder runs | 50 (10 seeds per architecture) |
+| Encoder pair rankings | 60,250 |
+| Baseline runs | 22 |
+| Baseline pair rankings | 26,510 |
+| Terminological concepts | 157 |
+| Shared-text components | 154 |
 | Source | OQLF Grand dictionnaire terminologique |
 | License | CC BY-NC-SA 4.0 |
 
@@ -108,6 +113,12 @@ The linguistic markers are grouped into 12 mutually exclusive thematic categorie
 
 The benchmark reflects documented regional linguistic associations rather than exclusive geographic usage. The constructed sentences were not independently validated by external annotators for naturalness, semantic equivalence or sense disambiguation.
 
+### Benchmark checks and corpus corroboration
+
+The [structural audit](results/validation/structure/) found no structural issues. Of 1,205 pairs, 791 differ only in the targeted variants after normalization and masking; the remaining 414 were reviewed by the benchmark author for intended adjustments. Literal matching identified both variants in 1,172 pairs; the author-reviewed alias and agreement inventory extends this to all 1,205. Nine intentional orthographic reuses yield 1,196 unique normalized ordered pairs. These checks are not independent annotation or validation of semantic equivalence.
+
+The [Leipzig corpus analysis](results/validation/leipzig/source_filtered/) compares Canadian and French web collections from 2011 (one million sentences each). Of 241 linguistic markers, 50 have the expected relative frequency direction, five the reverse direction, 109 insufficient evidence, 74 no attestation and three nested forms requiring review. These counts remain unchanged after deduplication, balancing, removal of shared sentences and exclusion of specified source domains (OQLF, TERMIUM Plus and Radio-Canada). This is partial, descriptive corroboration of surface-form associations, not sense-disambiguated validation. Corpus country labels are not speaker provenance. Raw corpus concordances are not redistributed.
+
 The source data and extraction code are available in [`data/`](data/) and [`scripts/benchmark/extract_oqlf_markers.py`](scripts/benchmark/extract_oqlf_markers.py).
 
 ## Evaluation Method
@@ -158,9 +169,9 @@ The separate corpus contains 938,484 examples across six genres, balanced betwee
 | Test | 93,428 |
 | Total | 938,484 |
 
-The classifiers were trained for three epochs with seed 42, AdamW, a learning rate of 2e-5, linear scheduling with a warmup ratio of 0.06, an effective batch size of 32, a maximum sequence length of 128 and weight decay of 0.01.
+The classifiers were trained for three epochs with seeds 42–51, AdamW, a learning rate of 2e-5, linear scheduling with a warmup ratio of 0.06, an effective batch size of 32, a maximum sequence length of 128 and weight decay of 0.01.
 
-Checkpoints were selected using validation macro-F1 (epoch 2 for ModernCamemBERT and epoch 3 for the other four models).
+Checkpoints were selected separately for each run using validation macro-F1. The historical seed-42 training configurations and histories are retained; validation and test metrics for all 50 runs are released.
 
 See [`data/training_corpus/README.md`](data/training_corpus/README.md) for source provenance, construction instructions, aggregate statistics and reconstruction limitations.
 
@@ -173,7 +184,7 @@ We evaluated **eight LLMs** (three API-based and five open-weight models) using 
 | Model | Mean single-order accuracy | Order-robust accuracy |
 | --- | ---: | ---: |
 | Gemini 3.8 Flash | 94.69% | 93.53% |
-| Claude Opus 4.8 | 84.48% | 76.18% |
+| Opus 4.8 | 84.48% | 76.18% |
 | GPT-5.4 | 75.89% | 66.56% |
 | Gemma 4 12B IT | 60.62% | 48.38% |
 | Mistral NeMo 12B Instruct | 53.61% | 11.78% |
@@ -181,21 +192,34 @@ We evaluated **eight LLMs** (three API-based and five open-weight models) using 
 | Aya Expanse 8B | 46.60% | 6.97% |
 | Llama 3.1 8B Instruct | 32.74% | 10.29% |
 
-Mean single-order accuracy averages accuracy across the two candidate presentations. Predictions and analyses are available in [`results/llms/predictions`](results/llms/predictions/) and [`results/llms/analysis`](results/llms/analysis/).
+Mean single-order accuracy averages accuracy across the two candidate presentations. Predictions and analyses are available in [`results/llms/predictions`](results/llms/predictions/) and [`results/llms/analysis_robustness`](results/llms/analysis_robustness/).
 
 ### Supervised encoders
 
-The five fine-tuned classifiers are available on Hugging Face. Each model card documents training, evaluation and intended use.
+The five previously released fine-tuned classifiers are available on Hugging Face. The table below reports averages across ten training seeds, not the performance of a single released checkpoint.
 
-| Model | Internal test macro-F1 | QFrBLiMa sentence accuracy | QFrBLiMa sentence macro-F1 | Strict pairwise accuracy (95% CI) |
-| --- | ---: | ---: | ---: | ---: |
-| [CamemBERT](https://huggingface.co/chaouin/qfrblima-camembert) | 97.56% | 59.38% | 59.20% | 72.45% (67.97–76.68%) |
-| [CamemBERTv2](https://huggingface.co/chaouin/qfrblima-camembertv2) | 97.07% | 57.39% | 54.89% | 70.37% (65.73–74.85%) |
-| [ModernCamemBERT](https://huggingface.co/chaouin/qfrblima-moderncamembert) | 97.09% | 56.97% | 53.24% | 69.38% (64.98–73.61%) |
-| [BERT-base-cased](https://huggingface.co/chaouin/qfrblima-bert-base-cased) | 95.45% | 53.78% | 52.44% | 58.01% (52.78–63.07%) |
-| [RoBERTa-base](https://huggingface.co/chaouin/qfrblima-roberta-base) | 96.36% | 54.27% | 53.68% | 59.67% (54.94–64.32%) |
+| Model | Internal test macro-F1 | QFrBLiMa sentence macro-F1 | Strict pairwise accuracy (95% CI) |
+| --- | ---: | ---: | ---: |
+| [CamemBERT](https://huggingface.co/chaouin/qfrblima-camembert) | 97.56% | 58.41% | 71.25% (66.28%–76.11%) |
+| [CamemBERTv2](https://huggingface.co/chaouin/qfrblima-camembertv2) | 97.11% | 54.37% | 68.88% (63.98%–73.63%) |
+| [ModernCamemBERT](https://huggingface.co/chaouin/qfrblima-moderncamembert) | 97.15% | 54.27% | 68.87% (64.32%–73.32%) |
+| [BERT-base-cased](https://huggingface.co/chaouin/qfrblima-bert-base-cased) | 95.52% | 53.08% | 58.90% (53.90%–63.89%) |
+| [RoBERTa-base](https://huggingface.co/chaouin/qfrblima-roberta-base) | 96.35% | 53.21% | 58.42% (53.03%–63.73%) |
 
 Internal training results, external predictions and statistical analyses are available in [`results/encoders/`](results/encoders/). See also the [results documentation](results/README.md) for the organization of released predictions and generated outputs.
+
+### Classical baselines
+
+Four supervised baselines use the separate regional classification corpus: sentence length, regional word frequency, word-level TF-IDF SVM and character-level TF-IDF SVM. The two deterministic methods have one run each; the SVMs have ten runs each (seeds 42–51). Strict pairwise accuracy uses the same higher-QFr-score criterion as the encoders.
+
+| Baseline | Runs | Internal test macro-F1 | Strict pairwise accuracy (95% CI) |
+| --- | ---: | ---: | ---: |
+| Sentence length | 1 | 50.53% | 27.55% (20.49%–35.12%) |
+| Regional word frequency | 1 | 79.93% | 79.83% (73.73%–85.61%) |
+| Word tfidf svm | 10 | 86.83% | 71.29% (65.67%–76.91%) |
+| Char tfidf svm | 10 | 92.15% | 65.15% (58.06%–72.11%) |
+
+The regional word-frequency baseline numerically exceeds all five encoders in strict pairwise accuracy despite lower internal classification performance. Its advantage over CamemBERT is not significant after Holm correction under the primary component-level design. See [`results/baselines/`](results/baselines/) for predictions, hyperparameter selection records and statistical analyses.
 
 ### Preference Strength and Threshold Sensitivity
 
@@ -207,7 +231,7 @@ The preference-strength analysis distinguishes five outcomes:
 - Slight incorrect preference
 - Strong incorrect preference
 
-For LLMs, these categories follow the returned preference labels and candidate correctness, using both candidate orders (2,410 judgments per model).
+For LLMs, these categories follow the returned preference labels and candidate correctness, using both candidate orders (2,410 judgments per model). Encoder distributions pool 12,050 pair/run observations per architecture; these are not independent pairs.
 
 For encoders, preference strength is derived from the score margin Δ, defined as the QFr score assigned to the QFr sentence minus the QFr score assigned to the MFr sentence.
 
@@ -225,9 +249,9 @@ Sensitivity analysis evaluates 24 valid combinations of no-preference thresholds
 
 The complete results are available in:
 
-- [`preference_strength.csv`](results/comparison/analysis/preference_strength.csv): main preference-strength distributions.
-- [`preference_threshold_sensitivity.csv`](results/encoders/analysis/preference_threshold_sensitivity.csv): results across all 24 threshold combinations for each encoder.
-- [`encoder_margin_distribution.csv`](results/encoders/analysis/encoder_margin_distribution.csv): descriptive statistics of absolute encoder score margins.
+- [`preference_strength.csv`](results/comparison/analysis_robustness/preference_strength.csv): main preference-strength distributions.
+- [`preference_threshold_sensitivity.csv`](results/comparison/analysis_robustness/preference_diagnostics/preference_threshold_sensitivity.csv): results across all 24 threshold combinations for each encoder.
+- [`encoder_margin_distribution.csv`](results/comparison/analysis_robustness/preference_diagnostics/encoder_margin_distribution.csv): descriptive statistics of absolute encoder score margins.
 
 Explicit LLM equivalence and limited encoder score separation are distinct outcomes. These categories describe preference strength rather than calibrated confidence. Threshold selection does not affect the primary recognition accuracy metrics.
 
@@ -239,13 +263,13 @@ Contextual consistency measures recognition across the five contexts associated 
 - **Partial recognition:** one to four successful contexts.
 - **No recognition:** zero successful contexts.
 
-Success is defined by order-robust correctness for LLMs and strict pairwise ranking for encoders.
+Success is defined by order-robust correctness for LLMs and strict pairwise ranking for encoders and baselines. Contextual consistency counts are computed separately for each run before averaging across seeds.
 
-Thematic recognition is evaluated across the 12 thematic categories. Individual model accuracies weight constituent sentence pairs equally, while group-level means average the evaluated models within each strategy.
+Thematic recognition is evaluated across the 12 thematic categories. Individual model accuracies weight constituent sentence pairs equally, while group-level means average the evaluated architectures or methods equally after averaging their runs.
 
-The complete thematic results are available in [`thematic_model_results.csv`](results/comparison/analysis/thematic_model_results.csv) and [`thematic_means.csv`](results/comparison/analysis/thematic_means.csv).
+The complete thematic results are available in [`thematic_model_results.csv`](results/comparison/analysis_robustness/thematic_model_results.csv) and [`thematic_means.csv`](results/comparison/analysis_robustness/thematic_means.csv).
 
-Complementary coverage measures the number of sentence pairs successfully recognized by at least one model within each strategy. This analysis does not represent deployable ensemble performance.
+Complementary coverage is descriptive. A pair is covered by the LLM strategy if at least one of the eight models succeeds in both orders. For the encoder strategy, one seed is selected uniformly and independently per architecture. If p(m,i) is the observed success proportion of architecture m on pair i, expected coverage is 1 − product over m of (1 − p(m,i)). This averages over all 10^5 checkpoint combinations without creating an ensemble. Baselines are not included. Expected coverage is 93.19% for both strategies, 4.57% for LLMs only, 1.63% for encoders only and 0.61% for neither. See [`complementary_coverage.csv`](results/comparison/analysis_robustness/complementary_coverage.csv).
 
 ### Evidence Span Identification and Attribution
 
@@ -268,26 +292,24 @@ Matching uses Unicode NFKC normalization, case folding and punctuation-insensiti
 
 The complete results are available in:
 
-- [`evidence_span_metrics.csv`](results/llms/analysis/evidence_spans/evidence_span_metrics.csv): aggregate metrics and counts for each LLM.
-- [`evidence_span_judgments.csv`](results/llms/analysis/evidence_spans/evidence_span_judgments.csv): individual outcomes for all 19,280 judgments.
+- [`evidence_span_metrics.csv`](results/llms/analysis_robustness/evidence_spans/evidence_span_metrics.csv): aggregate metrics and counts for each LLM.
+- [`evidence_span_judgments.csv`](results/llms/analysis_robustness/evidence_spans/evidence_span_judgments.csv): individual outcomes for all 19,280 judgments.
 
 Automatic evidence-span matching does not establish the semantic validity or faithfulness of model rationales.
 
 ### Statistical analysis
 
-Confidence intervals use 20,000 bootstrap replicates clustered by linguistic marker, retaining all five contexts and both candidate orders where applicable.
+The primary analysis uses 154 shared-text components of concepts connected by shared normalized candidate sentences. This accounts for observed text reuse without guaranteeing independence between components. Five designs are reported: marker (241 clusters), concept (157), shared-text component (154), unique-pair concept and unique-pair component (1,196 pairs after deterministic deduplication).
 
-Within-strategy comparisons use paired marker-level sign-flip permutation tests (20,000 permutations), with Holm correction applied separately across 28 LLM order-robust comparisons and ten encoder strict pairwise comparisons.
+Pointwise 95% percentile intervals use 20,000 bootstrap replicates. Estimates remain pair-weighted; cluster sums are divided by sampled cluster sizes (or eligible counts for conditional metrics). Both candidate orders stay together. For multi-seed methods, training runs are resampled independently of clusters. Model comparisons share cluster draws but independently resample each model's runs. Single-run methods have no estimated run variance.
 
-Exact paired McNemar tests compare original and inverted marginal accuracy, with Holm correction across the eight LLMs. These supplementary tests do not account for within-marker dependence.
+Two-sided cluster sign-flip tests use 20,000 permutations, conditional on the observed runs and assuming exchangeability under the null. Holm correction is applied separately by design and comparison family, including 28 LLM comparisons, ten encoder comparisons and 20 encoder–baseline comparisons. These p-values do not jointly account for training-run variability; crossed bootstrap intervals do. Historical marker-level and seed-level tests are retained as diagnostics. Original/inverted marginal and candidate-position comparisons are treated separately. All statistical analyses use seed 42.
 
-The analysis uses seed 42.
-
-The LLM and encoder protocols differ in their inputs and decision rules. Cross-strategy comparisons are descriptive rather than tests of equivalent performance measures.
+LLM and supervised scoring protocols differ, so no LLM–supervised significance tests are reported. Thematic comparisons are descriptive.
 
 Under independent uniform binary guesses without ties or equivalence responses, chance accuracy is 50% for a single presentation or pairwise ordering and 25% for correctness in both LLM presentations. Independent uniform five-label guessing yields 40% single-order accuracy and 16% order-robust accuracy.
 
-For detailed findings and discussion, please refer to the accompanying paper (preprint forthcoming).
+For detailed findings and discussion, please refer to the accompanying [preprint](https://doi.org/10.48550/arXiv.2611.41884); this repository includes extended experiments that may postdate the preprint.
 
 ## Reproducing the Results
 
@@ -304,127 +326,68 @@ pip install -r requirements.txt
 
 The released predictions and evaluation metrics allow the analyses and manuscript figures to be reproduced without API keys, model checkpoints, a GPU or access to the supervised training corpus.
 
-### LLM analysis
+### Reproduce analyses from saved predictions
 
-To regenerate the randomized candidate presentations:
-
-```bash
-python scripts/llms/prepare.py
-```
-
-The released candidate-order manifests can be used directly when reproducing the historical analyses.
-
-Reproduce the analyses using the released model predictions:
+Run from the repository root. These commands do not perform inference or training. The full bootstrap and permutation analyses can be computationally intensive; use a CPU compute node on shared HPC systems.
 
 ```bash
 python scripts/llms/analyze.py \
-  --benchmark data/qfrblima.csv \
-  --predictions results/llms/predictions \
-  --out results/llms/analysis \
-  --bootstrap 20000 \
-  --permutations 20000 \
-  --seed 42
-```
+  --out results/llms/analysis_robustness \
+  --bootstrap 20000 --permutations 20000 --seed 42
 
-This script validates the original and inverted predictions and computes recognition accuracy, paired outcomes, cluster-bootstrap confidence intervals, statistical comparisons, contextual consistency, thematic results and shared errors.
-
-For new model evaluations, see [`scripts/llms/evaluate.py`](scripts/llms/evaluate.py), [`configs/models.yaml`](configs/models.yaml), and [`slurm/`](slurm/). The documented checkpoint revisions were recovered from available metadata; the identity of the historically loaded checkpoint files could not be independently verified. Historical API SDK versions are unavailable.
-
-### Encoder analysis and cross-family comparison
-
-The released results can be analyzed without checkpoints, a GPU or API access. In the active virtual environment, install the analysis dependencies if needed:
-
-```bash
-python -m pip install numpy pandas scipy scikit-learn matplotlib PyYAML
-```
-
-From the repository root:
-
-```bash
-python scripts/encoders/analyze_classifiers.py \
-  --benchmark data/qfrblima.csv \
-  --evaluation results/encoders/evaluation \
-  --training results/encoders/training \
-  --out results/encoders/analysis \
-  --bootstrap 20000 \
-  --permutations 20000 \
-  --seed 42
-
-python scripts/comparison/compare_models.py \
-  --benchmark data/qfrblima.csv \
-  --predictions results/llms/predictions \
-  --evaluation results/encoders/evaluation \
-  --out results/comparison/analysis \
-  --bootstrap 20000 \
-  --seed 42
-```
-
-### Preference-strength analysis
-
-Reproduce the preference-strength distributions, threshold sensitivity analysis and encoder margin statistics:
-
-```bash
-python -m scripts.comparison.analyze_preference_strength
-```
-
-The combined preference distribution is saved in [`results/comparison/analysis/`](results/comparison/analysis/); encoder threshold sensitivity and margin statistics are saved in [`results/encoders/analysis/`](results/encoders/analysis/).
-
-### Evidence-span analysis
-
-Reproduce the evidence-span metrics and individual judgment outcomes:
-
-```bash
 python scripts/llms/analyze_evidence_spans.py \
-  --benchmark data/qfrblima.csv \
-  --predictions results/llms/predictions \
-  --out results/llms/analysis/evidence_spans
+  --out results/llms/analysis_robustness/evidence_spans \
+  --bootstrap 20000 --seed 42
+
+python scripts/encoders/analyze_classifiers.py \
+  --evaluation results/encoders/evaluation_multiseed \
+  --out results/encoders/analysis_multiseed_robustness \
+  --bootstrap 20000 --permutations 20000 --seed 42
+
+python scripts/baselines/analyze_baselines.py \
+  --baseline-root results/baselines/evaluation_multiseed \
+  --encoder-root results/encoders/evaluation_multiseed \
+  --out results/baselines/analysis_robustness \
+  --bootstrap 20000 --permutations 20000 --seed 42
+
+python -m scripts.comparison.analyze_preference_strength \
+  --evaluation results/encoders/evaluation_multiseed \
+  --out results/comparison/analysis_robustness \
+  --bootstrap 20000 --seed 42
+
+python -m scripts.comparison.compare_models \
+  --evaluation results/encoders/evaluation_multiseed \
+  --out results/comparison/analysis_robustness \
+  --bootstrap 20000 --seed 42
 ```
 
-The generated CSV files reproduce the evidence-span results reported in the accompanying paper.
+For new LLM evaluations, see [`scripts/llms/evaluate.py`](scripts/llms/evaluate.py), [`configs/models.yaml`](configs/models.yaml), and [`slurm/`](slurm/). The released candidate-order manifests preserve the historical presentations. The documented checkpoint revisions were recovered from available metadata; the identity of historically loaded checkpoint files could not be independently verified. Historical API SDK versions are unavailable.
 
-### Manuscript figures
+### Reproduce figures and aggregate comparisons
 
-After generating the main analyses and preference-strength results, reproduce all five manuscript figures:
+With the released aggregate CSV files, the following commands suffice; there is no need to rerun the bootstrap or permutation analyses.
 
 ```bash
+python -m scripts.comparison.summarize_comparison
 python -m scripts.comparison.plot_figures
+python -m scripts.comparison.plot_statistical_comparisons
 ```
 
-This script generates PDF and PNG versions of the following figures:
+The ten figures are saved under [`results/comparison/figures_robustness/`](results/comparison/figures_robustness/). Only vector PDFs are retained in the repository; PNG copies can be generated locally. The directory also contains LaTeX tables and classification-transfer results. Thematic and complementary-coverage tables are in [`results/comparison/analysis_robustness/`](results/comparison/analysis_robustness/).
 
-| Figure | Filename |
-| --- | --- |
-| Figure 1 — Overall recognition accuracy | `figure1_overall_accuracy` |
-| Figure 2 — Preference strength | `figure2_preference_strength` |
-| Figure 3 — Candidate-order sensitivity | `figure3_candidate_order` |
-| Figure 4 — Contextual consistency | `figure4_contextual_consistency` |
-| Figure 5 — Thematic recognition | `figure5_thematic_recognition` |
+### Leipzig corpus corroboration
 
-The figures are saved in [`results/comparison/figures/`](results/comparison/figures/). The thematic tables are saved in [`results/comparison/analysis/`](results/comparison/analysis/), and `classification_transfer.csv` in [`results/encoders/analysis/`](results/encoders/analysis/). The thematic model table contains 252 individual model/category/metric results; group means are reported separately in `thematic_means.csv`.
-
-The analysis scripts and manuscript plotting script are separated so that statistical analyses can be reproduced independently of figure generation.
-
-### Complete manuscript analysis pipeline
-
-To regenerate the main manuscript analysis directory from the released experimental results, run:
+Obtain the `fra-ca_web_2011_1M.tar.gz` and `fra-fr_web_2011_1M.tar.gz` collections separately from the Leipzig Corpora Collection. The archive hashes and provenance are in the released summary. Use a local output directory because the script also generates corpus excerpts and source inventories that are not redistributed.
 
 ```bash
-python scripts/llms/analyze.py \
-  --benchmark data/qfrblima.csv \
-  --predictions results/llms/predictions \
-  --out results/llms/analysis \
-  --bootstrap 20000 \
-  --permutations 20000 \
-  --seed 42
-
-python -m scripts.comparison.analyze_preference_strength
-
-python scripts/llms/analyze_evidence_spans.py
-
-python -m scripts.comparison.plot_figures
+python scripts/validation/validate_leipzig.py \
+  --ca-archive /path/to/fra-ca_web_2011_1M.tar.gz \
+  --fr-archive /path/to/fra-fr_web_2011_1M.tar.gz \
+  --out local_validation/leipzig \
+  --exclude-domain oqlf.gouv.qc.ca \
+  --exclude-domain termiumplus.gc.ca \
+  --exclude-domain radio-canada.ca
 ```
-
-These commands do not perform model inference or fine-tuning. Encoder-specific statistical analyses and cross-strategy comparison outputs can be regenerated separately using the commands provided above.
 
 ### Using the released classifiers
 
@@ -512,9 +475,6 @@ QFrBLiMa/
 ├── data/
 │   ├── qfrblima.csv
 │   ├── domain_to_broad_category.csv
-│   ├── id_mapping.csv
-│   ├── raw/
-│   ├── intermediate/
 │   ├── manifests/
 │   └── training_corpus/
 ├── qfrblima/
@@ -522,25 +482,18 @@ QFrBLiMa/
 │   ├── benchmark/
 │   ├── llms/
 │   ├── encoders/
-│   │   └── corpus/
-│   └── comparison/
+│   ├── baselines/
+│   ├── comparison/
+│   ├── validation/
+│   └── statistical_robustness.py
 ├── results/
-│   ├── llms/
-│   │   ├── predictions/
-│   │   └── analysis/
-│   │       └── evidence_spans/
-│   ├── encoders/
-│   │   ├── training/
-│   │   ├── evaluation/
-│   │   └── analysis/
-│   └── comparison/
-│       ├── analysis/
-│       └── figures/
+│   ├── llms/{predictions,analysis_robustness}/
+│   ├── encoders/{training,evaluation_multiseed,analysis_multiseed_robustness}/
+│   ├── baselines/{evaluation_multiseed,analysis_robustness}/
+│   ├── comparison/{analysis_robustness,figures_robustness}/
+│   └── validation/{structure,leipzig/source_filtered}/
 ├── slurm/
-│   ├── llms/
-│   └── encoders/
 ├── tests/
-├── pyproject.toml
 ├── requirements*.txt
 ├── LICENSE.txt
 └── README.md
@@ -560,7 +513,7 @@ Preference strength and encoder score margins are not calibrated confidence meas
 
 The thematic categories contain unequal numbers of linguistic markers. Thematic comparisons are descriptive and should not be interpreted as statistically established domain-level differences.
 
-The benchmark and classifiers are intended for research, not for inferring a person's origin or identity. Exact reconstruction of the supervised corpus and historical source versions has not been fully verified. See the data and model availability statement below.
+The benchmark and classifiers are intended for research, not for inferring a person's origin or identity. Exact reconstruction of the supervised corpus and historical source versions has not been fully verified. The Leipzig analysis measures surface forms without sense disambiguation or inflection expansion; sparse attestation and source dependence limit its interpretation. See the data and model availability statement below.
 
 ## Data and Model Availability
 
@@ -577,7 +530,7 @@ The benchmark and fine-tuned classifiers are also available through the [QFrBLiM
 If you use QFrBLiMa in your research, please cite the associated paper:
 *QFrBLiMa: a Quebec French Benchmark of Regional Linguistic Markers.*
 
-A BibTeX citation and preprint link will be added once the preprint is publicly available.
+Preprint: [arXiv:2611.41884](https://doi.org/10.48550/arXiv.2611.41884).
 
 ## License
 

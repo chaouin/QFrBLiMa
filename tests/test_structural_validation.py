@@ -8,7 +8,7 @@ audit=importlib.util.module_from_spec(spec); spec.loader.exec_module(audit)
 
 class AuditTests(unittest.TestCase):
     def row(self,a,b,ma,mb):
-        return dict(pair_id='X_P01',feature_id='X',domaine='test',text_FI=a,text_FQ=b,marker_FI=ma,marker_FQ=mb)
+        return dict(pair_id='X_P01',feature_id='X',domaine='test',text_FI=a,text_FQ=b,marker_FI=ma,marker_FQ=mb,concept_id='TEST_CONCEPT_001')
     def test_simple(self):
         self.assertEqual(audit.audit_pair(self.row('Un puzzle.','Un casse-tête.','puzzle','casse-tête'))['status'],'variant_only')
     def test_agreement(self):
@@ -16,7 +16,7 @@ class AuditTests(unittest.TestCase):
     def test_apostrophe(self):
         self.assertEqual(audit.audit_pair(self.row('Un menu.','Un repas d\'hôte.','menu','repas d’hôte'))['status'],'variant_only')
     def test_missing(self):
-        self.assertEqual(audit.audit_pair(self.row('Des puzzles.','Des jeux.','puzzle','jeu'))['status'],'missing_literal_variant')
+        self.assertEqual(audit.audit_pair(self.row('Des puzzles.','Des jeux.','puzzle','jeu'))['status'],'missing_adjusted_variant')
     def test_extra(self):
         self.assertEqual(audit.audit_pair(self.row('Un puzzle arrive lundi.','Un jeu arrive mardi.','puzzle','jeu'))['status'],'other_residual_edits')
     def test_ambiguous(self):

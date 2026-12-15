@@ -33,3 +33,9 @@ results/validation/exploratory/
 
 # Reproducible raster figures
 results/**/*.png
+
+# Test caches and local artifacts
+.pytest_cache/
+.ipynb_checkpoints/
+/local_validation/
+/checkpoints/
