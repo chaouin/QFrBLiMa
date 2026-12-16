@@ -9,6 +9,10 @@ are recorded, never silently repaired or counted as valid judgments.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import importlib.metadata
+import platform
+from datetime import datetime, timezone
 import json
 import os
 import sys
@@ -51,6 +55,27 @@ PROVIDERS = {
 }
 
 
+def utc_now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def versions():
+    result = {"python": platform.python_version()}
+    for name in ("torch", "transformers", "openai", "google-genai", "anthropic", "pandas"):
+        try:
+            result[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            pass
+    return result
+
+
+def response_metadata(response):
+    return {
+        "response_id": getattr(response, "id", None) or getattr(response, "response_id", None),
+        "response_model": getattr(response, "model", None) or getattr(response, "model_version", None),
+    }
+
+
 def append(path, rec):
     with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -87,6 +112,21 @@ def guarded_config(out, a, benchmark_sha):
         "gemini_thinking_level": a.thinking_level if a.model == "gemini" else None,
     }
 
+    if a.run_id is not None:
+        cfg.update({
+            "run_id": a.run_id,
+            "placement_seed": a.seed,
+            "inference_seed": None,
+            "decoding": "greedy" if PROVIDERS[a.model] in ("local", "gemma") else "provider_default",
+            "temperature_override": None,
+            "limit": a.limit,
+            "offline": a.offline,
+            "versions": versions(),
+            "protocol_file_sha256": digest(Path(sys.modules[load_benchmark.__module__].__file__)),
+            "system_prompt_sha256": hashlib.sha256(SYSTEM_PROMPT.encode("utf-8")).hexdigest(),
+            "evaluation_script_sha256": digest(Path(__file__)),
+        })
+
     path = out / "run_config.json"
 
     if path.exists() and json.loads(path.read_text(encoding="utf-8")) != cfg:
@@ -122,6 +162,7 @@ def make_caller(a):
                 },
                 max_output_tokens=a.max_new_tokens,
             )
+            a.response_meta = response_metadata(r)
             if not r.output_text:
                 raise RuntimeError("OpenAI output_text empty")
             return r.output_text
@@ -150,6 +191,7 @@ def make_caller(a):
                     max_output_tokens=a.max_new_tokens,
                 ),
             )
+            a.response_meta = response_metadata(r)
             if not r.text:
                 raise RuntimeError("Gemini response empty")
             return r.text
@@ -170,6 +212,7 @@ def make_caller(a):
                 messages=[{"role": "user", "content": user_prompt(jobs)}],
                 output_config={"format": {"type": "json_schema", "schema": schema()}},
             )
+            a.response_meta = response_metadata(r)
             return "\n".join(
                 part.text for part in r.content if getattr(part, "type", None) == "text"
             ).strip()
@@ -257,6 +300,10 @@ def make_caller(a):
     return call
 
 
+class IncompleteResults(RuntimeError):
+    pass
+
+
 def run_order(a, jobs, call):
     folder = a.out / a.model / jobs[0]["phase"]
     folder.mkdir(parents=True, exist_ok=True)
@@ -280,6 +327,9 @@ def run_order(a, jobs, call):
         parsed = None
         error = ""
         for attempt in range(1, a.max_retries + 1):
+            # Do not associate a previous attempt's raw response with a new failure.
+            raw = ""
+            a.response_meta = {}
             try:
                 raw = call(batch)
                 parsed = validate_response(raw, batch)
@@ -295,6 +345,8 @@ def run_order(a, jobs, call):
                         "attempt": attempt,
                         "error": error,
                         "raw_response": raw,
+                        "timestamp_utc": utc_now(),
+                        **a.response_meta,
                     },
                 )
                 if attempt < a.max_retries:
@@ -334,6 +386,14 @@ def run_order(a, jobs, call):
                 "phase": j["phase"],
                 "error": error if parsed is None else "",
             }
+            if a.run_id is not None:
+                rec.update({
+                    "run_id": a.run_id,
+                    "timestamp_utc": utc_now(),
+                    "marker_FQ": a.markers[j["pair_id"]]["marker_FQ"],
+                    "marker_FI": a.markers[j["pair_id"]]["marker_FI"],
+                    **a.response_meta,
+                })
             append(path, rec)
         if a.sleep_seconds:
             time.sleep(a.sleep_seconds)
@@ -344,7 +404,7 @@ def run_order(a, jobs, call):
     df.to_csv(folder / "results.csv", index=False)
     print(f"{folder}: {len(df)} rows, {int(df.valid.sum())} valid", flush=True)
     if len(df) != len(all_jobs) or not df.valid.astype(bool).all():
-        raise RuntimeError(
+        raise IncompleteResults(
             f"Incomplete/invalid results in {folder}; see attempts.jsonl"
         )
 
@@ -352,7 +412,8 @@ def run_order(a, jobs, call):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--benchmark", type=Path, default=Path("data/qfrblima.csv"))
-    p.add_argument("--out", type=Path, default=Path("results/llms/predictions"))
+    p.add_argument("--out", type=Path, default=None, help="Prediction root; run_NN is appended when --run-id is set")
+    p.add_argument("--run-id", type=int, choices=range(1, 11), help="Independent inference repetition (1–10), NOT a random seed")
     p.add_argument("--model", choices=sorted(ALIASES), required=True)
     p.add_argument(
         "--checkpoint",
@@ -360,7 +421,7 @@ def main():
         help="EXACT API ID or HF model ID / local checkpoint path",
     )
     p.add_argument("--order", choices=["original", "inverted", "both"], default="both")
-    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--placement-seed", "--seed", dest="seed", type=int, default=42, help="Candidate placement only; fixed at 42 for multi-run evaluation")
     p.add_argument("--max-new-tokens", type=int, default=768)
     p.add_argument("--claude-max-tokens", type=int, default=768)
     p.add_argument("--thinking-level", choices=["low", "medium", "high"], default="low")
@@ -386,6 +447,16 @@ def main():
         help="Do not overwrite; errors need audited recovery",
     )
     a = p.parse_args()
+    if a.run_id is not None and a.seed != 42:
+        p.error("Multi-run evaluation requires placement seed 42")
+    if a.out is None:
+        a.out = Path("results/llms/predictions_multirun" if a.run_id is not None else "results/llms/predictions")
+    if a.run_id is not None:
+        if a.out.resolve() == Path("results/llms/predictions").resolve():
+            p.error("Use a separate root for repetitions; preserve historical predictions")
+        if a.limit is not None and a.out.resolve() == Path("results/llms/predictions_multirun").resolve():
+            p.error("Pilot runs require a separate --out root")
+        a.out = a.out / f"run_{a.run_id:02d}"
     if a.batch_size < 1:
         p.error("--batch-size must be at least 1")
     if a.model != "claude" and a.batch_size != 1:
@@ -396,14 +467,38 @@ def main():
         )
     df = load_benchmark(a.benchmark, strict=a.limit is None)
     main, inv = make_jobs(df, a.seed)
+    a.markers = df.set_index("pair_id")[["marker_FQ", "marker_FI"]].to_dict("index")
     folder = a.out / a.model
     folder.mkdir(parents=True, exist_ok=True)
-    guarded_config(folder, a, digest(a.benchmark))
-    call = make_caller(a)
-    if a.order in ("original", "both"):
-        run_order(a, main, call)
-    if a.order in ("inverted", "both"):
-        run_order(a, inv, call)
+    # Linux/macOS advisory lock: never run two writers for one model/run.
+    import fcntl
+    with (folder / ".evaluation.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError(f"An evaluation already holds the lock: {folder}")
+        guarded_config(folder, a, digest(a.benchmark))
+        a.response_meta = {}
+        if a.run_id is not None:
+            append(folder / "sessions.jsonl", {"event": "start", "timestamp_utc": utc_now(), "order": a.order, "host": platform.node()})
+        try:
+            call = make_caller(a)
+            # Record both orders even if the first finishes with invalid judgments.
+            failures = []
+            for order, jobs in (("original", main), ("inverted", inv)):
+                if a.order not in (order, "both"):
+                    continue
+                try:
+                    run_order(a, jobs, call)
+                except IncompleteResults as exc:
+                    failures.append(str(exc))
+                    if a.run_id is None:
+                        raise
+            if failures:
+                raise IncompleteResults("; ".join(failures))
+        finally:
+            if a.run_id is not None:
+                append(folder / "sessions.jsonl", {"event": "end", "timestamp_utc": utc_now(), "order": a.order})
 
 
 if __name__ == "__main__":
