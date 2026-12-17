@@ -1,4 +1,5 @@
 import argparse
+import json
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
@@ -9,6 +10,9 @@ from matplotlib.patches import Rectangle, Patch
 
 NAMES = dict(zip(['gemini','claude','gpt54','gemma4_12b_it','mistral_nemo_12b','qwen3_8b','aya_expanse_8b','llama31_8b','camembert','camembertv2','moderncamembert','roberta_base','bert_base_cased'], ['Gemini 3.8 Flash','Opus 4.8','GPT-5.4','Gemma 4 12B IT','Mistral NeMo 12B Instruct','Qwen3 8B','Aya Expanse 8B','Llama 3.1 8B Instruct','CamemBERT','CamemBERTv2','ModernCamemBERT','RoBERTa-base','BERT-base-cased']))
 
+def n_expected(family):
+    return 8 if family=="between_llms" else 5
+
 def plot(path, columns, title, output, family):
     a,b,d,p = columns
     df = pd.read_csv(path)
@@ -16,6 +20,7 @@ def plot(path, columns, title, output, family):
     present = set(df[a]) | set(df[b])
     models = [m for m in NAMES if m in present]
     assert set(models) == present
+    assert n_expected(family)==len(models), "Incomplete pairwise comparisons"
     n = len(models)
     values = {}
     for _,r in df.iterrows():
@@ -70,9 +75,17 @@ def plot(path, columns, title, output, family):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--llms',type=Path,default=Path('results/llms/analysis_robustness/robustness/robustness_comparisons.csv'))
+    parser.add_argument('--llms',type=Path,default=None)
     parser.add_argument('--encoders',type=Path,default=Path('results/encoders/analysis_multiseed_robustness/robustness/robustness_comparisons.csv'))
-    parser.add_argument('--out',type=Path,default=Path('results/comparison/figures_robustness'))
-    args=parser.parse_args(); args.out.mkdir(parents=True,exist_ok=True)
+    parser.add_argument('--out',type=Path,default=None)
+    parser.add_argument('--mode',choices=['strict','recovered'],default='strict')
+    args=parser.parse_args()
+    args.llms=args.llms or Path('results/llms/analysis_multirun_robustness')/args.mode/'robustness/robustness_comparisons.csv'
+    args.out=args.out or Path('results/comparison/figures_multirun_robustness')/args.mode
+    manifest=json.loads((args.llms.parents[2]/'analysis_manifest.json').read_text())
+    assert len(manifest['models'])==8 and args.llms.parents[1].name==args.mode
+    args.out.mkdir(parents=True,exist_ok=True)
     plot(args.llms,('model_a','model_b','delta','p_holm'),'LLMs — Order-robust accuracy',args.out/'figure6_llm_statistical_comparisons','between_llms')
     plot(args.encoders,('model_a','model_b','delta','p_holm'),'Encoders — Strict pairwise accuracy',args.out/'figure7_encoder_statistical_comparisons','between_encoders')
+
+    (args.out/"statistical_figure_config.json").write_text(json.dumps(dict(mode=args.mode,llm_runs=manifest["runs"],p_values="conditional on observed runs; Holm-adjusted by family and design"),indent=2)+"\n")

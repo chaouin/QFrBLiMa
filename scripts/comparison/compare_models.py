@@ -13,7 +13,9 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.statistical_robustness import report, validate_hash, benchmark_frame
-from scripts.statistical_robustness import bootstrap
+from scripts.statistical_robustness import bootstrap, design
+from scripts.llms.multirun_inputs import add_args, load_inputs
+from scripts.llms.analyze_multirun import make_pairs
 
 import matplotlib
 
@@ -79,19 +81,19 @@ def interval(values, n, seed):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--benchmark", type=Path, default=Path("data/qfrblima.csv"))
-    p.add_argument("--predictions", type=Path, default=Path("results/llms/predictions"))
-    p.add_argument(
-        "--evaluation", type=Path, default=Path("results/encoders/evaluation_multiseed")
-    )
-    p.add_argument("--out", type=Path, default=Path("results/comparison/analysis_robustness"))
-    p.add_argument("--bootstrap", type=int, default=20000)
-    p.add_argument("--seed", type=int, default=42)
+    add_args(p, "results/comparison/analysis_multirun_robustness")
+    p.add_argument("--evaluation", type=Path, default=Path("results/encoders/evaluation_multiseed"))
     p.add_argument("--baseline-analysis", type=Path, default=Path("results/baselines/analysis_robustness"))
+    p.add_argument("--mode", choices=["strict", "recovered"], default="strict")
     a = p.parse_args()
     require(a.bootstrap > 0, "Bootstrap count must be positive")
     validate_hash(a.benchmark)
-    b = load(a.benchmark)
+    require(set(a.models)==set(LLMS), "Comparison requires all eight LLMs")
+    raw_b, inputs, manifest = load_inputs(a)
+    a.out = a.out / a.mode
+    b = raw_b.set_index("pair_id")
+    components, _ = design(raw_b)
+    cluster_labels = components.component_id
     arrays = {}
     require(
         len(b) == 1205
@@ -108,7 +110,7 @@ def main():
         m = data.groupby("feature_id").score.mean()
         run_array=np.atleast_2d(score.to_numpy(float)) if runs is None else np.asarray(runs,float)
         arrays[model,metric]=run_array
-        low,high,_=bootstrap(run_array,b.feature_id,a.bootstrap,a.seed)
+        low,high,_=bootstrap(run_array,cluster_labels,a.bootstrap,a.seed)
         meta = dict(model=model, name=name, family=family, metric=metric)
         summary.append(
             dict(
@@ -134,57 +136,13 @@ def main():
         pairs.append(data.reset_index().assign(**meta))
 
     for model, name in LLMS.items():
-        orders = []
-        for order in ("original", "inverted"):
-            folder=a.predictions / model / order
-            recovered=folder / "results_recovered.csv"
-            d = load(recovered if recovered.is_file() else folder / "results.csv")
-            align(d, b, f"{model}/{order}")
-            truth = d.true_fq_position
-            require(truth.isin(["A", "B"]).all(), f"{model}: invalid truth position")
-            require(
-                d.candidate_a.equals(b.text_FQ.where(truth.eq("A"), b.text_FI))
-                and d.candidate_b.equals(b.text_FQ.where(truth.eq("B"), b.text_FI)),
-                f"{model}/{order}: candidate mismatch",
-            )
-            valid = bool_col(d, "valid")
-            require(valid.all(),f"{model}/{order}: invalid outputs")
-            pred = d.overall_preference.map(lambda x: x if x=="EQUIVALENT" else x.split("_")[0])
-            require(d.overall_preference.isin(["EQUIVALENT","A_MUCH_MORE_FQ","A_SLIGHTLY_MORE_FQ","B_MUCH_MORE_FQ","B_SLIGHTLY_MORE_FQ"]).all(),f"{model}: invalid preference")
-            require(
-                pred[valid].isin(["A", "B", "EQUIVALENT"]).all(),
-                f"{model}: invalid prediction",
-            )
-            correct = valid & pred.eq(truth)
-            require(
-                correct.equals(bool_col(d, "correct")),
-                f"{model}/{order}: correct flag mismatch",
-            )
-            orders.append((truth, correct, d))
-        (t1, c1, d1), (t2, c2, d2) = orders
-        require(
-            t1.ne(t2).all()
-            and d1.candidate_a.equals(d2.candidate_b)
-            and d1.candidate_b.equals(d2.candidate_a)
-            and d2.original_judgment_id.equals(d1.judgment_id),
-            f"{model}: orders not inverted",
-        )
-        robust = c1 & c2
-        if "correct_both_orders" in d2:
-            require(
-                robust.equals(bool_col(d2, "correct_both_orders")),
-                f"{model}: robust flag mismatch",
-            )
-        record(model, name, "LLM", "original_accuracy", c1)
-        record(model, name, "LLM", "inverted_accuracy", c2)
-        record(
-            model,
-            name,
-            "LLM",
-            "mean_single_order_accuracy",
-            (c1.astype(float) + c2.astype(float)) / 2,
-        )
-        record(model, name, "LLM", "robust_accuracy", robust)
+        parts = [make_pairs(raw_b, inputs[model,r,"original"], inputs[model,r,"inverted"], a.mode) for r in a.runs]
+        for metric, col in [("original_accuracy","original_correct"),
+                            ("inverted_accuracy","inverted_correct"),
+                            ("mean_single_order_accuracy","single_order_mean"),
+                            ("robust_accuracy","correct_both")]:
+            scores = np.stack([x[col].to_numpy(float) for x in parts])
+            record(model, name, "LLM", metric, pd.Series(scores.mean(axis=0),index=b.index), scores)
     for model, name in ENCODERS.items():
         run_scores=[]
         for seed in range(42,52):
@@ -193,6 +151,8 @@ def main():
             m = json.loads((folder / "overall_metrics.json").read_text())
             require(m["benchmark_sha256"] == digest, f"{model}: benchmark SHA-256 mismatch")
             d = load(folder / "paired_predictions.csv")
+            require(set(d.index)==set(b.index),f"{folder}: pair IDs mismatch")
+            d = d.loc[b.index]
             align(d, b, model)
             for col in ("text_FI", "text_FQ"):
                 require(d[col].equals(b[col]), f"{model}: {col} mismatch")
@@ -211,7 +171,7 @@ def main():
             run_scores.append(correct.to_numpy(float))
         run_scores=np.stack(run_scores)
         record(model,name,'Encoder','strict_pairwise_accuracy',pd.Series(run_scores.mean(axis=0),index=b.index),run_scores)
-    report(b,arrays,a.out / "robustness",a.bootstrap,a.seed)
+    report(raw_b,arrays,a.out / "robustness",a.bootstrap,a.seed)
     a.out.mkdir(parents=True, exist_ok=True)
     figures_out = a.out / "diagnostic_figures"
     figures_out.mkdir(parents=True, exist_ok=True)
@@ -280,10 +240,12 @@ def main():
         benchmark_sha256=digest,
         bootstrap=a.bootstrap,
         seed=a.seed,
-        cluster="feature_id",
-        ci="pointwise crossed seed-marker bootstrap for encoders; marker bootstrap for LLMs",
+        cluster="shared_text_component",
+        mode=a.mode, llm_runs=a.runs, encoder_seeds=list(range(42,52)),
+        llm_input_manifest=manifest,
+        ci="pointwise crossed run and shared-text-component bootstrap for both families",
         cross_family_tests=False,
-        notes="Different protocols; descriptive comparison only. Equivalent and score ties count as failures; invalid predictions are rejected. LLM mean averages two binary outcomes; robust requires both. Encoder scores are independently computed.",
+        notes="Different protocols; descriptive comparison only. Equivalent and score ties count as failures; invalid predictions count as failures. LLM mean averages two binary outcomes; robust requires both. Encoder scores are independently computed.",
     )
     (a.out / "comparison_config.json").write_text(json.dumps(config, indent=2) + "\n")
     print(

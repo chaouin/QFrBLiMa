@@ -61,6 +61,18 @@ plt.rcParams.update(
 Y = np.r_[np.arange(8), np.arange(9, 14)]
 
 
+def contextual_counts(pairs, models, runs):
+    """Classify each marker within each run before taking expected counts."""
+    rows=[]
+    for m in models:
+        g=pairs[pairs.model==m].groupby(["run_id","feature_id"]).correct_both.agg(["sum","size"])
+        if set(g.index.get_level_values("run_id"))!=set(runs) or not g["size"].eq(5).all():
+            raise ValueError(f"{m}: incomplete contexts")
+        totals=g["sum"]
+        rows.append([sum(totals==5)/len(runs),sum((totals>0)&(totals<5))/len(runs),sum(totals==0)/len(runs)])
+    return np.array(rows)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
@@ -70,15 +82,26 @@ def main():
     p.add_argument("--encoder", type=Path)
     p.add_argument("--baseline", type=Path)
     p.add_argument("--llm", type=Path)
+    p.add_argument("--mode",choices=["strict","recovered"],default="strict")
     a = p.parse_args()
 
     r = a.root.resolve()
 
-    src = a.llm or r / "results/llms/analysis_robustness"
-    comparison_out = a.comparison or r / "results/comparison/analysis_robustness"
+    src = a.llm or r / "results/llms/analysis_multirun_robustness" / a.mode
+    comparison_out = a.comparison or r / "results/comparison/analysis_multirun_robustness" / a.mode
     encoder_out = a.encoder or r / "results/encoders/analysis_multiseed_robustness"
     baseline_out = a.baseline or r / "results/baselines/analysis_robustness"
-    out = a.out or r / "results/comparison/figures_robustness"
+    out = a.out or r / "results/comparison/figures_multirun_robustness" / a.mode
+    cfg=json.loads((comparison_out/"comparison_config.json").read_text())
+    pcfg=json.loads((comparison_out/"preference_config.json").read_text())
+    lcfg=json.loads((src.parent/"analysis_manifest.json").read_text())
+    runs=cfg["llm_runs"]
+    # Source fingerprints guard against mixing old, new, and recovered analyses.
+    def fingerprint(m):
+        return sorted((x["model"],x["run_id"],x["order"],x["raw_sha256"],x["analysis_input_sha256"]) for x in m["sources"])
+    assert cfg["mode"]==pcfg["mode"]==a.mode and pcfg["llm_runs"]==lcfg["runs"]==runs
+    assert fingerprint(cfg["llm_input_manifest"])==fingerprint(pcfg["llm_input_manifest"])==fingerprint(lcfg)
+    assert cfg["benchmark_sha256"]==lcfg["benchmark_sha256"]
     summarize(r, comparison_out, baseline_out, comparison_out)
 
     out.mkdir(parents=True, exist_ok=True)
@@ -153,6 +176,11 @@ def main():
 
     overall = pd.read_csv(src / "overall.csv").set_index("model").loc[L]
     pairs = pd.read_csv(src / "paired_observations.csv")
+    assert set(pairs["mode"])=={a.mode} and set(pairs.run_id)==set(runs)
+    assert not pairs.duplicated(["model","run_id","pair_id"]).any()
+    assert len(pairs)==8*len(runs)*1205 and set(pairs.model)==set(L)
+    assert overall.n_runs.eq(len(runs)).all()
+    assert pairs.groupby(["model","run_id"]).size().eq(1205).all()
     ci = pd.read_csv(comparison_out / "robustness/robustness_ci.csv")
     ci = ci[ci.design.eq("shared_text_component")].set_index(["model", "metric"])
     bc = pd.read_csv(baseline_out / "robustness/robustness_ci.csv")
@@ -171,15 +199,16 @@ def main():
         "no_preference",
         "slight_incorrect",
         "strong_incorrect",
+        "invalid",
     ]
     pv = pref[[c + "_pct" for c in pc]].to_numpy()
     assert np.allclose(pv.sum(1), 100) and np.array_equal(
-        pref.n.to_numpy(), [2410] * 8 + [12050] * 5
+        pref.n.to_numpy(), [2410*len(runs)] * 8 + [12050] * 5
     )
     # Figure 1: primary shared-text-component CIs; includes baselines.
     names = N + [DISPLAY[m] for m in B]
     yy = np.r_[Y, np.arange(15,19)]
-    fig, ax = layout(yy, names, 100, "Accuracy (%)", legend_rows=0)
+    fig, ax = layout(yy, names, 100, "Accuracy (%)", legend_rows=2)
     for i,m in enumerate(L+E+B):
         specs = [("mean_single_order_accuracy", "#4477aa", "o", -.20), ("robust_accuracy", "#2299bb", "s", .20)] if m in L else [("strict_pairwise_accuracy", "#228833" if m in E else "#a66c24", "D" if m in E else "^",0)]
         for metric,col,mk,offset in specs:
@@ -189,6 +218,17 @@ def main():
             right=hi<82
             ax.annotate(f"{v:.1f}",(hi if right else lo,yy[i]+offset),xytext=(2 if right else -2,0),textcoords="offset points",ha="left" if right else "right",va="center",fontsize=6.5,color=col)
     ax.axhline(8,color=".75",lw=.6); ax.axhline(14,color=".75",lw=.6)
+    legend_handles = [
+        Line2D([], [], color=col, marker=marker, linestyle="-",
+               linewidth=1.2, markersize=4, label=label)
+        for col, marker, label in [
+            ("#4477aa", "o", "LLM mean single-order"),
+            ("#2299bb", "s", "LLM order-robust"),
+            ("#228833", "D", "Encoder strict pairwise"),
+            ("#a66c24", "^", "Baseline strict pairwise"),
+        ]
+    ]
+    legend(fig, ax, ncol=2, handles=legend_handles)
     save(fig,"figure1_overall_accuracy")
     for models,metrics,source,title,key in [(L,["mean_single_order_accuracy"],ci,"LLM mean single-order","single"),(L,["robust_accuracy"],ci,"LLM order-robust","robust"),(E,["strict_pairwise_accuracy"],ci,"Encoder strict pairwise","pairwise"),(B,["strict_pairwise_accuracy"],bc,"Baseline strict pairwise","baseline")]:
         rows=[(DISPLAY[m],100*source.loc[(m,metrics[0]),["estimate","low95","high95"]].to_numpy(float)) for m in models]
@@ -196,12 +236,12 @@ def main():
     # Figure 2: preference strength.
     fig, ax = layout(Y, N, 100, "Judgments or pair rankings (%)", legend_rows=3)
     stacked(ax, pv, Y,
-            ["Strong correct", "Slight correct", "No preference", "Slight incorrect", "Strong incorrect"],
-            ["#26734d", "#a6d4ae", "#c4c4c4", "#efaa91", "#ae3434"], 100, ".1f")
+            ["Strong correct", "Slight correct", "No preference", "Slight incorrect", "Strong incorrect", "Invalid"],
+            ["#26734d", "#a6d4ae", "#c4c4c4", "#efaa91", "#ae3434", "#555555"], 100, ".1f")
     ax.set_xticks([0,25,50,75,100]); ax.axhline(8,color=".75",lw=.6)
     legend(fig, ax); save(fig,"figure2_preference_strength")
-    tex_table(r"Preference strength (\%). SC: strong correct; LC: slight correct; NP: no preference; LI: slight incorrect; SI: strong incorrect.",
-              "tab:detail_preference", ["Model","SC","LC","NP","LI","SI"],list(zip(N,pv)),[".2f"]*5)
+    tex_table(r"Preference strength (\%). SC: strong correct; LC: slight correct; NP: no preference; LI: slight incorrect; SI: strong incorrect; Inv.: invalid.",
+              "tab:detail_preference", ["Model","SC","LC","NP","LI","SI","Inv."],list(zip(N,pv)),[".2f"]*6)
     # Figure 3: paired-order outcomes. Marginal accuracies remain in appendix.
     arr = overall[["correct_both", "correct_one", "incorrect_both"]].to_numpy()*100
     arr = np.vstack([arr,[25,50,25],[16,48,36],[0,100,0]])
@@ -221,8 +261,8 @@ def main():
     transfer=pd.DataFrame({"model":N[8:]+[DISPLAY[m] for m in B],"internal_macro_f1_pct":100*np.r_[es.internal_test_f1,bs.internal_test_f1_mean],"external_macro_f1_pct":100*np.r_[es.f1_macro,bs.f1_macro_mean]})
     transfer.to_csv(out / "classification_transfer.csv",index=False)
     # Figure 4: counts averaged over runs, not thresholded mean scores.
-    frames=[pairs[pairs.model==m].groupby("feature_id").correct_both.sum() for m in L]
-    arr=np.vstack([np.array([[sum(g==5),sum((g>0)&(g<5)),sum(g==0)] for g in frames]),es[["full","partial","none"]].to_numpy(),bs[["full_mean","partial_mean","none_mean"]].to_numpy()])
+    llm_context=contextual_counts(pairs,L,runs)
+    arr=np.vstack([llm_context,es[["full","partial","none"]].to_numpy(),bs[["full_mean","partial_mean","none_mean"]].to_numpy()])
     assert np.allclose(arr.sum(1),241)
     yy=np.r_[Y,np.arange(15,19)]; names=N+[DISPLAY[m] for m in B]
     fig,ax=layout(yy,names,241,"Number of linguistic markers",legend_rows=0)
@@ -320,11 +360,14 @@ def main():
 % green diamonds = encoder strict pairwise; ochre triangles = baseline strict pairwise.
 % Intervals: 95\% shared-text-component bootstrap, with run resampling for multiseed methods.
 % Preference: dark green = strong correct; light green = slight correct;
-% gray = no preference; salmon = slight incorrect; dark red = strong incorrect.
+% gray = no preference; salmon = slight incorrect; dark red = strong incorrect; charcoal = invalid.
 % Candidate order: blue = both correct; yellow = exactly one; gray = neither.
 % Context: green = full; purple = partial; light gray = none.
-% Encoder and SVM context counts are means over ten runs.
+% LLM, encoder and SVM context counts are averaged over their observed repetitions/checkpoints.
+% Invalid judgments count as failures in recognition; preference distribution reports them separately.
 """,encoding="utf-8")
+    pd.DataFrame(arr,index=N+[DISPLAY[m] for m in B],columns=["full","partial","none"]).rename_axis("model").to_csv(out/"contextual_consistency.csv")
+    (out/"figure_config.json").write_text(json.dumps(dict(mode=a.mode,llm_runs=runs,encoder_seeds=list(range(42,52)),primary_design="shared_text_component"),indent=2)+"\n")
     print(f"Saved eight PDF/PNG figure pairs and supporting tables to {out}")
 
 

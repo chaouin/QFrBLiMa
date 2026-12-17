@@ -17,7 +17,8 @@ import json
 import numpy as np
 import pandas as pd
 
-from scripts.llms.analyze import LABELS, MODELS, load_benchmark, read_valid
+from scripts.llms.analyze import LABELS, MODELS
+from scripts.llms.multirun_inputs import add_args, load_inputs, save_manifest
 
 ENCODERS = {
     "camembert": "CamemBERT",
@@ -32,6 +33,7 @@ CATS = [
     "no_preference",
     "slight_incorrect",
     "strong_incorrect",
+    "invalid",
 ]
 
 
@@ -57,52 +59,41 @@ def bins(d, low, high):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
-    p.add_argument("--out", type=Path)
-    p.add_argument("--evaluation",type=Path)
-    p.add_argument("--bootstrap",type=int,default=20000)
-    p.add_argument("--seed",type=int,default=42)
+    add_args(p, "results/comparison/analysis_multirun_robustness")
+    p.add_argument("--evaluation",type=Path,default=Path("results/encoders/evaluation_multiseed"))
+    p.add_argument("--mode",choices=["strict","recovered"],default="strict")
     a = p.parse_args()
-
-    r = a.root.resolve()
-    out = a.out or r / "results/comparison/analysis_robustness"
+    if set(a.models)!=set(MODELS): raise ValueError("Requires all eight LLMs")
+    b, inputs, manifest = load_inputs(a)
+    out = a.out / a.mode
     encoder_out = out / "preference_diagnostics"
-
-    out.mkdir(parents=True, exist_ok=True)
-    encoder_out.mkdir(parents=True, exist_ok=True)
-
-    benchmark_path=r / 'data/qfrblima.csv'
-    validate_hash(benchmark_path)
-    b = load_benchmark(benchmark_path, strict=True).reset_index(drop=True)
-    b['concept_id']=b.pair_id.map(pd.read_csv(benchmark_path,dtype=str).set_index('pair_id').concept_id)
+    out.mkdir(parents=True,exist_ok=True)
+    encoder_out.mkdir(parents=True,exist_ok=True)
     arrays={}
-    evaluation=a.evaluation or r/'results/encoders/evaluation_multiseed' 
+    evaluation=a.evaluation
+    per_run=[]
     rows = []
     sens = []
     diag = []
     for m in MODELS:
-        o, i = [
-            read_valid(r / "results/llms/predictions" / m, None, b, order)
-            for order in ["original", "inverted"]
-        ]
-        if not (
-            i.true_fq_position.eq(o.true_fq_position.map({"A": "B", "B": "A"})).all()
-            and i.candidate_a.eq(o.candidate_b).all()
-            and i.candidate_b.eq(o.candidate_a).all()
-            and i.original_judgment_id.eq(o.judgment_id).all()
-        ):
-            raise ValueError(m + " inversion mismatch")
-        d = pd.concat([o, i])
-        strong = d.overall_preference.str.contains("_MUCH_")
-        eq = d.overall_preference.eq("EQUIVALENT")
-        correct = d.correct_calc
-        vals = np.select(
-            [eq, strong & correct, correct, strong],
-            [CATS[2], CATS[0], CATS[1], CATS[4]],
-            default=CATS[3],
-        )
-        rows.append(summarize(LABELS[m], "LLM", vals,n_runs=1))
-        for cat in CATS: arrays[m,cat]=(vals.reshape(2,len(b))==cat).mean(axis=0)
+        run_vals=[]
+        for r in a.runs:
+            orders=[]
+            for order in ("original","inverted"):
+                d=inputs[m,r,order]
+                valid=d.strict_valid if a.mode=="strict" else d.preference_valid
+                pref=d["strict_preference" if a.mode=="strict" else "recovered_preference"]
+                correct=valid & d["pred_"+a.mode].eq(d.true_fq_position)
+                strong=pref.str.contains("_MUCH_")
+                eq=pref.eq("EQUIVALENT")
+                vals=np.select([~valid,eq,strong & correct,correct,strong],
+                               [CATS[5],CATS[2],CATS[0],CATS[1],CATS[4]],default=CATS[3])
+                orders.append(vals)
+            run_vals.append(np.stack(orders))
+            per_run.append(summarize(LABELS[m],"LLM",np.concatenate(orders),run_id=r))
+        stack=np.stack(run_vals)
+        rows.append(summarize(LABELS[m],"LLM",stack.ravel(),n_runs=len(a.runs)))
+        for cat in CATS: arrays[m,cat]=(stack==cat).mean(axis=1)
     for m, label in ENCODERS.items():
         run_vals=[]
         for seed in range(42,52):
@@ -154,10 +145,13 @@ def main():
                     summarize(label, "Encoder", bins(delta, low, high), low=low, high=high, training_seed=seed)
                 )
         rows.append(summarize(label,'Encoder',np.concatenate(run_vals),n_runs=10))
+        per_run.extend(summarize(label,"Encoder",v,run_id=seed) for seed,v in zip(range(42,52),run_vals))
         for cat in CATS: arrays[m,cat]=(np.stack(run_vals)==cat).astype(float)
     report(b,arrays,out/'preference_robustness',a.bootstrap,a.seed)
     df = pd.DataFrame(rows)
     df.to_csv(out / "preference_strength.csv", index=False)
+    pd.DataFrame(per_run).to_csv(out/"preference_strength_per_run.csv",index=False)
+    save_manifest(out/"preference_config.json",dict(mode=a.mode,llm_runs=a.runs,encoder_seeds=list(range(42,52)),llm_input_manifest=manifest,invalid="separate category; fixed denominator",thresholds=[.05,.20]))
     pd.DataFrame(sens).to_csv(
         encoder_out / "preference_threshold_sensitivity.csv", index=False
     )

@@ -16,11 +16,16 @@ def require(ok,msg):
     if not ok: raise ValueError(msg)
 
 def expected_coverage(llm, encoder):
-    """Independent uniform selection of one observed checkpoint per architecture."""
+    """Backward-compatible helper for the historical single-run LLM analysis."""
+    require(np.isin(np.asarray(llm,float),[0,1]).all(),'Invalid single-run LLM scores')
+    return expected_multirun_coverage(llm,encoder)
+
+def expected_multirun_coverage(llm, encoder):
+    """Independent uniform selection of one observed run/checkpoint per model."""
     l=np.asarray(llm,float); e=np.asarray(encoder,float)
-    require(l.ndim==2 and e.ndim==2 and len(l)==len(e), 'Coverage shape mismatch')
-    require(np.isin(l,[0,1]).all() and np.isfinite(e).all() and ((e>=0)&(e<=1)).all(), 'Invalid coverage scores')
-    covered=l.max(axis=1); prob=1-np.prod(1-e,axis=1)
+    require(l.ndim==2 and e.ndim==2 and len(l)==len(e) and len(l)>0 and l.shape[1]>0 and e.shape[1]>0, 'Coverage shape mismatch')
+    require(np.isfinite(l).all() and ((l>=0)&(l<=1)).all() and np.isfinite(e).all() and ((e>=0)&(e<=1)).all(), 'Invalid coverage scores')
+    covered=1-np.prod(1-l,axis=1); prob=1-np.prod(1-e,axis=1)
     return np.column_stack([covered*prob,covered*(1-prob),(1-covered)*prob,(1-covered)*(1-prob)])
 
 def summarize(root, comparison, baseline, out):
@@ -41,7 +46,14 @@ def summarize(root, comparison, baseline, out):
         d=d.loc[b.index,models]; require(np.isfinite(d).all().all() and d.ge(0).all().all() and d.le(1).all().all(),'Invalid scores'); return d
     single=matrix('mean_single_order_accuracy',L); robust=matrix('robust_accuracy',L); enc=matrix('strict_pairwise_accuracy',E)
     require(np.allclose(enc*10,np.round(enc*10)),'Encoder scores not ten-seed proportions')
-    cov=expected_coverage(robust,enc); cols=['both','llm_only','encoder_only','neither']
+    cfg=json.loads((comparison/'comparison_config.json').read_text())
+    require(cfg.get('benchmark_sha256')==HASH,'Comparison benchmark hash mismatch')
+    runs=cfg.get('llm_runs')
+    require(isinstance(runs,list) and len(runs)>0 and len(set(runs))==len(runs),'Missing repeated LLM configuration')
+    require(cfg.get('encoder_seeds')==list(range(42,52)),'Comparison encoder seeds mismatch')
+    require(cfg.get('mode') in ['strict','recovered'],'Missing validity mode')
+    require(np.allclose(robust*len(runs),np.round(robust*len(runs))) and np.allclose(single*2*len(runs),np.round(single*2*len(runs))),'LLM scores not run proportions')
+    cov=expected_multirun_coverage(robust,enc); cols=['both','llm_only','encoder_only','neither']
     out.mkdir(parents=True,exist_ok=True)
     pd.DataFrame(cov,index=b.index,columns=cols).to_csv(out/'complementary_coverage_per_pair.csv')
     pd.DataFrame({'category':cols,'expected_pairs':cov.sum(axis=0),'expected_pct':cov.mean(axis=0)*100}).to_csv(out/'complementary_coverage.csv',index=False)
@@ -63,10 +75,10 @@ def summarize(root, comparison, baseline, out):
         for cat,row in d.iterrows():
             for model,val in row.items(): rows.append(dict(category=cat,n_markers=int(counts[cat]),model_id=model,model=N[model],family=family,metric=metric,accuracy_pct=val*100))
     means.to_csv(out/'thematic_means.csv'); pd.DataFrame(rows).to_csv(out/'thematic_model_results.csv',index=False)
-    (out/'coverage_config.json').write_text(json.dumps({'benchmark_sha256':HASH,'encoder_seeds':list(range(42,52)),'selection':'independent uniform one checkpoint per architecture','n_combinations':10**5,'llm_criterion':'at least one of eight LLMs correct in both orders','baselines_in_coverage':False,'thematic_weighting':'equal pairs, equal seeds, equal architectures within family','cross_family_tests':False},indent=2)+'\n')
+    (out/'coverage_config.json').write_text(json.dumps({'benchmark_sha256':HASH,'encoder_seeds':list(range(42,52)),'selection':'independent uniform one observed repetition per LLM and one checkpoint per encoder; product of empirical marginal probabilities, not an assumption of independent item errors','llm_runs':runs,'mode':cfg['mode'],'n_combinations':len(runs)**8*10**5,'llm_criterion':'at least one of eight LLMs correct in both orders','baselines_in_coverage':False,'thematic_weighting':'equal pairs, equal seeds, equal architectures within family','cross_family_tests':False},indent=2)+'\n')
     print(pd.read_csv(out/'complementary_coverage.csv').to_string(index=False)); print(means.round(2).to_string())
     return means
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--root',type=Path,default=Path('.')); p.add_argument('--comparison',type=Path); p.add_argument('--baseline',type=Path); p.add_argument('--out',type=Path); a=p.parse_args(); r=a.root
-    c=a.comparison or r/'results/comparison/analysis_robustness'; summarize(r,c,a.baseline or r/'results/baselines/analysis_robustness',a.out or c)
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('--root',type=Path,default=Path('.')); p.add_argument('--comparison',type=Path); p.add_argument('--baseline',type=Path); p.add_argument('--out',type=Path); p.add_argument('--mode',choices=['strict','recovered'],default='strict'); a=p.parse_args(); r=a.root
+    c=a.comparison or r/'results/comparison/analysis_multirun_robustness'/a.mode; summarize(r,c,a.baseline or r/'results/baselines/analysis_robustness',a.out or c)
